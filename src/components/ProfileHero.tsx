@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { FileText, FolderOpen, Mail, GraduationCap, UserRound } from 'lucide-react';
 import { profile } from '../data/profile';
+import { useHref } from '../classic/base';
 
 export function ProfileHero() {
+  const href = useHref();
   return (
     <section className="border-b border-stone-200 bg-gradient-to-b from-stone-100/80 to-stone-50 dark:border-stone-800 dark:from-stone-900 dark:to-stone-950">
       <div className="container-content grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_auto]">
@@ -25,15 +27,15 @@ export function ProfileHero() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/cv" className="btn-primary">
+            <Link to={href('/cv')} className="btn-primary">
               <FileText className="h-4 w-4" aria-hidden="true" />
               View Curriculum Vitae
             </Link>
-            <Link to="/teaching" className="btn-secondary">
+            <Link to={href('/teaching')} className="btn-secondary">
               <FolderOpen className="h-4 w-4" aria-hidden="true" />
               Explore Professional Work
             </Link>
-            <Link to="/contact" className="btn-secondary">
+            <Link to={href('/contact')} className="btn-secondary">
               <Mail className="h-4 w-4" aria-hidden="true" />
               Contact
             </Link>

@@ -5,7 +5,7 @@
 export const siteConfig = {
   /** Canonical production URL. Also update public/sitemap.xml and
    *  public/robots.txt if this changes. */
-  siteUrl: 'https://lilmnstr-xak3p.github.io/portfolio',
+  siteUrl: 'https://lilmnstr.com',
   repoUrl: 'https://github.com/LilMnstr-XAK3P/portfolio',
   siteName: 'Professor Lily Morningstar',
   defaultDescription:

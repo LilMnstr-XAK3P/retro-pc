@@ -8,7 +8,7 @@ export const education: EducationEntry[] = [
     specialization: 'Interaction and Media Sciences (IMS)',
     status: 'In progress',
     expected: 'Expected graduation: Spring 2028',
-    notes: ['Completed doctoral credits: 33'],
+    notes: ['Completed doctoral credits: 39'],
     focusAreas: [
       'AI in education',
       'Cybersecurity education',
@@ -38,13 +38,31 @@ export const education: EducationEntry[] = [
     capstone: 'Data Extraction from Solid State Drives',
     public: true,
   },
+  // Three separate diplomas from North Caucasus Federal University (formerly
+  // Stavropol State University), all 2007.
   {
-    id: 'ncfu-ms-bs',
+    id: 'ncfu-ms',
     institution: 'North Caucasus Federal University (formerly Stavropol State University)',
-    degree: 'M.S. / M.Ed. / B.S. in Applied Mathematics and Informatics',
+    degree: 'M.S. in Mathematical Modeling and Computer Science',
     year: '2007',
-    focusAreas: ['Mathematical modeling', 'Computer science', 'Networking theory', 'Education'],
+    focusAreas: ['Mathematical modeling', 'Computer science', 'Networking theory'],
     capstone: 'Data Transferring Over the Local Area Network Model',
+    public: true,
+  },
+  {
+    id: 'ncfu-med',
+    institution: 'North Caucasus Federal University (formerly Stavropol State University)',
+    degree: 'M.Ed. in Mathematics and Computer Science',
+    year: '2007',
+    focusAreas: ['Mathematics education', 'Computer science education'],
+    public: true,
+  },
+  {
+    id: 'ncfu-bs',
+    institution: 'North Caucasus Federal University (formerly Stavropol State University)',
+    degree: 'B.S. in Applied Mathematics and Informatics',
+    year: '2007',
+    focusAreas: ['Applied mathematics', 'Informatics'],
     public: true,
   },
 ];

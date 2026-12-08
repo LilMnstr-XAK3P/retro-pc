@@ -219,3 +219,21 @@ export interface SocialLink {
   /** Leave '' until the owner supplies the real URL — blank links are hidden. */
   url: string;
 }
+
+/**
+ * A browser-playable game, hosted on GitHub Pages, surfaced in the retro OS
+ * (Terminal `~/Games`, Finder, and the Safari start page). Add an entry here as
+ * each game goes live. `url` must be a page that can load inside an iframe
+ * (GitHub Pages works by default); `status: 'coming-soon'` keeps a placeholder
+ * tile/line visible with no working link until the URL is ready.
+ */
+export interface GameEntry {
+  id: string;
+  title: string;
+  description: string;
+  /** Live, iframe-able URL (GitHub Pages). Leave '' while 'coming-soon'. */
+  url: string;
+  status: 'live' | 'coming-soon';
+  tags?: string[];
+  public: boolean;
+}

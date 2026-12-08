@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter, useLocation } from 'react-router-dom';
+import { DesktopOS } from '../retro/DesktopOS';
+import { WINDOWS } from '../retro/windows.config';
+import { profile } from '../data/profile';
+
+/** Renders the current pathname so navigation assertions can read it. */
+function LocationProbe() {
+  const { pathname } = useLocation();
+  return <span data-testid="location">{pathname}</span>;
+}
+
+function renderOS(initial = '/') {
+  return render(
+    <MemoryRouter initialEntries={[initial]}>
+      <LocationProbe />
+      <DesktopOS />
+    </MemoryRouter>,
+  );
+}
+
+describe('Retro desktop — windows are real URLs', () => {
+  it('links each desktop icon to its window route', () => {
+    renderOS('/');
+    const iconRoutes: Array<[string, string]> = [
+      ['Computer', WINDOWS.finder.path],
+      ['Documents', WINDOWS.documents.path],
+      ['Apps', WINDOWS.apps.path],
+      ['Services', WINDOWS.services.path],
+      ['NotePad', WINDOWS.notepad.path],
+      ['Terminal', WINDOWS.terminal.path],
+      ['Safari', WINDOWS.safari.path],
+    ];
+    for (const [label, path] of iconRoutes) {
+      expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', path);
+    }
+  });
+
+  it('boots to the About window at /', () => {
+    renderOS('/');
+    expect(screen.getByTestId('location')).toHaveTextContent('/');
+    // The About window is the boot window; its title bar is present.
+    expect(screen.getByRole('button', { name: /close window/i })).toBeInTheDocument();
+  });
+
+  it('navigates home when a window is closed', async () => {
+    const user = userEvent.setup();
+    renderOS('/contact');
+    expect(screen.getByTestId('location')).toHaveTextContent('/contact');
+    await user.click(screen.getByRole('button', { name: /close window/i }));
+    expect(screen.getByTestId('location')).toHaveTextContent('/');
+  });
+});
+
+describe('Retro Contact window — no scrapeable contact info', () => {
+  it('renders an email action without exposing the raw address or phone', () => {
+    const { container } = renderOS('/contact');
+
+    const email = atob(profile.emails[0].addressEnc);
+    const phone = profile.office ? atob(profile.office.phoneEnc) : '';
+    const phoneDigits = phone.replace(/\D/g, '');
+
+    const html = container.innerHTML;
+    expect(email).toContain('@csn.edu'); // guard: we decoded the right field
+    expect(html).not.toContain(email);
+    expect(html).not.toContain('@csn.edu');
+    if (phoneDigits) {
+      expect(html).not.toContain(phone);
+      expect(html).not.toContain(phoneDigits);
+    }
+
+    // The obfuscated email control is still offered.
+    expect(screen.getByRole('button', { name: /email/i })).toBeInTheDocument();
+  });
+});

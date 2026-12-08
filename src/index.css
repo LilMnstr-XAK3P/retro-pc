@@ -1,4 +1,10 @@
-@import '@fontsource-variable/inter';
+/* Editorial / academic type system — both faces are serifs, self-hosted
+   (no CDN). Fraunces = display/masthead, Newsreader = reading body.
+   The opsz variants carry the optical-size axis. */
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
 
 @tailwind base;
 @tailwind components;
@@ -7,16 +13,29 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    font-optical-sizing: auto;
+    /* Old-style, proportional numerals read as editorial, not UI. */
+    font-variant-numeric: oldstyle-nums proportional-nums;
   }
 
   body {
-    /* Warm ivory "paper" background; white cards sit on top of it. */
-    @apply bg-stone-50 text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200;
+    /* Warm ivory "paper"; ink-dark text. */
+    @apply bg-paper text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-300;
+  }
+
+  /* All headings use the Fraunces display face automatically, so individual
+     components don't each have to opt in. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    font-optical-sizing: auto;
   }
 
   /* Visible, consistent focus indicator for keyboard users (WCAG 2.4.7). */
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-600 ring-offset-2 ring-offset-stone-50 dark:ring-brand-400 dark:ring-offset-stone-950;
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2 ring-offset-paper dark:ring-brand-400 dark:ring-offset-stone-950;
   }
 
   ::selection {
@@ -29,21 +48,47 @@
     @apply mx-auto w-full max-w-content px-4 sm:px-6 lg:px-8;
   }
 
-  .card {
-    @apply rounded-xl border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900;
+  /* ---- Editorial primitives ---------------------------------------- */
+
+  /* Small letterspaced label / kicker (replaces the old uppercase eyebrow). */
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400;
+  }
+
+  /* Hairline divider between index entries. */
+  .rule {
+    @apply border-t border-stone-300/70 dark:border-stone-700/70;
+  }
+
+  /* Bibliographic "year | entry" index row: a left date column and a
+     content column, divided by hairlines. Used across content lists. */
+  .entry {
+    @apply grid grid-cols-1 gap-x-8 gap-y-1 border-t border-stone-300/70 py-5 sm:grid-cols-[8rem_1fr] dark:border-stone-700/70;
+  }
+
+  .entry-date {
+    @apply text-sm font-medium tracking-wide text-stone-500 dark:text-stone-400;
+  }
+
+  /* Flatter "paper panel" — a subtle framed block (no heavy shadow / big
+     radius). Legacy name `.card` kept so not-yet-converted pages still read. */
+  .card,
+  .panel {
+    @apply rounded border border-stone-300/70 bg-white/60 dark:border-stone-700/70 dark:bg-stone-900/50;
   }
 
   .link {
-    @apply font-medium text-brand-700 underline-offset-2 hover:underline dark:text-brand-400;
+    @apply font-medium text-brand-700 underline decoration-stone-300 underline-offset-[3px] transition-colors hover:decoration-brand-600 dark:text-brand-400 dark:decoration-stone-600;
   }
 
-  /* Pill buttons, matching the black-pill / outlined-pill visual language. */
+  /* Editorial buttons: squared, letterspaced, no pill. Primary = ink fill. */
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300;
+    @apply inline-flex items-center gap-2 rounded-sm bg-stone-900 px-5 py-2.5 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-brand-800 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-brand-300;
   }
 
+  /* Secondary = hairline-boxed, understated. */
   .btn-secondary {
-    @apply inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:bg-transparent dark:text-stone-200 dark:hover:bg-stone-800;
+    @apply inline-flex items-center gap-2 rounded-sm border border-stone-400 bg-transparent px-5 py-2.5 text-sm font-semibold tracking-wide text-stone-800 transition-colors hover:border-stone-900 hover:bg-stone-900/[0.03] dark:border-stone-600 dark:text-stone-200 dark:hover:border-stone-300 dark:hover:bg-white/[0.04];
   }
 }
 
@@ -74,7 +119,8 @@
     color: #000 !important;
     text-decoration: none !important;
   }
-  .card {
+  .card,
+  .panel {
     box-shadow: none !important;
     border-color: #ddd !important;
   }

@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ShieldCheck } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
+import { useHref } from '../classic/base';
 import { ThemeToggle } from './ThemeToggle';
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const href = useHref();
 
   // Close the mobile menu after navigation.
   useEffect(() => {
@@ -30,7 +32,8 @@ export function Header() {
       </a>
       <div className="container-content flex h-14 items-center justify-between gap-4">
         <NavLink
-          to="/"
+          to={href('/')}
+          end
           className="flex items-center gap-2 font-semibold text-stone-900 dark:text-white"
         >
           <ShieldCheck className="h-6 w-6 text-brand-600 dark:text-brand-400" aria-hidden="true" />
@@ -59,7 +62,7 @@ export function Header() {
       <nav aria-label="Primary" className="hidden lg:block">
         <div className="container-content flex flex-wrap items-center gap-0.5 pb-2">
           {siteConfig.nav.map((item) => (
-            <NavLink key={item.path} to={item.path} className={linkClass} end={item.path === '/'}>
+            <NavLink key={item.path} to={href(item.path)} className={linkClass} end={item.path === '/'}>
               {item.label}
             </NavLink>
           ))}
@@ -76,7 +79,7 @@ export function Header() {
             {siteConfig.nav.map((item) => (
               <li key={item.path}>
                 <NavLink
-                  to={item.path}
+                  to={href(item.path)}
                   end={item.path === '/'}
                   className={({ isActive }) =>
                     `block rounded-md px-3 py-2 text-base font-medium ${

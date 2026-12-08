@@ -1,0 +1,259 @@
+/**
+ * The single site-map / virtual-filesystem model shared by three surfaces:
+ *   - Finder (the Computer icon) — a macOS column-view of this tree.
+ *   - Terminal — the tree is walked to seed the emulator's `~` filesystem.
+ *   - Safari — every node with a `url`/`route` forms the browser's allowlist +
+ *     start-page bookmarks.
+ *
+ * Layout mirrors a Mac home folder (~):
+ *   ~/Applications   → your apps (open inside Safari)
+ *   ~/Games          → your games (open inside Safari)
+ *   ~/Documents      → CV, contact card, certificates (open desktop windows)
+ *   ~/Sites/lilmnstr.com → the full portfolio; its children are the section
+ *                          "pages", each of which opens its desktop window.
+ *
+ * Opening a node resolves to one action (see `nodeAction`):
+ *   - a section/doc → open that desktop WINDOW (windows are real URLs)
+ *   - an app/game/portfolio → open it INSIDE the Safari window
+ */
+import type { WinKey } from './windows.config';
+import { projects } from '../data/projects';
+import { games } from '../data/games';
+
+export type NodeKind = 'folder' | 'section' | 'doc' | 'app' | 'game' | 'portfolio';
+
+export interface TreeNode {
+  /** Filesystem + display name (what `ls` and Finder show). */
+  name: string;
+  kind: NodeKind;
+  description?: string;
+  /** Child nodes for folders / the portfolio site. */
+  children?: TreeNode[];
+  /** Section/doc nodes open this desktop window. */
+  winKey?: WinKey;
+  /** App/game/portfolio nodes open this URL inside Safari. */
+  url?: string;
+  /** Internal app route to open inside Safari (e.g. the classic portfolio). */
+  route?: string;
+  /** Plain-text body, shown by `cat` in the Terminal and the Finder preview. */
+  text?: string;
+  status?: 'live' | 'coming-soon';
+}
+
+/** What happens when a node is opened, resolved once for all three surfaces. */
+export type OpenAction =
+  | { kind: 'window'; winKey: WinKey; title: string }
+  | { kind: 'safari'; title: string; url?: string; route?: string; status?: 'live' | 'coming-soon' }
+  | { kind: 'info'; title: string; text: string }
+  | { kind: 'folder' };
+
+/** The live portfolio shown as "the full website" inside Safari. */
+export const PORTFOLIO_ROUTE = '/classic';
+
+const appNodes: TreeNode[] = projects
+  .filter((p) => p.public)
+  .map((p) => ({
+    name: p.title,
+    kind: 'app' as const,
+    description: p.description,
+    url: p.demoUrl || '',
+    status: (p.demoUrl ? 'live' : 'coming-soon') as 'live' | 'coming-soon',
+  }));
+
+const gameNodes: TreeNode[] = games
+  .filter((g) => g.public)
+  .map((g) => ({
+    name: g.title,
+    kind: 'game' as const,
+    description: g.description,
+    url: g.url || '',
+    status: g.status,
+  }));
+
+/** Content sections, in the order they appear under Sites/lilmnstr.com. */
+const sectionPages: Array<{ name: string; winKey: WinKey; description: string }> = [
+  { name: 'About', winKey: 'about', description: 'Who Lily is.' },
+  { name: 'Teaching', winKey: 'work', description: 'Courses built & redesigned at CSN.' },
+  { name: 'AI Leadership', winKey: 'ai', description: 'AI in curriculum, faculty dev, and policy.' },
+  { name: 'Research', winKey: 'research', description: 'Women in CTF study & doctoral work.' },
+  { name: 'Contributions', winKey: 'contribution', description: 'National and local contributions.' },
+  { name: 'Student Success', winKey: 'students', description: 'CTF squad & competition results.' },
+  {
+    name: 'Professional Development',
+    winKey: 'prodev',
+    description: 'The full record of PD activities.',
+  },
+  { name: 'Public Relations', winKey: 'pr', description: 'TV, podcast, and articles.' },
+  { name: 'Services', winKey: 'services', description: 'Consulting, training, and talks.' },
+  { name: 'NotePad', winKey: 'notepad', description: 'Short writing & notes.' },
+];
+
+const README = [
+  'Welcome to LilMnstR OS.',
+  '',
+  "This isn't a real Mac — it's Professor Lily Morningstar's portfolio, built to",
+  'behave like a desktop. Everything here is navigable:',
+  '',
+  '  ~/Applications   the apps Lily builds (open them in Safari)',
+  '  ~/Games          browser games to play (open them in Safari)',
+  '  ~/Documents      CV, contact card, certificates',
+  '  ~/Sites          the full lilmnstr.com portfolio',
+  '',
+  'Try:  ls, cd Games, open "<name>", help',
+  '',
+  'Not Skynet. Promise.',
+].join('\n');
+
+/** The root of the home folder (~). */
+export const homeTree: TreeNode = {
+  name: '~',
+  kind: 'folder',
+  children: [
+    {
+      name: 'Applications',
+      kind: 'folder',
+      description: 'Apps Lily built.',
+      children: appNodes,
+    },
+    {
+      name: 'Games',
+      kind: 'folder',
+      description: 'Browser games — playable right here.',
+      children: gameNodes,
+    },
+    {
+      name: 'Documents',
+      kind: 'folder',
+      description: 'CV, contact, and certificates.',
+      children: [
+        { name: 'CV.pdf', kind: 'doc', winKey: 'cv', description: 'Curriculum vitae.' },
+        { name: 'Contact.card', kind: 'doc', winKey: 'contact', description: 'How to reach Lily.' },
+        {
+          name: 'Certificates',
+          kind: 'doc',
+          winKey: 'prodev',
+          description: '24 certificates / 336 PD hours.',
+        },
+      ],
+    },
+    {
+      name: 'Sites',
+      kind: 'folder',
+      description: 'Websites.',
+      children: [
+        {
+          name: 'lilmnstr.com',
+          kind: 'portfolio',
+          description: 'The full portfolio website.',
+          route: PORTFOLIO_ROUTE,
+          children: sectionPages.map((s) => ({
+            name: s.name,
+            kind: 'section' as const,
+            winKey: s.winKey,
+            description: s.description,
+          })),
+        },
+      ],
+    },
+    { name: 'README.txt', kind: 'doc', description: 'Start here.', text: README },
+  ],
+};
+
+/** Resolve what opening a node should do. */
+export function nodeAction(node: TreeNode): OpenAction {
+  switch (node.kind) {
+    case 'section':
+    case 'doc':
+      if (node.winKey) return { kind: 'window', winKey: node.winKey, title: node.name };
+      if (node.text) return { kind: 'info', title: node.name, text: node.text };
+      return { kind: 'folder' };
+    case 'app':
+    case 'game':
+      return {
+        kind: 'safari',
+        title: node.name,
+        url: node.url,
+        status: node.status,
+      };
+    case 'portfolio':
+      return { kind: 'safari', title: node.name, route: node.route, status: 'live' };
+    case 'folder':
+    default:
+      return { kind: 'folder' };
+  }
+}
+
+/** Flattened Safari allowlist / bookmarks: apps, games, and the portfolio. */
+export interface Bookmark {
+  title: string;
+  description?: string;
+  url?: string;
+  route?: string;
+  kind: 'app' | 'game' | 'portfolio';
+  status: 'live' | 'coming-soon';
+}
+
+export const safariBookmarks: Bookmark[] = (() => {
+  const marks: Bookmark[] = [
+    {
+      title: 'lilmnstr.com',
+      description: 'The full portfolio website.',
+      route: PORTFOLIO_ROUTE,
+      kind: 'portfolio',
+      status: 'live',
+    },
+  ];
+  for (const a of appNodes) {
+    marks.push({
+      title: a.name,
+      description: a.description,
+      url: a.url,
+      kind: 'app',
+      status: a.status ?? 'coming-soon',
+    });
+  }
+  for (const g of gameNodes) {
+    marks.push({
+      title: g.name,
+      description: g.description,
+      url: g.url,
+      kind: 'game',
+      status: g.status ?? 'coming-soon',
+    });
+  }
+  return marks;
+})();
+
+/** Is a URL allowed to load in Safari? (allowlist = bookmarked live URLs + the portfolio) */
+export function isAllowedUrl(url: string): boolean {
+  if (!url) return false;
+  if (url.startsWith(PORTFOLIO_ROUTE)) return true;
+  return safariBookmarks.some((b) => b.url && b.status === 'live' && url.startsWith(b.url));
+}
+
+/**
+ * A plain-data version of the tree for the Terminal iframe (which can't import
+ * this module). Each openable node carries its resolved `action`, so the
+ * iframe's `open` command just posts the action back to the OS.
+ */
+export interface TermNode {
+  name: string;
+  kind: NodeKind;
+  description?: string;
+  text?: string;
+  action?: OpenAction;
+  children?: TermNode[];
+}
+
+export function terminalTree(): TermNode {
+  const walk = (node: TreeNode): TermNode => {
+    const action = node.kind === 'folder' ? undefined : nodeAction(node);
+    const t: TermNode = { name: node.name, kind: node.kind };
+    if (node.description) t.description = node.description;
+    if (node.text) t.text = node.text;
+    if (action && action.kind !== 'folder') t.action = action;
+    if (node.children) t.children = node.children.map(walk);
+    return t;
+  };
+  return walk(homeTree);
+}

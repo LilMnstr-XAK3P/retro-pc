@@ -44,7 +44,7 @@ export function ResearchPage() {
         <SectionHeading
           id="doctoral-prep-heading"
           title="Doctoral Preparation"
-          subtitle="Ph.D. coursework in Curriculum and Instruction (Interaction and Media Sciences) at UNLV — 33 doctoral credits completed."
+          subtitle="Ph.D. coursework in Curriculum and Instruction (Interaction and Media Sciences) at UNLV — 39 doctoral credits completed."
         />
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {doctoralPreparation.map((area) => (

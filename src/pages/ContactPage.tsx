@@ -1,40 +1,10 @@
-import { useState } from 'react';
-import { CalendarClock, Check, Copy, Mail, MapPin, Phone, QrCode } from 'lucide-react';
+import { CalendarClock, Mail, MapPin, Phone, QrCode } from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading';
 import { ExternalLink } from '../components/ExternalLink';
+import { ContactButton } from '../components/ContactButton';
 import { useSeo } from '../hooks/useSeo';
 import { profile, socialLinks } from '../data/profile';
 import { siteConfig } from '../data/siteConfig';
-
-function CopyEmailButton({ address }: { address: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(address);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* clipboard unavailable — the mailto link still works */
-    }
-  };
-
-  return (
-    <button type="button" onClick={copy} className="btn-secondary !px-4 !py-1.5" aria-live="polite">
-      {copied ? (
-        <>
-          <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-          Copied
-        </>
-      ) : (
-        <>
-          <Copy className="h-4 w-4" aria-hidden="true" />
-          Copy
-        </>
-      )}
-    </button>
-  );
-}
 
 export function ContactPage() {
   useSeo(
@@ -97,25 +67,30 @@ export function ContactPage() {
         <div className="space-y-3">
           {profile.emails.map((email) => (
             <div
-              key={email.address}
+              key={email.label}
               className="card flex flex-wrap items-center justify-between gap-3 p-4"
             >
               <div>
-                <p className="text-sm font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
-                  {email.label}
+                <p className="eyebrow">{email.label}</p>
+                <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+                  Opens your mail app with a message to {profile.shortName}.
                 </p>
-                <a
-                  href={`mailto:${email.address}`}
-                  className="link inline-flex items-center gap-1.5"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  {email.address}
-                </a>
               </div>
-              <CopyEmailButton address={email.address} />
+              <ContactButton
+                encoded={email.addressEnc}
+                kind="email"
+                label="Email me"
+                ariaLabel={`Email ${profile.shortName}`}
+                icon={<Mail className="h-4 w-4" aria-hidden="true" />}
+                className="btn-primary"
+                fallbackHref={profile.bookingUrl}
+              />
             </div>
           ))}
         </div>
+        <p className="mt-2 text-xs text-stone-500 dark:text-stone-400">
+          Email address hidden from bots — the button opens it in your own mail app.
+        </p>
       </section>
 
       {/* Institution & office */}
@@ -144,15 +119,20 @@ export function ContactPage() {
                   {profile.office.address}
                 </span>
               </p>
-              <p className="flex items-center gap-2 text-sm">
+              <div className="flex items-center gap-2 text-sm">
                 <Phone
                   className="h-4 w-4 shrink-0 text-brand-700 dark:text-brand-400"
                   aria-hidden="true"
                 />
-                <a href={`tel:+1${profile.office.phone.replace(/\D/g, '')}`} className="link">
-                  {profile.office.phone}
-                </a>
-              </p>
+                <ContactButton
+                  encoded={profile.office.phoneEnc}
+                  kind="phone"
+                  label="Call office"
+                  ariaLabel={`Call ${profile.shortName}'s office`}
+                  className="link bg-transparent p-0"
+                  fallbackHref={profile.bookingUrl}
+                />
+              </div>
             </div>
           )}
         </div>

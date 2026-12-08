@@ -37,9 +37,9 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # '/portfolio/' for a project site at username.github.io/portfolio/.
-          # Change to '/' if deploying to a user site (username.github.io).
-          VITE_BASE_PATH: /portfolio/
+          # '/' for the custom domain lilmnstr.com (served from root).
+          # Was '/portfolio/' for the project site username.github.io/portfolio/.
+          VITE_BASE_PATH: /
 
       - name: Disable Jekyll processing
         run: touch dist/.nojekyll
@@ -52,3 +52,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
+          # Re-write the custom domain into gh-pages on every deploy, since
+          # this action force-replaces the branch (a CNAME set via the Pages
+          # UI would be wiped). public/CNAME is also copied into dist/ by Vite.
+          cname: lilmnstr.com

@@ -1,0 +1,332 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useOs } from './osState';
+import { WINDOWS, DOCK_ORDER, keyForPath, type WinKey } from './windows.config';
+
+const asset = (p: string) => import.meta.env.BASE_URL + p;
+const GITHUB = 'https://github.com/LilMnstr-XAK3P';
+const LINKEDIN = 'https://www.linkedin.com/in/lily-morningstar-7532a8124';
+const IDCARD = 'https://www.csn.edu/directory/lily-morningstar';
+const BOOKING = 'https://outlook.office.com/book/MorningstarOfficeHours@student.csn.edu/?ismsaljsauthenabled';
+
+/** A real <Link> to a window's route that also updates the dock + closes menus. */
+function WinLink({
+  winKey,
+  className,
+  children,
+}: {
+  winKey: WinKey;
+  className?: string;
+  children: ReactNode;
+}) {
+  const { markOpened, closeMenu } = useOs();
+  return (
+    <Link
+      to={WINDOWS[winKey].path}
+      className={className}
+      onClick={() => {
+        markOpened(winKey);
+        closeMenu();
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
+function Clock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  const time = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  return <span style={{ marginLeft: 'auto' }}>{time}</span>;
+}
+
+function MenuGroup({
+  name,
+  label,
+  bold,
+  children,
+}: {
+  name: string;
+  label: string;
+  bold?: boolean;
+  children: ReactNode;
+}) {
+  const { menu, toggleMenu } = useOs();
+  const open = menu === name;
+  return (
+    <span className="mgroup">
+      <button
+        type="button"
+        className={`mi ${open ? 'on' : ''}`}
+        style={bold ? { fontWeight: 700 } : undefined}
+        onClick={() => toggleMenu(name)}
+        aria-haspopup="true"
+        aria-expanded={open}
+      >
+        {label}
+      </button>
+      <div className="menu" style={{ display: open ? 'block' : 'none' }}>
+        {children}
+      </div>
+    </span>
+  );
+}
+
+export function MenuBar() {
+  const { openWindow, openModal, minimizeWindow, closeMenu } = useOs();
+  const { pathname } = useLocation();
+  const activeKey = keyForPath(pathname);
+  const ext = (href: string, text: string) => (
+    <a href={href} target="_blank" rel="noopener" onClick={closeMenu}>
+      {text}
+    </a>
+  );
+
+  return (
+    <div className="menubar">
+      <div className="in">
+        <button
+          type="button"
+          onClick={() => openWindow('about')}
+          aria-label="Home"
+          style={{ flex: '0 0 auto', display: 'flex', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+        >
+          <img
+            src={asset('images/retro/lily-portrait.webp')}
+            alt="Pixel-art avatar of Lily — Home"
+            className="pixel"
+            style={{ width: 30, height: 30, border: '2px solid var(--line)', display: 'block' }}
+          />
+        </button>
+
+        <MenuGroup name="app" label="LilMnstR" bold>
+          <WinLink winKey="about">About</WinLink>
+          <WinLink winKey="cv">CV</WinLink>
+          {ext(LINKEDIN, 'LinkedIn ↗')}
+          {ext(IDCARD, 'ID Card — CSN ↗')}
+          <div className="sep" />
+          <button type="button" onClick={() => openModal('settings')}>
+            Settings…
+          </button>
+          <div className="sep" />
+          <button type="button" onClick={() => openModal('quit')}>
+            Quit
+          </button>
+        </MenuGroup>
+
+        <MenuGroup name="file" label="File">
+          <WinLink winKey="apps">Open Files (Projects)</WinLink>
+          {ext(GITHUB, 'Open Folders ↗ (GitHub)')}
+          <div className="sep" />
+          {ext(BOOKING, 'New Session… (book a meeting) ↗')}
+        </MenuGroup>
+
+        <MenuGroup name="edit" label="Edit">
+          <span className="dis">Undo</span>
+          <span className="dis">Redo</span>
+          <div className="sep" />
+          <span className="dis">Cut</span>
+          <span className="dis">Copy</span>
+          <span className="dis">Paste</span>
+          <div className="sep" />
+          <WinLink winKey="services">Course design service ▸</WinLink>
+          <WinLink winKey="apps">CourseCraft — my app</WinLink>
+        </MenuGroup>
+
+        <MenuGroup name="view" label="View">
+          <button type="button" onClick={() => openModal('expertise')}>
+            Areas of Expertise
+          </button>
+          <button type="button" onClick={() => openModal('featured')}>
+            Featured Contributions
+          </button>
+          <button type="button" onClick={() => openModal('impact')}>
+            Professional Impact
+          </button>
+          <button type="button" onClick={() => openModal('recent')}>
+            Recent Activity
+          </button>
+        </MenuGroup>
+
+        <MenuGroup name="go" label="Go">
+          <WinLink winKey="work">Work (Curriculum &amp; Teaching)</WinLink>
+          <WinLink winKey="ai">AI Leadership</WinLink>
+          <WinLink winKey="prodev">ProDev (Professional Development)</WinLink>
+          <WinLink winKey="contribution">Contributions</WinLink>
+          <WinLink winKey="students">Student Success</WinLink>
+          <WinLink winKey="pr">PR (Public Relations)</WinLink>
+          <WinLink winKey="research">Research</WinLink>
+          <div className="sep" />
+          <WinLink winKey="notepad">NotePad</WinLink>
+        </MenuGroup>
+
+        <MenuGroup name="window" label="Window">
+          <button
+            type="button"
+            onClick={() => {
+              if (activeKey) minimizeWindow(activeKey);
+              closeMenu();
+            }}
+          >
+            Minimize
+          </button>
+          <span className="dis">Zoom</span>
+          <div className="sep" />
+          <WinLink winKey="about">Bring About to Front</WinLink>
+        </MenuGroup>
+
+        <MenuGroup name="help" label="Help">
+          <WinLink winKey="contact">Contact a human ▸</WinLink>
+          <button type="button" onClick={() => openModal('shortcuts')}>
+            Keyboard shortcuts
+          </button>
+          <div className="sep" />
+          <button type="button" onClick={() => openModal('skynet')}>
+            Summon Skynet ✗
+          </button>
+        </MenuGroup>
+
+        <Clock />
+      </div>
+    </div>
+  );
+}
+
+function DeskIcon({ winKey, label, children }: { winKey: WinKey; label: string; children: ReactNode }) {
+  return (
+    <WinLink winKey={winKey} className="ico">
+      {children}
+      <span className="lbl">{label}</span>
+    </WinLink>
+  );
+}
+
+export function Desktop() {
+  const { openModal } = useOs();
+  return (
+    <>
+      <div className="deskicons">
+        <DeskIcon winKey="finder" label="Computer">
+          <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
+            <rect x="10" y="5" width="28" height="33" rx="2" fill="var(--win)" stroke="currentColor" strokeWidth="2.5" />
+            <rect x="14" y="9" width="20" height="15" fill="var(--blue)" stroke="currentColor" strokeWidth="2" />
+            <rect x="15" y="29" width="11" height="3" fill="currentColor" />
+            <rect x="30" y="28" width="4" height="4" fill="currentColor" />
+            <rect x="7" y="38" width="34" height="5" rx="1" fill="var(--win)" stroke="currentColor" strokeWidth="2" />
+          </svg>
+        </DeskIcon>
+        <DeskIcon winKey="documents" label="Documents">
+          <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
+            <path d="M5 13 h13 l4 4 h21 v23 h-38 z" fill="var(--amber)" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+            <path d="M5 20 h43" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.45" />
+          </svg>
+        </DeskIcon>
+        <DeskIcon winKey="apps" label="Apps">
+          <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
+            <rect x="8" y="10" width="32" height="28" rx="2" fill="var(--win)" stroke="currentColor" strokeWidth="2.5" />
+            <rect x="8" y="10" width="32" height="7" fill="var(--green)" stroke="currentColor" strokeWidth="2.5" />
+            <circle cx="12" cy="13.5" r="1.3" fill="#07160d" />
+            <rect x="14" y="23" width="9" height="9" fill="var(--blue)" />
+            <rect x="26" y="23" width="9" height="9" fill="var(--teal)" />
+          </svg>
+        </DeskIcon>
+        <DeskIcon winKey="services" label="Services">
+          <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
+            <rect x="18" y="9" width="12" height="7" rx="2" fill="none" stroke="currentColor" strokeWidth="2.5" />
+            <rect x="7" y="15" width="34" height="24" rx="2" fill="var(--teal)" stroke="currentColor" strokeWidth="2.5" />
+            <rect x="7" y="24" width="34" height="3" fill="currentColor" />
+            <rect x="21" y="22" width="6" height="6" rx="1" fill="var(--win)" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+        </DeskIcon>
+        <DeskIcon winKey="notepad" label="NotePad">
+          <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
+            <path d="M12 5 h17 l9 9 v29 h-26 z" fill="var(--win)" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+            <path d="M29 5 v9 h9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+            <rect x="16" y="22" width="16" height="2.5" fill="currentColor" />
+            <rect x="16" y="28" width="16" height="2.5" fill="currentColor" />
+            <rect x="16" y="34" width="10" height="2.5" fill="currentColor" />
+          </svg>
+        </DeskIcon>
+        <DeskIcon winKey="terminal" label="Terminal">
+          <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
+            <rect x="6" y="9" width="36" height="30" rx="2" fill="#15201b" stroke="currentColor" strokeWidth="2.5" />
+            <rect x="6" y="9" width="36" height="6" fill="var(--teal)" stroke="currentColor" strokeWidth="2.5" />
+            <path d="M12 23 l5 4 l-5 4" fill="none" stroke="var(--green)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+            <rect x="20" y="31" width="12" height="2.5" fill="var(--green)" />
+          </svg>
+        </DeskIcon>
+        <DeskIcon winKey="safari" label="Safari">
+          <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
+            <circle cx="24" cy="24" r="18" fill="var(--blue)" stroke="currentColor" strokeWidth="2.5" />
+            <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+            <polygon points="24,24 33,15 27,27" fill="#fff" stroke="currentColor" strokeWidth="1" />
+            <polygon points="24,24 15,33 21,21" fill="#e8463c" stroke="currentColor" strokeWidth="1" />
+            <circle cx="24" cy="24" r="2" fill="currentColor" />
+          </svg>
+        </DeskIcon>
+      </div>
+
+      <div className="desktrash">
+        <div className="sticky" style={{ transform: 'rotate(-3deg)' }} aria-hidden="true">
+          <div className="bar">
+            <i />
+          </div>
+          <div className="txt">click the Trash 👀 ↘</div>
+        </div>
+        <button type="button" className="trash" onClick={() => openModal('trash')} aria-label="Open Trash">
+          <svg viewBox="0 0 48 48" width="50" height="50" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
+            <rect x="13" y="8" width="22" height="4" rx="1" fill="currentColor" />
+            <rect x="20" y="5" width="8" height="3" rx="1" fill="currentColor" />
+            <path d="M15 13 h18 l-2 29 h-14 z" fill="var(--win)" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+            <rect x="20" y="19" width="2.5" height="18" fill="currentColor" />
+            <rect x="25" y="19" width="2.5" height="18" fill="currentColor" />
+          </svg>
+          <span className="lbl" style={{ fontSize: 17 }}>
+            Trash
+          </span>
+        </button>
+      </div>
+    </>
+  );
+}
+
+export function StatusStrip() {
+  return (
+    <div className="statusstrip">
+      LOADED ✓ &nbsp; 7+ yrs teaching · 12 courses built/redesigned · 336 PD hrs · 24 certificates ·
+      NCL Spring 2026 #56 team / #59 college · bugs: 0 (allegedly)
+    </div>
+  );
+}
+
+export function Dock() {
+  const { opened, minimized, markOpened, closeMenu } = useOs();
+  const { pathname } = useLocation();
+  const activeKey = keyForPath(pathname);
+  return (
+    <div className="dock">
+      {DOCK_ORDER.filter((k) => opened.includes(k)).map((k) => {
+        const isMin = minimized.includes(k);
+        const cls = !isMin && activeKey === k ? 'dockchip on' : isMin ? 'dockchip min' : 'dockchip';
+        return (
+          <Link
+            key={k}
+            to={WINDOWS[k].path}
+            className={cls}
+            onClick={() => {
+              markOpened(k);
+              closeMenu();
+            }}
+          >
+            {WINDOWS[k].dock}
+          </Link>
+        );
+      })}
+      <span className="hint">open an icon · minimize ▸ sends a window here</span>
+    </div>
+  );
+}

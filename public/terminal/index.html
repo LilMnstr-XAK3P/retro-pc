@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Terminal — LilMnstR OS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="terminal-wrap">
+      <div class="terminal-window" id="terminal">
+        <div class="term-screen" tabindex="0">
+          <div class="term-output"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Engine (copied from Lily's Linux CLI emulator; original load order). -->
+  <script src="js/fs.js"></script>
+  <script src="js/acct.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/shell-parse.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/commands.js"></script>
+  <script src="js/commands-sys.js"></script>
+  <script src="js/cmd-shell.js"></script>
+  <script src="js/cmd-files.js"></script>
+  <script src="js/cmd-text.js"></script>
+  <script src="js/cmd-users.js"></script>
+  <script src="js/cmd-archive.js"></script>
+  <script src="js/cmd-time.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/cmd-proc.js"></script>
+  <script src="js/cmd-systemd.js"></script>
+  <script src="js/cmd-systemctl.js"></script>
+  <script src="js/cmd-sched.js"></script>
+  <script src="js/cmd-log.js"></script>
+  <script src="js/cmd-pkg.js"></script>
+  <script src="js/cmd-apps.js"></script>
+  <script src="js/cmd-container.js"></script>
+  <script src="js/cmd-storage.js"></script>
+  <script src="js/cmd-blockdev.js"></script>
+  <script src="js/cmd-lvm.js"></script>
+  <script src="js/cmd-nfs.js"></script>
+  <script src="js/cmd-net.js"></script>
+  <script src="js/cmd-ssh.js"></script>
+  <script src="js/cmd-nmap.js"></script>
+  <script src="js/cmd-secure.js"></script>
+  <script src="js/cmd-timeboot.js"></script>
+  <script src="js/cmd-awk.js"></script>
+  <script src="js/cmd-script.js"></script>
+  <script src="js/cmd-python.js"></script>
+  <script src="js/terminal.js"></script>
+
+  <!-- Portfolio boot (replaces main.js). -->
+  <script src="boot.js"></script>
+</body>
+</html>

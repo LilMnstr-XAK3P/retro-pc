@@ -3,9 +3,12 @@ import { CalendarClock, Mail, Phone } from 'lucide-react';
 import { profile, socialLinks } from '../data/profile';
 import { siteConfig } from '../data/siteConfig';
 import { ExternalLink } from './ExternalLink';
+import { ContactButton } from './ContactButton';
+import { useHref } from '../classic/base';
 
 export function Footer() {
   const activeSocial = socialLinks.filter((s) => s.url);
+  const href = useHref();
 
   return (
     <footer className="no-print border-t border-stone-200 bg-stone-100/70 dark:border-stone-800 dark:bg-stone-900/50">
@@ -21,25 +24,29 @@ export function Footer() {
           </p>
           <ul className="mt-2 space-y-1 text-sm">
             {profile.emails.map((email) => (
-              <li key={email.address}>
-                <a
-                  href={`mailto:${email.address}`}
-                  className="link inline-flex items-center gap-1.5"
-                >
-                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                  {email.address}
-                </a>
+              <li key={email.label}>
+                <ContactButton
+                  encoded={email.addressEnc}
+                  kind="email"
+                  label="Email"
+                  ariaLabel={`Email ${profile.shortName}`}
+                  icon={<Mail className="h-3.5 w-3.5" aria-hidden="true" />}
+                  className="link inline-flex items-center gap-1.5 bg-transparent p-0"
+                  fallbackHref={profile.bookingUrl}
+                />
               </li>
             ))}
             {profile.office && (
               <li>
-                <a
-                  href={`tel:+1${profile.office.phone.replace(/\D/g, '')}`}
-                  className="link inline-flex items-center gap-1.5"
-                >
-                  <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                  {profile.office.phone}
-                </a>
+                <ContactButton
+                  encoded={profile.office.phoneEnc}
+                  kind="phone"
+                  label="Call office"
+                  ariaLabel={`Call ${profile.shortName}'s office`}
+                  icon={<Phone className="h-3.5 w-3.5" aria-hidden="true" />}
+                  className="link inline-flex items-center gap-1.5 bg-transparent p-0"
+                  fallbackHref={profile.bookingUrl}
+                />
               </li>
             )}
             {profile.bookingUrl && (
@@ -80,7 +87,7 @@ export function Footer() {
             .
           </p>
           <p>
-            <Link to="/cv" className="link">
+            <Link to={href('/cv')} className="link">
               Curriculum Vitae
             </Link>
           </p>

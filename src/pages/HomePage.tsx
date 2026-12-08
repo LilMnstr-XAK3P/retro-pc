@@ -12,9 +12,11 @@ import { professionalDevelopment } from '../data/professionalDevelopment';
 import { publicOnly, sortByDateDesc, featuredItems } from '../lib/dataUtils';
 import { getSiteStats } from '../lib/stats';
 import { siteConfig } from '../data/siteConfig';
+import { useHref } from '../classic/base';
 
 export function HomePage() {
   useSeo(siteConfig.siteName, siteConfig.defaultDescription);
+  const href = useHref();
 
   const stats = getSiteStats();
   const featured = featuredItems(publicOnly(contributions));
@@ -114,7 +116,7 @@ export function HomePage() {
             </article>
           </div>
           <div className="mt-6">
-            <Link to="/contributions" className="link inline-flex items-center gap-1">
+            <Link to={href('/contributions')} className="link inline-flex items-center gap-1">
               All professional contributions
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -177,7 +179,7 @@ export function HomePage() {
           ))}
         </ol>
         <div className="mt-4">
-          <Link to="/professional-development" className="link inline-flex items-center gap-1">
+          <Link to={href('/professional-development')} className="link inline-flex items-center gap-1">
             Full professional-development record
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

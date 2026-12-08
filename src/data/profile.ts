@@ -17,15 +17,19 @@ export const profile = {
   /** Year she began teaching cybersecurity at CSN. Drives the
    *  "years teaching cybersecurity" statistic — edit if incorrect. */
   teachingSince: 2019,
-  emails: [{ label: 'CSN', address: 'lily.morningstar@csn.edu' }],
-  /** Campus office contact. This is a public office phone/address (not a
-   *  private/home number). Set office: null to hide the office section. */
+  /** Email is stored BASE64-ENCODED (addressEnc) so the raw address never
+   *  appears in the page source / bundle / public repo. It is decoded only at
+   *  runtime inside a click handler — see src/lib/contact.ts + ContactButton.
+   *  addressEnc below decodes to the CSN work address. */
+  emails: [{ label: 'CSN', addressEnc: 'bGlseS5tb3JuaW5nc3RhckBjc24uZWR1' }],
+  /** Campus office contact. Public office location; the phone is likewise
+   *  base64-encoded (phoneEnc). Set office: null to hide the office section. */
   office: {
     campus: 'North Las Vegas Campus',
     building: 'Arberry Telecom Building',
     room: 'Office 2721',
     address: '3200 E. Cheyenne Ave, North Las Vegas, NV 89030',
-    phone: '702.651.2653',
+    phoneEnc: 'NzAyLjY1MS4yNjUz',
   },
   /** Microsoft Bookings link for office-hours appointments (via MS Teams).
    *  Set to '' to hide the scheduling buttons everywhere. */

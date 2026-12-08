@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Compass } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
+import { useHref } from '../classic/base';
 
 export function NotFoundPage() {
   useSeo('Page Not Found');
+  const href = useHref();
 
   return (
     <div className="container-content flex flex-col items-center gap-4 py-24 text-center">
@@ -14,7 +16,7 @@ export function NotFoundPage() {
       <p className="max-w-md text-stone-600 dark:text-stone-400">
         The page you are looking for doesn't exist or may have moved.
       </p>
-      <Link to="/" className="btn-primary mt-2">
+      <Link to={href('/')} className="btn-primary mt-2">
         Back to home
       </Link>
     </div>

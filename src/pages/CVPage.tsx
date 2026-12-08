@@ -353,7 +353,9 @@ export function CVPage() {
         <p>
           {profile.primaryTitle} — {profile.institution}
         </p>
-        <p className="text-sm">{profile.emails.map((e) => e.address).join(' · ')}</p>
+        {/* Contact kept off the page source (anti-scrape); point to the
+            portfolio's contact page instead of printing the raw address. */}
+        <p className="text-sm">{siteConfig.siteUrl}/contact</p>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
