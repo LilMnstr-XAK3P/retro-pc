@@ -67,6 +67,8 @@ interface OsContextValue {
   // Safari (the shared app/game/portfolio viewer)
   safariTarget: SafariTarget | null;
   openSafari: (target: SafariTarget) => void;
+  /** Safari calls this once it has shown a target, so reopening Safari later starts at its home page. */
+  clearSafariTarget: () => void;
   /** Unified launcher used by Finder, Terminal, and Safari bookmarks. */
   launch: (action: OpenAction) => void;
   // theme
@@ -156,6 +158,8 @@ export function OsProvider({ children }: { children: ReactNode }) {
     [navigate],
   );
 
+  const clearSafariTarget = useCallback(() => setSafariTarget(null), []);
+
   const launch = useCallback(
     (action: OpenAction) => {
       if (action.kind === 'window') {
@@ -217,6 +221,7 @@ export function OsProvider({ children }: { children: ReactNode }) {
       markOpened,
       safariTarget,
       openSafari,
+      clearSafariTarget,
       launch,
       isDark,
       toggleTheme,
@@ -238,6 +243,7 @@ export function OsProvider({ children }: { children: ReactNode }) {
       markOpened,
       safariTarget,
       openSafari,
+      clearSafariTarget,
       launch,
       isDark,
       toggleTheme,

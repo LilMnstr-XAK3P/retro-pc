@@ -83,7 +83,7 @@ function markUrl(m: Bookmark): string {
 }
 
 export function SafariWindow() {
-  const { safariTarget } = useOs();
+  const { safariTarget, clearSafariTarget } = useOs();
   const [nav, setNav] = useState<{ stack: Page[]; idx: number }>({ stack: [null], idx: 0 });
   const [typed, setTyped] = useState('');
   const [blocked, setBlocked] = useState('');
@@ -105,8 +105,11 @@ export function SafariWindow() {
         return { stack: [...base, safariTarget], idx: base.length };
       });
       setBlocked('');
+      // Consume it: otherwise opening Safari again (desktop icon, dock) would
+      // reload this same page instead of Safari's home page.
+      clearSafariTarget();
     }
-  }, [safariTarget]);
+  }, [safariTarget, clearSafariTarget]);
 
   useEffect(() => {
     setTyped(displayUrl(page));
