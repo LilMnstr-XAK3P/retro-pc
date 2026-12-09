@@ -3,16 +3,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
- * Base path configuration for GitHub Pages.
- *
- * - Project site (https://USERNAME.github.io/portfolio/): base must be '/portfolio/'
- * - User site (https://USERNAME.github.io/):              base must be '/'
- *
- * Override without editing this file by setting the VITE_BASE_PATH
- * environment variable at build time, e.g.:
- *   VITE_BASE_PATH=/ npm run build
+ * Base path. The site is served from the domain root (lilmnstr.com on
+ * Cloudflare Pages), so it defaults to '/'. Override with VITE_BASE_PATH
+ * to serve it from a subpath, e.g. VITE_BASE_PATH=/retro-pc/ npm run build
  */
-const base = process.env.VITE_BASE_PATH ?? '/portfolio/';
+const base = process.env.VITE_BASE_PATH ?? '/';
 
 export default defineConfig({
   base,

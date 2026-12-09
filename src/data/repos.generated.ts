@@ -14,7 +14,7 @@ export const repoSnapshot: RepoSnapshot[] = [
     "fork": false,
     "archived": false,
     "empty": false,
-    "pushedAt": "2026-12-09T19:27:42Z",
+    "pushedAt": "2026-12-09T19:37:18Z",
     "topics": []
   },
   {
@@ -27,7 +27,7 @@ export const repoSnapshot: RepoSnapshot[] = [
     "stars": 0,
     "fork": false,
     "archived": false,
-    "empty": true,
+    "empty": false,
     "pushedAt": "2026-12-09T19:02:29Z",
     "topics": []
   },

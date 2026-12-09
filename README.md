@@ -58,20 +58,9 @@ One-time setup (usually automatic once the `gh-pages` branch exists): **Settings
 
 ### Repository base-path configuration
 
-Vite needs to know the URL path the site is served from:
+The site is hosted on **Cloudflare Pages** at [lilmnstr.com](https://lilmnstr.com). Every push to `main` (plus a daily rebuild that refreshes the repo list) runs `.github/workflows/deploy.yml`: lint → test → build → `wrangler pages deploy`. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (permission: Cloudflare Pages · Edit) and `CLOUDFLARE_ACCOUNT_ID`.
 
-| Deployment                                      | Example URL                                   | Base path     |
-| ----------------------------------------------- | --------------------------------------------- | ------------- |
-| **Project site** (this repo)                    | `https://lilmnstr-xak3p.github.io/portfolio/` | `/portfolio/` |
-| **User site** (repo named `USERNAME.github.io`) | `https://lilmnstr-xak3p.github.io/`           | `/`           |
-
-The base path defaults to `/portfolio/` in [vite.config.ts](vite.config.ts) and can be overridden with an environment variable:
-
-```bash
-VITE_BASE_PATH=/ npm run build
-```
-
-The deploy workflow sets `VITE_BASE_PATH` explicitly — edit `.github/workflows/deploy.yml` if the repo is renamed. If you switch to a **user site**, also set `pathSegmentsToKeep = 0` in `public/404.html` and update `siteUrl` in `src/data/siteConfig.ts`, plus `public/robots.txt` and `public/sitemap.xml`.
+The base path defaults to `/` (domain root). To serve from a subpath, set `VITE_BASE_PATH`, e.g. `VITE_BASE_PATH=/retro-pc/ npm run build`. Response headers (frame protection, asset caching) live in `public/_headers`. Unknown paths fall back to `index.html` (Cloudflare's single-page-app mode), so there is deliberately no `404.html`.
 
 ## Updating content
 
@@ -106,12 +95,12 @@ When adding content, keep link text descriptive and always provide `alt` text fo
 
 The repository is public. `public: false` keeps a record off the **website**, but the data file itself is still visible in the repo — truly sensitive material must not be committed at all. Do not include student names unless explicitly approved.
 
-## Troubleshooting GitHub Pages routing
+## Troubleshooting
 
-- **Direct links / refreshes return 404**: GitHub Pages has no server-side rewrites. This site uses the [spa-github-pages](https://github.com/rafgraph/spa-github-pages) pattern — `public/404.html` redirects unknown paths back to `index.html`, which restores the URL. Make sure `404.html` is deployed and its `pathSegmentsToKeep` matches your site type (1 for project site, 0 for user site).
-- **Blank page after deploy**: the base path is wrong. Confirm `VITE_BASE_PATH` matches the repository name (including both slashes: `/portfolio/`).
-- **Assets 404 after renaming the repo**: update `VITE_BASE_PATH` in the workflow, `siteUrl` in `src/data/siteConfig.ts`, `public/robots.txt`, and `public/sitemap.xml`.
-- **Old content after deploy**: hard-refresh; Pages CDN caching can lag a minute or two.
+- **Direct links / refreshes return 404**: make sure no `404.html` is in `dist/` — its presence turns off Cloudflare's single-page-app fallback.
+- **Blank page after deploy**: the base path is wrong. The workflow builds with `VITE_BASE_PATH: /`.
+- **Deploy step fails with an auth error**: check the `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` repository secrets.
+- **Old content after deploy**: hard-refresh.
 
 ## Repository naming: project site vs. user site
 

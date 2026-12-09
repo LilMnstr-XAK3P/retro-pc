@@ -1,0 +1,12 @@
+# Cloudflare Pages response headers.
+
+/*
+  # Other sites may not show this one inside their own frames (protects the design).
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Vite's hashed bundles never change, so browsers can keep them for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
