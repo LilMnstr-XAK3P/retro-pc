@@ -5,7 +5,7 @@ export const ctfSquad = {
   role: 'Faculty Coach and Mentor',
   description:
     'Professor Morningstar trained CSN cybersecurity students for the Spring and Fall 2026 National Cyber League seasons, preparing them across the full range of competition skill areas.',
-  season: 'Spring & Fall 2026 National Cyber League',
+  season: '2026 National Cyber League',
   skillAreas: [
     'Digital forensics',
     'Network defense',
@@ -30,28 +30,9 @@ export const competitionResults: StudentResult[] = [
     id: 'ncl-fall-2026-college-18',
     title: 'National Cyber League — CSN College Power Ranking',
     detail:
-      '18th nationally in the overall college Power Ranking among 500+ colleges and universities (top team 25th, top individual 28th, participation 17th), up from 59th in Spring 2026',
+      '18th nationally in the overall college Power Ranking among 500+ colleges and universities (top team 25th, top individual 28th, participation 17th)',
     season: 'Fall 2026',
     url: 'https://cyberskyline.com/data/power-ranking/fall-2026-national',
-    verified: true,
-    public: true,
-  },
-  {
-    id: 'ncl-2026-team-56',
-    title: 'National Cyber League — CSN Team Placement',
-    detail: '56th nationally',
-    season: 'Spring 2026',
-    url: 'https://cyberskyline.com/hosted_events/ncl-spring-2026',
-    verified: true,
-    public: true,
-  },
-  {
-    id: 'ncl-2026-college-59',
-    title: 'National Cyber League — CSN College Power Ranking',
-    detail:
-      '59th nationally in the overall college Power Ranking, among approximately 500 colleges and universities',
-    season: 'Spring 2026',
-    url: 'https://cyberskyline.com/data/power-ranking/spring-2026-national',
     verified: true,
     public: true,
   },

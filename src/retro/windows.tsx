@@ -126,7 +126,7 @@ export function WorkWindow() {
         <WorkRow icon="📘" title="CIT 274 — Ethical Hacking Essentials" meta="College of Southern Nevada" tag="redesigned" />
         <WorkRow icon="📘" title="CSEC 110 — Digital Forensics Essentials" meta="College of Southern Nevada" tag="redesigned" />
         <WorkRow icon="🏛️" title="Cybersecurity AAS — Network Security & Digital Forensics" meta="Led degree + certificate redesign · CSN" tag="program lead" />
-        <WorkRow icon="🚩" title="CSN CTF Squad — Faculty Coach & Mentor" meta="NCL Fall 2026 · #18 college Power Ranking nationally (up from #59)" tag="role" />
+        <WorkRow icon="🚩" title="CSN CTF Squad — Faculty Coach & Mentor" meta="NCL Fall 2026 · #18 college Power Ranking nationally" tag="role" />
         <div style={{ marginTop: 14 }}>
           <span className="note" style={{ transform: 'rotate(-2deg)' }}>
             5 courses created · 7 redesigned · 2 AAS pathways led
@@ -536,24 +536,6 @@ export function ContributionWindow() {
 }
 
 /* --------------------------------------------------------- Student Success */
-function RankRow({ title, meta, rank }: { title: string; meta: string; rank: string }) {
-  return (
-    <div className="frow" style={{ justifyContent: 'space-between', gap: 12 }}>
-      <div style={{ flex: '1 1 300px', minWidth: 0 }}>
-        <p className="px" style={{ fontSize: 12, margin: '0 0 4px' }}>
-          {title}
-        </p>
-        <span className="ui" style={{ fontSize: 13, color: 'var(--muted)' }}>
-          {meta}
-        </span>
-      </div>
-      <span className="px" style={{ fontSize: 16, flex: '0 0 auto' }}>
-        {rank}
-      </span>
-    </div>
-  );
-}
-
 export function StudentsWindow() {
   return (
     <Window winKey="students" seoTitle="Student Success">
@@ -578,12 +560,6 @@ export function StudentsWindow() {
             #18 nationally
           </span>
         </div>
-        <RankRow
-          title="NCL — College Power Ranking"
-          meta="Spring 2026 · among ~500 colleges & universities"
-          rank="#59 nationally"
-        />
-        <RankRow title="NCL — CSN Team Placement" meta="Spring 2026" rank="#56 nationally" />
         <p className="px" style={{ fontSize: 11, margin: '16px 0 6px', color: 'var(--teal)' }}>
           Skill areas trained
         </p>

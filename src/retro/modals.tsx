@@ -378,7 +378,7 @@ export function Modals() {
       ['National Curriculum · ACM CCECC', 'CS-Transfer2026: Artificial Intelligence and Data Management', 'Participated in the development of national curricular guidance for AI and data management in community-college computing programs.'],
       ['National Curriculum · ACM CCECC', 'CS-Transfer2026: Cybersecurity and Society, Ethics, and the Profession', "Active contributor proposing Bloom's-taxonomy-aligned revisions that increased rigor and assessment alignment."],
       ['National Assessment · AP', 'AP Cybersecurity Curriculum Evaluation', 'AP Reader / Contributor — evaluated AP Cybersecurity curriculum for alignment with AP expectations.'],
-      ['Student Success', 'National Cyber League Coaching', 'Coached the CSN CTF Squad through the 2026 NCL seasons: CSN rose from 59th (Spring) to 18th (Fall) in the national college Power Ranking among 500+ colleges.'],
+      ['Student Success', 'National Cyber League Coaching', 'Coached the CSN CTF Squad through the 2026 NCL seasons: CSN ranked 18th nationally in the Fall 2026 college Power Ranking among 500+ colleges.'],
       ['Curriculum Leadership', 'CSN Cybersecurity Degree Redesign', 'Led the redesign of two AAS degrees with specialization pathways in cloud security, digital forensics, offensive security, compliance, and AI.'],
       ['Workforce Alignment', 'Industry & CTE Pathway Collaboration', 'Industry-advisory participation and high-school-to-college pathway alignment connecting CSN programs to regional workforce needs.'],
     ];
