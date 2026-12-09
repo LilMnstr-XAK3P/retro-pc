@@ -51,15 +51,17 @@ describe('site tree (Finder / Terminal / Safari share one model)', () => {
     expect(action).toMatchObject({ kind: 'safari', repo: kids[0].repo });
   });
 
-  it('Safari pins CourseCraft, coursecraft.courses, GitHub, then the CSN Cyber Center on top', () => {
+  it('Safari pins CourseCraft, coursecraft.courses, GitHub, the CSN Cyber Center, then AI Today on top', () => {
     expect(featuredBookmarks.map((b) => b.title)).toEqual([
       'CourseCraft',
       'coursecraft.courses',
       'GitHub — LilMnstR-XAK3P',
       'CSN Cyber Security Center',
+      'AI Today — News',
     ]);
-    expect(safariBookmarks.slice(0, 4)).toEqual(featuredBookmarks);
+    expect(safariBookmarks.slice(0, featuredBookmarks.length)).toEqual(featuredBookmarks);
     expect(isAllowedUrl('https://coursecraft.build/')).toBe(true);
+    expect(isAllowedUrl('https://lilmnstr-xak3p.github.io/ai-today/')).toBe(true);
   });
 
   it('Safari app bookmarks are only runnable web apps', () => {

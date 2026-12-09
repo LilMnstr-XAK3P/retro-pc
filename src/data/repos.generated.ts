@@ -4,6 +4,20 @@ import type { RepoSnapshot } from './repos';
 
 export const repoSnapshot: RepoSnapshot[] = [
   {
+    "name": "ai-today",
+    "description": "Daily short updates on AI",
+    "language": "Python",
+    "htmlUrl": "https://github.com/LilMnstr-XAK3P/ai-today",
+    "pagesUrl": "https://lilmnstr-xak3p.github.io/ai-today/",
+    "homepage": "",
+    "stars": 0,
+    "fork": false,
+    "archived": false,
+    "empty": true,
+    "pushedAt": "2026-12-09T17:26:43Z",
+    "topics": []
+  },
+  {
     "name": "retro-pc",
     "description": "My personal website, that will unite all my websites and pages, and apps in one place",
     "language": "JavaScript",
@@ -14,21 +28,7 @@ export const repoSnapshot: RepoSnapshot[] = [
     "fork": false,
     "archived": false,
     "empty": false,
-    "pushedAt": "2026-12-09T16:43:19Z",
-    "topics": []
-  },
-  {
-    "name": "ai-today",
-    "description": "Daily short updates on AI",
-    "language": "",
-    "htmlUrl": "https://github.com/LilMnstr-XAK3P/ai-today",
-    "pagesUrl": "",
-    "homepage": "",
-    "stars": 0,
-    "fork": false,
-    "archived": false,
-    "empty": true,
-    "pushedAt": "2026-12-09T14:54:05Z",
+    "pushedAt": "2026-12-09T16:51:21Z",
     "topics": []
   },
   {

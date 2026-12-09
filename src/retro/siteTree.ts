@@ -25,6 +25,7 @@ import type { WinKey } from './windows.config';
 import { projects } from '../data/projects';
 import { games } from '../data/games';
 import { repos } from '../data/repos';
+import { profile } from '../data/profile';
 
 export type NodeKind = 'folder' | 'section' | 'doc' | 'app' | 'game' | 'portfolio' | 'repo';
 
@@ -288,6 +289,14 @@ export const featuredBookmarks: Bookmark[] = [
     external: 'https://www.csn.edu/cybercenter',
     kind: 'site',
     status: 'live',
+  },
+  {
+    title: 'AI Today — News',
+    description:
+      'Node AI Today: a FidoNet-style bulletin board with a daily AI-written report on what is new in AI.',
+    url: profile.newsUrl || undefined,
+    kind: 'site',
+    status: profile.newsUrl ? 'live' : 'coming-soon',
   },
 ];
 
