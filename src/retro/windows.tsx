@@ -3,6 +3,7 @@ import { Window } from './Window';
 import { useOs } from './osState';
 import { ContactButton } from '../components/ContactButton';
 import { profile } from '../data/profile';
+import { youtubeId } from '../lib/youtube';
 
 const asset = (p: string) => import.meta.env.BASE_URL + p;
 const BOOKING = 'https://outlook.office.com/book/MorningstarOfficeHours@student.csn.edu/?ismsaljsauthenabled';
@@ -602,10 +603,25 @@ function PrRow({ title, meta, href, action }: { title: string; meta: string; hre
           {meta}
         </span>
       </div>
-      <a href={href} target="_blank" rel="noopener" style={{ fontSize: 18, flex: '0 0 auto' }}>
-        {action}
-      </a>
+      <PrAction href={href} action={action} />
     </div>
+  );
+}
+
+/** YouTube links play in the QuickTime window; anything else opens in a new tab. */
+function PrAction({ href, action }: { href: string; action: string }) {
+  const id = youtubeId(href);
+  if (id) {
+    return (
+      <Link to={`/quicktime?v=${id}`} style={{ fontSize: 18, flex: '0 0 auto' }}>
+        ▶ play
+      </Link>
+    );
+  }
+  return (
+    <a href={href} target="_blank" rel="noopener" style={{ fontSize: 18, flex: '0 0 auto' }}>
+      {action}
+    </a>
   );
 }
 
@@ -625,9 +641,7 @@ export function PrWindow() {
               NBC Channel 3, Las Vegas · Apr 2026 · CSN program, Faraday cage, NCL, Linux
             </span>
           </div>
-          <a href="https://youtu.be/7h8iM3HTLyY" target="_blank" rel="noopener" style={{ fontSize: 18, flex: '0 0 auto' }}>
-            watch ↗
-          </a>
+          <PrAction href="https://youtu.be/7h8iM3HTLyY" action="watch ↗" />
         </div>
         <PrRow
           title="NICE Competitions Subgroup Podcast"

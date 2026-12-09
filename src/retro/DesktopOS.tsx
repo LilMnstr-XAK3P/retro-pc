@@ -24,6 +24,7 @@ import { FinderWindow } from './Finder';
 import { TerminalWindow } from './Terminal';
 import { SafariWindow } from './Safari';
 import { DocumentsWindow } from './Documents';
+import { QuickTimeWindow } from './QuickTime';
 
 function DesktopShell() {
   const { menu, closeMenu, modal, closeModal, closeWindow } = useOs();
@@ -76,6 +77,7 @@ function DesktopShell() {
             <Route path="/computer" element={<FinderWindow />} />
             <Route path="/terminal" element={<TerminalWindow />} />
             <Route path="/safari" element={<SafariWindow />} />
+            <Route path="/quicktime" element={<QuickTimeWindow />} />
             <Route path="*" element={<NotFoundWindow />} />
           </Routes>
         </div>
