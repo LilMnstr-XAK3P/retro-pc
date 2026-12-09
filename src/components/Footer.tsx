@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CalendarClock, Mail, Phone } from 'lucide-react';
 import { profile, socialLinks } from '../data/profile';
-import { copyrightLine } from '../data/siteConfig';
+import { copyrightNotice } from '../data/siteConfig';
 import { ExternalLink } from './ExternalLink';
 import { ContactButton } from './ContactButton';
 import { useHref } from '../classic/base';
@@ -80,8 +80,7 @@ export function Footer() {
       <div className="border-t border-stone-200 dark:border-stone-800">
         <div className="container-content flex flex-col gap-2 py-4 text-xs text-stone-500 dark:text-stone-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            {copyrightLine()} Design, code and content may not be copied or reused without
-            written permission.
+            {copyrightNotice()}
           </p>
           <p>
             <Link to={href('/cv')} className="link">

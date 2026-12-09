@@ -511,5 +511,13 @@
   .os .svcgrid { grid-template-columns: 1fr; padding: 10px; }
 }
 
-/* Dock: on narrow screens keep only the copyright line */
-@media (max-width: 760px) { .os .dock .hint .hinthelp { display: none; } }
+/* Status strip: running copyright line */
+.os .statusstrip .marquee { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.os .statusstrip .marquee span { padding-right: 6em; }
+.os .statusstrip:hover .marquee { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .os .statusstrip .marquee { animation: none; width: auto; }
+  .os .statusstrip .marquee span { overflow: hidden; text-overflow: ellipsis; }
+  .os .statusstrip .marquee span[aria-hidden] { display: none; }
+}

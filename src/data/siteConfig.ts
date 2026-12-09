@@ -38,3 +38,8 @@ export function copyrightLine(now: Date = new Date()): string {
   const years = year > since ? `${since}–${year}` : `${since}`;
   return `© ${years} Lily Morningstar. All rights reserved.`;
 }
+
+/** The full notice: copyright line plus the no-reuse sentence. */
+export function copyrightNotice(now: Date = new Date()): string {
+  return `${copyrightLine(now)} Design, code and content may not be copied or reused without written permission.`;
+}

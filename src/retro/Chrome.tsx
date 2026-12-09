@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useOs } from './osState';
 import { WINDOWS, DOCK_ORDER, keyForPath, type WinKey } from './windows.config';
 import { profile } from '../data/profile';
-import { copyrightLine } from '../data/siteConfig';
+import { copyrightNotice } from '../data/siteConfig';
 
 const asset = (p: string) => import.meta.env.BASE_URL + p;
 const GITHUB = 'https://github.com/LilMnstr-XAK3P';
@@ -374,10 +374,16 @@ export function Desktop() {
 }
 
 export function StatusStrip() {
+  const notice = copyrightNotice();
   return (
+    // A running line (marquee). The text is doubled so the loop is seamless;
+    // the copy is hidden from screen readers. Pauses on hover; static when the
+    // visitor prefers reduced motion.
     <div className="statusstrip">
-      LOADED ✓ &nbsp; 7+ yrs teaching · 12 courses built/redesigned · 336 PD hrs · 24 certificates ·
-      NCL Fall 2026 #18 college nationally · bugs: 0 (allegedly)
+      <div className="marquee">
+        <span>{notice}</span>
+        <span aria-hidden="true">{notice}</span>
+      </div>
     </div>
   );
 }
@@ -405,10 +411,7 @@ export function Dock() {
           </Link>
         );
       })}
-      <span className="hint">
-        <span className="hinthelp">open an icon · minimize ▸ sends a window here · </span>
-        {copyrightLine()}
-      </span>
+      <span className="hint">open an icon · minimize ▸ sends a window here</span>
     </div>
   );
 }
