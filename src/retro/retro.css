@@ -62,7 +62,9 @@
 
 /* desktop */
 .os .desktop { flex: 1 1 auto; position: relative; overflow: hidden; }
-.os .deskicons { position: absolute; left: 22px; top: 18px; display: flex; flex-direction: column; gap: 14px; z-index: 1; }
+/* Bounded top+bottom so icons that don't fit wrap into a 2nd column instead of
+   sliding under the status strip (7 icons ≈ 690px, more than a laptop screen). */
+.os .deskicons { position: absolute; left: 22px; top: 14px; bottom: 14px; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 10px 14px; z-index: 1; }
 .os .desktrash { position: absolute; right: 22px; bottom: 18px; z-index: 1; display: flex; align-items: flex-end; gap: 16px; }
 .os .ico { width: 120px; text-align: center; text-decoration: none; display: block; color: var(--ink); background: none; border: none; cursor: pointer; font: inherit; padding: 0; }
 .os .ico .lbl { font-size: 19px; background: var(--ink); color: var(--desk); display: inline-block; padding: 0 7px; }
@@ -401,3 +403,37 @@
 .os .sffav .sfbk { display: inline-flex; align-items: center; gap: 4px; font-family: 'VT323', monospace; font-size: 14px; background: var(--bar); border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px; cursor: pointer; color: var(--ink); text-decoration: none; }
 .os .sffav .sfbk:hover { background: var(--win); }
 .os .sffav .sfbk.dim { opacity: 0.6; }
+
+/* ===== GitHub-style repo page (inside Safari) — always a light "web page" ===== */
+.os .ghpage { min-height: 100%; box-sizing: border-box; background: #fff; color: #1f2328; font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.5; padding: 16px 20px 28px; }
+.os .ghpage a { color: #0969da; text-decoration: none; }
+.os .ghpage a:hover { text-decoration: underline; }
+.os .ghtop { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid #d0d7de; }
+.os .ghcat { font-size: 22px; }
+.os .ghcrumb { font-size: 19px; overflow-wrap: anywhere; }
+.os .ghpill { font-size: 12px; border: 1px solid #d0d7de; border-radius: 999px; padding: 0 8px; color: #59636e; }
+.os .ghpage .ghbtn { margin-left: auto; font-size: 13px; font-weight: 600; color: #1f2328; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 4px 12px; }
+.os .ghpage .ghbtn:hover { background: #eef1f4; text-decoration: none; }
+.os .ghdesc { margin: 12px 0 6px; font-size: 15px; }
+.os .ghtopics { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.os .ghtopic { font-size: 12px; font-weight: 500; color: #0969da; background: #ddf4ff; border-radius: 999px; padding: 1px 10px; }
+.os .ghstats { display: flex; flex-wrap: wrap; gap: 16px; color: #59636e; font-size: 13px; margin: 8px 0 14px; }
+.os .ghmsg { color: #59636e; margin: 12px 0; }
+.os .ghbox { border: 1px solid #d0d7de; border-radius: 6px; margin: 14px 0; overflow: hidden; }
+.os .ghboxh { display: flex; justify-content: space-between; background: #f6f8fa; border-bottom: 1px solid #d0d7de; padding: 8px 14px; font-weight: 600; font-size: 13px; }
+.os .ghmuted { color: #59636e; font-weight: 400; }
+.os .ghfiles { list-style: none; margin: 0; padding: 0; }
+.os .ghfiles li { display: flex; gap: 10px; padding: 6px 14px; border-top: 1px solid #eaeef2; }
+.os .ghfiles li:first-child { border-top: 0; }
+.os .ghreadme { padding: 16px 22px; overflow-wrap: anywhere; }
+.os .ghreadme h1, .os .ghreadme h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 4px; margin: 20px 0 12px; }
+.os .ghreadme h1 { font-size: 26px; }
+.os .ghreadme h2 { font-size: 21px; }
+.os .ghreadme h3 { font-size: 17px; margin: 18px 0 8px; }
+.os .ghreadme img { max-width: 100%; height: auto; }
+.os .ghreadme pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow: auto; font-size: 13px; }
+.os .ghreadme code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 85%; background: #eff1f3; border-radius: 4px; padding: 1px 4px; }
+.os .ghreadme pre code { background: none; padding: 0; }
+.os .ghreadme table { border-collapse: collapse; display: block; overflow: auto; }
+.os .ghreadme th, .os .ghreadme td { border: 1px solid #d0d7de; padding: 5px 12px; }
+.os .ghreadme blockquote { margin: 0; padding: 0 14px; color: #59636e; border-left: 4px solid #d0d7de; }

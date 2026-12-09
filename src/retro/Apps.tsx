@@ -1,34 +1,29 @@
-import { useMemo, useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { Window } from './Window';
 import { useOs } from './osState';
 import { projects } from '../data/projects';
 import type { Project } from '../data/types';
 
 /**
- * The Apps window: a 1998-Mac "Software" catalog (master–detail).
- *   Left  — the catalog index (every public app), filterable by availability.
+ * The Apps window: a 1998-Mac "Software" catalog (master–detail) of web apps
+ * that actually RUN in the browser.
+ *   Left  — the catalog index.
  *   Right — the selected app as an Apple-Installer-style card: icon, faux
  *           metadata, blurb, technologies, and a bottom-right OPEN button
  *           (the Mac "default button", complete with its ring).
  *
- * Launchable apps (those with a demoUrl in projects.ts) open INSIDE Safari
- * after a quick install-thermometer wink. Apps without a demoUrl read as
- * "Not installed / Coming soon" — no GitHub links anywhere.
+ * OPEN loads the live app as a page inside Safari after a quick
+ * install-thermometer wink. Source code lives elsewhere: Computer →
+ * Applications lists every GitHub repo.
  *
- * Owner: add apps by editing src/data/projects.ts. An app becomes launchable
- * the moment it has a `demoUrl`; everything else is handled automatically.
+ * Owner: an app appears here as soon as its entry in src/data/projects.ts has
+ * a `demoUrl`.
  */
 
-type Avail = 'available' | 'coming';
-
-const apps = projects.filter((p) => p.public);
+const apps = projects.filter((p) => p.public && !!p.demoUrl);
 
 const BADGE_COLORS = ['var(--green)', 'var(--blue)', 'var(--teal)', 'var(--amber)'];
 const BADGE_INK = ['#07160d', '#061225', '#06211c', '#1b1a16'];
-
-function availOf(p: Project): Avail {
-  return p.demoUrl ? 'available' : 'coming';
-}
 
 /** Short 2–3 char badge from the app's title (digits kept, else initials). */
 function badgeOf(p: Project): string {
@@ -46,27 +41,15 @@ function sizeOf(p: Project): number {
 }
 
 function versionOf(p: Project): string {
-  if (p.demoUrl) return '1.0';
-  if (p.status === 'planned') return '0.1a';
-  if (p.status === 'in-development') return '0.9b';
-  return '1.0';
+  return p.status === 'in-development' ? '0.9b' : '1.0';
 }
 
 function statusLabel(p: Project): string {
-  if (p.demoUrl) return 'Available';
-  switch (p.status) {
-    case 'planned':
-      return 'Coming soon';
-    case 'in-development':
-      return 'In development';
-    default:
-      return 'Not installed';
-  }
+  return p.status === 'in-development' ? 'Available · beta' : 'Available';
 }
 
 export function AppsWindow() {
   const { openSafari } = useOs();
-  const [filter, setFilter] = useState<'all' | Avail>('all');
   const [selId, setSelId] = useState<string>(apps[0]?.id ?? '');
   const [installing, setInstalling] = useState(false);
   const timers = useRef<number[]>([]);
@@ -78,13 +61,8 @@ export function AppsWindow() {
     [],
   );
 
-  const shown = useMemo(
-    () => (filter === 'all' ? apps : apps.filter((p) => availOf(p) === filter)),
-    [filter],
-  );
-
-  // Keep a valid selection when the filter hides the current app.
-  const selected = shown.find((p) => p.id === selId) ?? shown[0] ?? apps.find((p) => p.id === selId);
+  const shown = apps;
+  const selected = apps.find((p) => p.id === selId) ?? apps[0];
   const idx = apps.findIndex((p) => p.id === selected?.id);
 
   const pick = (id: string) => {
@@ -104,43 +82,24 @@ export function AppsWindow() {
     timers.current.push(t);
   };
 
-  const counts = {
-    all: apps.length,
-    available: apps.filter((p) => availOf(p) === 'available').length,
-    coming: apps.filter((p) => availOf(p) === 'coming').length,
-  };
-
   return (
     <Window winKey="apps" seoTitle="Apps">
       <div className="winbody appbody">
         {/* Catalog index */}
         <div className="appside">
-          <div className="appcat" role="tablist" aria-label="Filter software">
-            {(['all', 'available', 'coming'] as const).map((f) => (
-              <button
-                key={f}
-                type="button"
-                role="tab"
-                aria-selected={filter === f}
-                className={`appcatbtn${filter === f ? ' sel' : ''}`}
-                onClick={() => setFilter(f)}
-              >
-                {f === 'all' ? 'All' : f === 'available' ? 'Available' : 'Soon'}
-                <span className="appcatn">{counts[f]}</span>
-              </button>
-            ))}
+          <div className="appcat">
+            <span className="appcatbtn sel">
+              Web apps<span className="appcatn">{apps.length}</span>
+            </span>
           </div>
           <ul className="applist">
             {shown.map((p) => {
               const i = apps.indexOf(p);
-              const avail = availOf(p);
               return (
                 <li key={p.id}>
                   <button
                     type="button"
-                    className={`approw${selected?.id === p.id ? ' sel' : ''}${
-                      avail === 'coming' ? ' dim' : ''
-                    }`}
+                    className={`approw${selected?.id === p.id ? ' sel' : ''}`}
                     onClick={() => pick(p.id)}
                   >
                     <span
@@ -149,11 +108,9 @@ export function AppsWindow() {
                       aria-hidden="true"
                     />
                     <span className="appname">{p.title}</span>
-                    {avail === 'available' && (
-                      <span className="appok" aria-hidden="true">
-                        ●
-                      </span>
-                    )}
+                    <span className="appok" aria-hidden="true">
+                      ●
+                    </span>
                   </button>
                 </li>
               );

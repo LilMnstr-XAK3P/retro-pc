@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild daily so new GitHub repos show up in Computer → Applications.
+  schedule:
+    - cron: '0 13 * * *'
   workflow_dispatch:
 
 permissions:
@@ -37,6 +40,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
+          # Lets scripts/fetch-repos.mjs list repos without hitting the anonymous rate limit.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # '/retro-pc/' for the GitHub Pages test site
           # (username.github.io/retro-pc/). Use '/' once it moves to lilmnstr.com.
           VITE_BASE_PATH: /retro-pc/

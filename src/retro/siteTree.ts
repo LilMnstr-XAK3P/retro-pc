@@ -6,7 +6,8 @@
  *     start-page bookmarks.
  *
  * Layout mirrors a Mac home folder (~):
- *   ~/Applications   → your apps (open inside Safari)
+ *   ~/Applications   → every public GitHub repo (opens a GitHub-style repo
+ *                      page inside Safari — the code, not the running app)
  *   ~/Games          → your games (open inside Safari)
  *   ~/Documents      → CV, contact card, certificates (open desktop windows)
  *   ~/Sites/lilmnstr.com → the full portfolio; its children are the section
@@ -15,12 +16,17 @@
  * Opening a node resolves to one action (see `nodeAction`):
  *   - a section/doc → open that desktop WINDOW (windows are real URLs)
  *   - an app/game/portfolio → open it INSIDE the Safari window
+ *   - a repo → open its GitHub-style repo page inside Safari
+ *
+ * Runnable web apps are NOT in this tree: they live in the desktop Apps window
+ * (src/retro/Apps.tsx), fed by projects with a `demoUrl`.
  */
 import type { WinKey } from './windows.config';
 import { projects } from '../data/projects';
 import { games } from '../data/games';
+import { repos } from '../data/repos';
 
-export type NodeKind = 'folder' | 'section' | 'doc' | 'app' | 'game' | 'portfolio';
+export type NodeKind = 'folder' | 'section' | 'doc' | 'app' | 'game' | 'portfolio' | 'repo';
 
 export interface TreeNode {
   /** Filesystem + display name (what `ls` and Finder show). */
@@ -35,6 +41,8 @@ export interface TreeNode {
   url?: string;
   /** Internal app route to open inside Safari (e.g. the classic portfolio). */
   route?: string;
+  /** Repo nodes: the GitHub repository name to show inside Safari. */
+  repo?: string;
   /** Plain-text body, shown by `cat` in the Terminal and the Finder preview. */
   text?: string;
   status?: 'live' | 'coming-soon';
@@ -43,22 +51,39 @@ export interface TreeNode {
 /** What happens when a node is opened, resolved once for all three surfaces. */
 export type OpenAction =
   | { kind: 'window'; winKey: WinKey; title: string }
-  | { kind: 'safari'; title: string; url?: string; route?: string; status?: 'live' | 'coming-soon' }
+  | {
+      kind: 'safari';
+      title: string;
+      url?: string;
+      route?: string;
+      repo?: string;
+      status?: 'live' | 'coming-soon';
+    }
   | { kind: 'info'; title: string; text: string }
   | { kind: 'folder' };
 
 /** The live portfolio shown as "the full website" inside Safari. */
 export const PORTFOLIO_ROUTE = '/classic';
 
+/** Runnable web apps (projects with a live demoUrl) — Safari bookmarks only. */
 const appNodes: TreeNode[] = projects
-  .filter((p) => p.public)
+  .filter((p) => p.public && p.demoUrl)
   .map((p) => ({
     name: p.title,
     kind: 'app' as const,
     description: p.description,
-    url: p.demoUrl || '',
-    status: (p.demoUrl ? 'live' : 'coming-soon') as 'live' | 'coming-soon',
+    url: p.demoUrl,
+    status: 'live' as const,
   }));
+
+/** Every public GitHub repo — the Finder's ~/Applications folder. */
+const repoNodes: TreeNode[] = repos.map((r) => ({
+  name: r.name,
+  kind: 'repo' as const,
+  description: r.description || `GitHub repository${r.language ? ` · ${r.language}` : ''}`,
+  repo: r.name,
+  status: 'live' as const,
+}));
 
 const gameNodes: TreeNode[] = games
   .filter((g) => g.public)
@@ -94,7 +119,7 @@ const README = [
   "This isn't a real Mac — it's Professor Lily Morningstar's portfolio, built to",
   'behave like a desktop. Everything here is navigable:',
   '',
-  '  ~/Applications   the apps Lily builds (open them in Safari)',
+  "  ~/Applications   Lily's GitHub repos (open one to browse its code)",
   '  ~/Games          browser games to play (open them in Safari)',
   '  ~/Documents      CV, contact card, certificates',
   '  ~/Sites          the full lilmnstr.com portfolio',
@@ -112,8 +137,8 @@ export const homeTree: TreeNode = {
     {
       name: 'Applications',
       kind: 'folder',
-      description: 'Apps Lily built.',
-      children: appNodes,
+      description: "Lily's GitHub repositories.",
+      children: repoNodes,
     },
     {
       name: 'Games',
@@ -177,6 +202,8 @@ export function nodeAction(node: TreeNode): OpenAction {
       };
     case 'portfolio':
       return { kind: 'safari', title: node.name, route: node.route, status: 'live' };
+    case 'repo':
+      return { kind: 'safari', title: node.name, repo: node.repo, status: 'live' };
     case 'folder':
     default:
       return { kind: 'folder' };

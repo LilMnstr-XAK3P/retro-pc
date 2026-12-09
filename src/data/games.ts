@@ -16,13 +16,13 @@ import type { GameEntry } from './types';
  */
 export const games: GameEntry[] = [
   {
-    id: 'coming-soon',
-    title: 'More games coming soon',
+    id: 'operation-forbidden-bricks',
+    title: 'Operation: The Forbidden Bricks',
     description:
-      "Lily is building browser games to practice cybersecurity and problem-solving. Check back — they'll appear here and be playable right inside this desktop.",
-    url: '',
-    status: 'coming-soon',
-    tags: ['placeholder'],
+      'A holiday-themed digital forensics game Lily made for her CSEC 110 students to play at the class holiday party.',
+    url: 'https://lilmnstr-xak3p.github.io/Operation-Forbidden-Bricks/',
+    status: 'live',
+    tags: ['forensics', 'holiday'],
     public: true,
   },
 ];

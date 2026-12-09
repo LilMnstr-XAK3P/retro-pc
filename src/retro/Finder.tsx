@@ -10,6 +10,7 @@ const ICONS: Record<string, string> = {
   app: '🧩',
   game: '🎮',
   portfolio: '🌐',
+  repo: '📦',
 };
 
 function isContainer(n: TreeNode) {
@@ -104,7 +105,7 @@ export function FinderWindow() {
           )}
         </div>
         <div className="fdrhint">
-          Double-click to open · folders drill in · apps &amp; games open in Safari
+          Double-click to open · folders drill in · repos &amp; games open in Safari
         </div>
       </div>
     </Window>

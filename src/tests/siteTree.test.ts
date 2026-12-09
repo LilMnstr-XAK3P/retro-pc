@@ -40,6 +40,22 @@ describe('site tree (Finder / Terminal / Safari share one model)', () => {
     }
   });
 
+  it('Applications lists GitHub repos that open as repo pages, minus hidden ones', () => {
+    const apps = childNamed(homeTree, 'Applications');
+    const kids = apps.children ?? [];
+    expect(kids.length).toBeGreaterThan(0);
+    expect(kids.every((c) => c.kind === 'repo' && !!c.repo)).toBe(true);
+    expect(kids.some((c) => c.name === 'LilMnstR-vs-DeadLine')).toBe(false);
+    const action = nodeAction(kids[0]);
+    expect(action).toMatchObject({ kind: 'safari', repo: kids[0].repo });
+  });
+
+  it('Safari app bookmarks are only runnable web apps', () => {
+    const apps = safariBookmarks.filter((b) => b.kind === 'app');
+    expect(apps.length).toBeGreaterThan(0);
+    expect(apps.every((b) => b.status === 'live' && /^https:\/\//.test(b.url ?? ''))).toBe(true);
+  });
+
   it('Safari allowlist includes the portfolio and rejects outside URLs', () => {
     expect(safariBookmarks.some((b) => b.kind === 'portfolio')).toBe(true);
     expect(isAllowedUrl(PORTFOLIO_ROUTE + '/teaching')).toBe(true);

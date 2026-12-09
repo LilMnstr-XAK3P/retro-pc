@@ -4,6 +4,9 @@ import type { Project } from './types';
  * Project cards shown on the AI Leadership page (tag 'ai') and anywhere
  * featured projects appear.
  *
+ * An entry with a `demoUrl` also appears in the retro desktop's Apps window,
+ * where it runs as a live page inside Safari.
+ *
  * TODO (owner): review the short descriptions below — they are written
  * from repository names and should be refined with real project details,
  * outcomes, and screenshots (add images under public/images/projects/).
@@ -66,6 +69,7 @@ export const projects: Project[] = [
       'Degree Advisor web and mobile app helping students navigate cybersecurity degree pathways, course sequencing, and specialization options.',
     technologies: ['TypeScript', 'AI', 'Retrieval-Augmented Generation'],
     repoUrl: 'https://github.com/LilMnstr-XAK3P/degree-advisor',
+    demoUrl: 'https://lilmnstr-xak3p.github.io/degree-advisor/',
     visibility: 'public',
     tags: ['ai', 'curriculum', 'advising'],
     featured: true,
@@ -79,6 +83,7 @@ export const projects: Project[] = [
       'Development and editing of the CSN Cyber Center web page — program information and resources for cybersecurity students.',
     technologies: ['TypeScript', 'React', 'AI'],
     repoUrl: 'https://github.com/LilMnstr-XAK3P/cybercenter',
+    demoUrl: 'https://lilmnstr-xak3p.github.io/cybercenter/',
     visibility: 'public',
     tags: ['ai', 'cybersecurity', 'student-success'],
     public: true,
@@ -114,6 +119,58 @@ export const projects: Project[] = [
     technologies: ['AI fluency', 'Instructional design'],
     visibility: 'private',
     tags: ['ai', 'teaching', 'ai-fluency'],
+    public: true,
+  },
+  {
+    id: 'linux-plus-exam',
+    title: 'Linux+ XK0-006 Practice Exam',
+    status: 'active',
+    // TODO (owner): refine this description.
+    description: 'Practice exam simulation for the CompTIA Linux+ (XK0-006) certification.',
+    technologies: ['HTML', 'JavaScript'],
+    repoUrl: 'https://github.com/LilMnstR-XAK3P/Linux-Plus-Exam-SImulation',
+    demoUrl: 'https://lilmnstr-xak3p.github.io/Linux-Plus-Exam-SImulation/',
+    visibility: 'public',
+    tags: ['linux', 'certification'],
+    public: true,
+  },
+  {
+    id: 'syllabus-scavenger-hunt',
+    title: 'Syllabus Scavenger Hunt',
+    status: 'active',
+    description:
+      'Turns course syllabi into customizable CTF-style orientation games, helping students explore essential policies, deadlines, resources, and expectations through interactive challenges.',
+    technologies: ['TypeScript', 'Gamification'],
+    repoUrl: 'https://github.com/LilMnstR-XAK3P/syllabi-ctf',
+    demoUrl: 'https://lilmnstr-xak3p.github.io/syllabi-ctf/',
+    visibility: 'public',
+    tags: ['teaching', 'ctf', 'gamification'],
+    public: true,
+  },
+  {
+    id: 'cybertober-csn',
+    title: 'Cybertober 2026',
+    status: 'active',
+    // TODO (owner): refine this description.
+    description: 'The Cybertober 2026 event site for College of Southern Nevada students.',
+    technologies: ['JavaScript'],
+    repoUrl: 'https://github.com/LilMnstR-XAK3P/cybertober-csn',
+    demoUrl: 'https://lilmnstr-xak3p.github.io/cybertober-csn/',
+    visibility: 'public',
+    tags: ['events', 'cybersecurity'],
+    public: true,
+  },
+  {
+    id: 'cybertober-lied',
+    title: 'LIED Cybertober 2026',
+    status: 'active',
+    // TODO (owner): refine this description.
+    description: 'The LIED Cybertober 2026 event site.',
+    technologies: ['JavaScript'],
+    repoUrl: 'https://github.com/LilMnstR-XAK3P/cybertober-lied-your-way',
+    demoUrl: 'https://lilmnstr-xak3p.github.io/cybertober-lied-your-way/',
+    visibility: 'public',
+    tags: ['events', 'cybersecurity'],
     public: true,
   },
 ];

@@ -19,6 +19,8 @@ export interface SafariTarget {
   url?: string;
   /** Internal app route, e.g. the classic portfolio at /classic. */
   route?: string;
+  /** GitHub repo name: shows a GitHub-style repo page (not an iframe). */
+  repo?: string;
   status?: 'live' | 'coming-soon';
 }
 
@@ -158,6 +160,7 @@ export function OsProvider({ children }: { children: ReactNode }) {
           title: action.title,
           url: action.url,
           route: action.route,
+          repo: action.repo,
           status: action.status,
         });
       }

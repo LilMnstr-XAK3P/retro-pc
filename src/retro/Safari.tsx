@@ -3,6 +3,8 @@ import { Window } from './Window';
 import { useOs, type SafariTarget } from './osState';
 import { safariBookmarks, isAllowedUrl, type Bookmark } from './siteTree';
 import { profile, socialLinks } from '../data/profile';
+import { GITHUB_USER, repos } from '../data/repos';
+import { RepoPage } from './RepoPage';
 
 /** A page shown in Safari. `null` is the start / home page. */
 type Page = SafariTarget | null;
@@ -46,6 +48,7 @@ function pageSrc(page: Page): string | undefined {
 
 function displayUrl(page: Page): string {
   if (!page) return '';
+  if (page.repo) return `github.com/${GITHUB_USER}/${page.repo}`;
   if (page.route) return 'lilmnstr.com' + page.route.replace('/classic', '');
   if (page.url) return page.url.replace(/^https?:\/\//, '');
   return page.title;
@@ -139,6 +142,15 @@ export function SafariWindow() {
     const raw = typed.trim();
     if (!raw) return;
     const url = /^https?:\/\//.test(raw) ? raw : 'https://' + raw;
+    // github.com/LilMnstR-XAK3P/<repo> → the in-Safari repo page.
+    const gh = url.match(/^https?:\/\/(?:www\.)?github\.com\/([^/?#]+)\/([^/?#]+)/i);
+    if (gh && gh[1].toLowerCase() === GITHUB_USER.toLowerCase()) {
+      const r = repos.find((x) => x.name.toLowerCase() === gh[2].toLowerCase());
+      if (r) {
+        openPage({ title: r.name, repo: r.name, status: 'live' });
+        return;
+      }
+    }
     if (isAllowedUrl(url) || isAllowedUrl(raw)) {
       const mark = safariBookmarks.find((b) => b.url && (url.startsWith(b.url) || raw.startsWith(b.url)));
       if (mark) openMark(mark);
@@ -246,6 +258,8 @@ export function SafariWindow() {
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               onLoad={() => setLoading(false)}
             />
+          ) : page?.repo ? (
+            <RepoPage name={page.repo} />
           ) : page ? (
             <ComingSoon title={page.title} />
           ) : (
@@ -269,7 +283,7 @@ export function SafariWindow() {
             </span>
           )}
           <span className="sfzone" aria-hidden="true">
-            🔒 lilmnstr.com
+            🔒 {page?.repo ? 'github.com' : 'lilmnstr.com'}
           </span>
         </div>
       </div>
