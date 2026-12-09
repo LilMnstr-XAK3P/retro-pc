@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>Terminal — LilMnstR OS</title>
-  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Cache-bust: load every file with this page's ?v=<build id> (set by the
+    // desktop's Terminal window) so a new deploy never runs stale scripts.
+    window.__V = new URLSearchParams(location.search).get('v') || '';
+    document.write('<link rel="stylesheet" href="css/style.css?v=' + window.__V + '">');
+  </script>
 </head>
 <body>
   <div class="app">
@@ -18,44 +23,50 @@
     </div>
   </div>
 
-  <!-- Engine (copied from Lily's Linux CLI emulator; original load order). -->
-  <script src="js/fs.js"></script>
-  <script src="js/acct.js"></script>
-  <script src="js/seed.js"></script>
-  <script src="js/shell-parse.js"></script>
-  <script src="js/shell.js"></script>
-  <script src="js/commands.js"></script>
-  <script src="js/commands-sys.js"></script>
-  <script src="js/cmd-shell.js"></script>
-  <script src="js/cmd-files.js"></script>
-  <script src="js/cmd-text.js"></script>
-  <script src="js/cmd-users.js"></script>
-  <script src="js/cmd-archive.js"></script>
-  <script src="js/cmd-time.js"></script>
-  <script src="js/journal.js"></script>
-  <script src="js/cmd-proc.js"></script>
-  <script src="js/cmd-systemd.js"></script>
-  <script src="js/cmd-systemctl.js"></script>
-  <script src="js/cmd-sched.js"></script>
-  <script src="js/cmd-log.js"></script>
-  <script src="js/cmd-pkg.js"></script>
-  <script src="js/cmd-apps.js"></script>
-  <script src="js/cmd-container.js"></script>
-  <script src="js/cmd-storage.js"></script>
-  <script src="js/cmd-blockdev.js"></script>
-  <script src="js/cmd-lvm.js"></script>
-  <script src="js/cmd-nfs.js"></script>
-  <script src="js/cmd-net.js"></script>
-  <script src="js/cmd-ssh.js"></script>
-  <script src="js/cmd-nmap.js"></script>
-  <script src="js/cmd-secure.js"></script>
-  <script src="js/cmd-timeboot.js"></script>
-  <script src="js/cmd-awk.js"></script>
-  <script src="js/cmd-script.js"></script>
-  <script src="js/cmd-python.js"></script>
-  <script src="js/terminal.js"></script>
-
-  <!-- Portfolio boot (replaces main.js). -->
-  <script src="boot.js"></script>
+  <!-- Engine (copied from Lily's Linux CLI emulator; original load order),
+       then the portfolio boot (replaces main.js). Written synchronously so
+       the order is kept; each file carries the ?v= cache-buster. -->
+  <script>
+    [
+      'js/fs.js',
+      'js/acct.js',
+      'js/seed.js',
+      'js/shell-parse.js',
+      'js/shell.js',
+      'js/commands.js',
+      'js/commands-sys.js',
+      'js/cmd-shell.js',
+      'js/cmd-files.js',
+      'js/cmd-text.js',
+      'js/cmd-users.js',
+      'js/cmd-archive.js',
+      'js/cmd-time.js',
+      'js/journal.js',
+      'js/cmd-proc.js',
+      'js/cmd-systemd.js',
+      'js/cmd-systemctl.js',
+      'js/cmd-sched.js',
+      'js/cmd-log.js',
+      'js/cmd-pkg.js',
+      'js/cmd-apps.js',
+      'js/cmd-container.js',
+      'js/cmd-storage.js',
+      'js/cmd-blockdev.js',
+      'js/cmd-lvm.js',
+      'js/cmd-nfs.js',
+      'js/cmd-net.js',
+      'js/cmd-ssh.js',
+      'js/cmd-nmap.js',
+      'js/cmd-secure.js',
+      'js/cmd-timeboot.js',
+      'js/cmd-awk.js',
+      'js/cmd-script.js',
+      'js/cmd-python.js',
+      'js/terminal.js',
+      'boot.js'
+    ].forEach(function (f) {
+      document.write('<script src="' + f + '?v=' + window.__V + '"><\/script>');
+    });
+  </script>
 </body>
 </html>

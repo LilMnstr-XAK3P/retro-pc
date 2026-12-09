@@ -1,6 +1,7 @@
 import { Window } from './Window';
 
-const SRC = import.meta.env.BASE_URL.replace(/\/$/, '') + '/terminal/index.html';
+// ?v= changes every deploy, so browsers never reuse an old cached Terminal.
+const SRC = import.meta.env.BASE_URL.replace(/\/$/, '') + '/terminal/index.html?v=' + __BUILD_ID__;
 
 /**
  * The Terminal window. The interactive shell itself is a copy of Lily's Linux

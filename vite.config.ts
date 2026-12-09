@@ -17,6 +17,11 @@ const base = process.env.VITE_BASE_PATH ?? '/portfolio/';
 export default defineConfig({
   base,
   plugins: [react()],
+  define: {
+    // Changes every build; appended to the Terminal's files (public/terminal,
+    // which Vite doesn't fingerprint) so a deploy never runs a stale copy.
+    __BUILD_ID__: JSON.stringify(Date.now().toString(36)),
+  },
   test: {
     environment: 'jsdom',
     globals: true,
