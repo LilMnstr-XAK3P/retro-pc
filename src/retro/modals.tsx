@@ -335,14 +335,14 @@ export function Modals() {
 
   if (modal === 'expertise') {
     const items: [string, string, string][] = [
-      ['🐧', 'Linux Systems Administration', 'Red Hat Academy instruction, SCORM-based Linux simulations, and hands-on systems administration courses.'],
+      ['🤖', 'AI in Higher Education', 'AI fluency, responsible AI, curriculum evaluation, and institutional AI policy leadership.'],
+      ['📊', 'Assessment & Learning Analytics', 'Evidence-driven assessment design, learning analytics, and metacognitive student reflection.'],
+      ['📚', 'Curriculum & Program Development', "Degree redesigns, new course creation, and Bloom's-aligned learning-outcome development."],
       ['🛡️', 'Cybersecurity Education', 'Certification-aligned instruction across Security+, Network+, ethical hacking, and security operations.'],
       ['🔎', 'Digital Forensics', 'Digital and network forensics courses, CHFI-aligned pathways, and applied investigation labs.'],
-      ['🤖', 'AI in Higher Education', 'AI fluency, responsible AI, curriculum evaluation, and institutional AI policy leadership.'],
-      ['📚', 'Curriculum & Program Development', "Degree redesigns, new course creation, and Bloom's-aligned learning-outcome development."],
       ['🎮', 'Experiential & Gamified Learning', 'Capture-the-Flag learning, simulations, and gamified labs that build real confidence and skill.'],
+      ['🐧', 'Linux Systems Administration', 'Red Hat Academy instruction, SCORM-based Linux simulations, and hands-on systems administration courses.'],
       ['💼', 'Workforce Development', 'Industry advisory collaboration, CTE pathway alignment, and certification-aligned degree design.'],
-      ['📊', 'Assessment & Learning Analytics', 'Evidence-driven assessment design, learning analytics, and metacognitive student reflection.'],
     ];
     return (
       <ModalBox title="Areas of Expertise" label="Areas of Expertise" maxWidth={660}>
