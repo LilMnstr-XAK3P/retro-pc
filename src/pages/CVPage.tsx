@@ -14,6 +14,7 @@ import { serviceRoles, volunteerRoles } from '../data/service';
 import { experience } from '../data/experience';
 import { ctfSquad, competitionResults } from '../data/studentSuccess';
 import { mediaItems } from '../data/media';
+import { ExternalLink } from '../components/ExternalLink';
 import { currentResearch, researchInterests } from '../data/research';
 import { siteConfig } from '../data/siteConfig';
 import { publicOnly, sortByDateDesc } from '../lib/dataUtils';
@@ -255,6 +256,16 @@ function buildSections(): CVSection[] {
                 .map((r) => (
                   <li key={r.id}>
                     {r.season}: {r.detail}
+                    {r.url && (
+                      <>
+                        {' '}
+                        (
+                        <ExternalLink href={r.url} className="link">
+                          official ranking
+                        </ExternalLink>
+                        )
+                      </>
+                    )}
                   </li>
                 ))}
             </ul>

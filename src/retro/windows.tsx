@@ -560,6 +560,15 @@ export function StudentsWindow() {
             #18 nationally
           </span>
         </div>
+        <p className="ui" style={{ fontSize: 14, margin: '8px 0 0' }}>
+          <a
+            href="https://cyberskyline.com/data/power-ranking/fall-2026-national"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ▸ Official Fall 2026 ranking board (Cyber Skyline) ↗
+          </a>
+        </p>
         <p className="px" style={{ fontSize: 11, margin: '16px 0 6px', color: 'var(--teal)' }}>
           Skill areas trained
         </p>
