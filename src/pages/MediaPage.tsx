@@ -5,6 +5,8 @@ import { EmptyState } from '../components/EmptyState';
 import { useSeo } from '../hooks/useSeo';
 import { mediaItems, outreachKinds } from '../data/media';
 import { publicOnly, sortByDateDesc } from '../lib/dataUtils';
+import { youtubeId } from '../lib/youtube';
+import { YouTubeEmbed } from '../components/YouTubeEmbed';
 
 export function MediaPage() {
   useSeo(
@@ -66,11 +68,21 @@ export function MediaPage() {
                   </ul>
                 </div>
               )}
-              {featured.url && (
-                <ExternalLink href={featured.url} className="btn-primary">
-                  <Play className="h-4 w-4" aria-hidden="true" />
-                  Watch the interview
-                </ExternalLink>
+              {youtubeId(featured.url) ? (
+                <div className="aspect-video w-full max-w-3xl overflow-hidden rounded-lg bg-black">
+                  <YouTubeEmbed
+                    id={youtubeId(featured.url)}
+                    title={featured.title}
+                    className="h-full w-full"
+                  />
+                </div>
+              ) : (
+                featured.url && (
+                  <ExternalLink href={featured.url} className="btn-primary">
+                    <Play className="h-4 w-4" aria-hidden="true" />
+                    Watch the interview
+                  </ExternalLink>
+                )
               )}
             </div>
           </article>
@@ -88,7 +100,7 @@ export function MediaPage() {
                 {item.kind}
               </p>
               <h3 className="mt-1.5 font-semibold text-stone-900 dark:text-white">
-                {item.url ? (
+                {item.url && !youtubeId(item.url) ? (
                   <ExternalLink href={item.url} className="hover:underline">
                     {item.title}
                   </ExternalLink>
@@ -99,13 +111,23 @@ export function MediaPage() {
               <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
                 {item.summary}
               </p>
-              {item.url && (
-                <p className="mt-3">
-                  <ExternalLink href={item.url} className="link text-sm">
-                    {/^(Podcast|Interview|Television)/.test(item.kind) ? 'Watch' : 'Read'} on{' '}
-                    {item.outlet}
-                  </ExternalLink>
-                </p>
+              {youtubeId(item.url) ? (
+                <div className="mt-3 aspect-video w-full overflow-hidden rounded-lg bg-black">
+                  <YouTubeEmbed
+                    id={youtubeId(item.url)}
+                    title={item.title}
+                    className="h-full w-full"
+                  />
+                </div>
+              ) : (
+                item.url && (
+                  <p className="mt-3">
+                    <ExternalLink href={item.url} className="link text-sm">
+                      {/^(Podcast|Interview|Television)/.test(item.kind) ? 'Watch' : 'Read'} on{' '}
+                      {item.outlet}
+                    </ExternalLink>
+                  </p>
+                )
               )}
             </article>
           ))}

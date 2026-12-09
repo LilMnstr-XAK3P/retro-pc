@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { Window } from './Window';
-import { movies, youtubeEmbedUrl } from '../lib/youtube';
+import { movies } from '../lib/youtube';
+import { YouTubeEmbed } from '../components/YouTubeEmbed';
 
 /**
  * QuickTime Player: plays YouTube videos inside the desktop, framed like a
@@ -35,13 +36,7 @@ export function QuickTimeWindow() {
         {movie ? (
           <>
             <div className="qtscreen">
-              <iframe
-                key={movie.id}
-                src={youtubeEmbedUrl(movie.id)}
-                title={movie.item.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
+              <YouTubeEmbed id={movie.id} title={movie.item.title} />
             </div>
             <div className="qtinfo ui">
               <p className="qtmeta">
@@ -49,9 +44,6 @@ export function QuickTimeWindow() {
                 {movie.item.displayDate ? ` · ${movie.item.displayDate}` : ''}
               </p>
               <p className="qtsum">{movie.item.summary}</p>
-              <a href={movie.item.url} target="_blank" rel="noopener noreferrer">
-                Watch on YouTube ↗
-              </a>
             </div>
           </>
         ) : (
@@ -64,10 +56,7 @@ export function QuickTimeWindow() {
                   <Link to={`/quicktime?v=${m.id}`}>
                     <span aria-hidden="true">🎬</span> {m.item.title}
                   </Link>
-                  <span className="qtmeta">
-                    {' '}
-                    — {m.item.outlet}
-                  </span>
+                  <span className="qtmeta"> — {m.item.outlet}</span>
                 </li>
               ))}
             </ul>
