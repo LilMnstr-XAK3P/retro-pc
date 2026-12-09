@@ -1,6 +1,7 @@
 {
   "name": "professional-portfolio",
   "private": true,
+  "license": "UNLICENSED",
   "version": "1.0.0",
   "type": "module",
   "description": "Professional academic portfolio for Professor Lily Morningstar",

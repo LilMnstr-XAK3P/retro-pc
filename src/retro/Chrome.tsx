@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useOs } from './osState';
 import { WINDOWS, DOCK_ORDER, keyForPath, type WinKey } from './windows.config';
 import { profile } from '../data/profile';
+import { copyrightLine } from '../data/siteConfig';
 
 const asset = (p: string) => import.meta.env.BASE_URL + p;
 const GITHUB = 'https://github.com/LilMnstr-XAK3P';
@@ -404,7 +405,10 @@ export function Dock() {
           </Link>
         );
       })}
-      <span className="hint">open an icon · minimize ▸ sends a window here</span>
+      <span className="hint">
+        <span className="hinthelp">open an icon · minimize ▸ sends a window here · </span>
+        {copyrightLine()}
+      </span>
     </div>
   );
 }

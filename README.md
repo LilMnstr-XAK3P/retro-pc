@@ -2,7 +2,7 @@
 
 [![Deploy to GitHub Pages](https://github.com/LilMnstr-XAK3P/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/LilMnstr-XAK3P/portfolio/actions/workflows/deploy.yml)
 [![Build](https://img.shields.io/badge/build-npm%20run%20build-blue)](#production-build)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-red.svg)](LICENSE)
 [![Accessibility](https://img.shields.io/badge/accessibility-WCAG%202.2%20AA%20goal-purple)](#accessibility)
 
 A polished, responsive professional academic portfolio for **Professor Lily Morningstar** — Lead Cybersecurity Faculty at the College of Southern Nevada — covering cybersecurity education, Linux, digital forensics, AI leadership, curriculum development, research, student success, and media outreach.
@@ -129,4 +129,4 @@ The repository is public. `public: false` keeps a record off the **website**, bu
 
 ## License
 
-Source code is licensed under the [MIT License](LICENSE). Portfolio content (biography, records, images) is © Lily Morningstar; please ask before reusing it.
+© 2026 Lily Morningstar. **All rights reserved.** The code, the retro-desktop design and concept, graphics, and all content are proprietary. The repository is public for viewing only; no license is granted to copy, modify, or reuse any part of it without written permission. See [LICENSE](LICENSE).

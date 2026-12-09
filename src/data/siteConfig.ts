@@ -6,7 +6,7 @@ export const siteConfig = {
   /** Canonical production URL. Also update public/sitemap.xml and
    *  public/robots.txt if this changes. */
   siteUrl: 'https://lilmnstr.com',
-  repoUrl: 'https://github.com/LilMnstr-XAK3P/portfolio',
+  repoUrl: 'https://github.com/LilMnstR-XAK3P/retro-pc',
   siteName: 'Professor Lily Morningstar',
   defaultDescription:
     'Professional academic portfolio of Professor Lily Morningstar — Lead Cybersecurity Faculty at the College of Southern Nevada, specializing in cybersecurity education, Linux, digital forensics, AI integration, and curriculum innovation.',
@@ -23,7 +23,18 @@ export const siteConfig = {
     { label: 'CV', path: '/cv' },
     { label: 'Contact', path: '/contact' },
   ],
+  /** Year the site was first published; the copyright line shows
+   *  "© 2026" now and "© 2026–<this year>" in later years. */
+  copyrightSince: 2026,
   cvFiles: {
     pdf: 'documents/Lily-Morningstar-CV.pdf',
   },
 } as const;
+
+/** "© 2026 Lily Morningstar. All rights reserved." (a year range in later years). */
+export function copyrightLine(now: Date = new Date()): string {
+  const since = siteConfig.copyrightSince;
+  const year = now.getFullYear();
+  const years = year > since ? `${since}–${year}` : `${since}`;
+  return `© ${years} Lily Morningstar. All rights reserved.`;
+}
