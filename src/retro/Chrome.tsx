@@ -336,12 +336,6 @@ export function Desktop() {
           </div>
           <div className="txt">What is a sudoer's favorite puzzle game?</div>
         </div>
-        <div className="sticky" style={{ transform: 'rotate(-3deg)' }} aria-hidden="true">
-          <div className="bar">
-            <i />
-          </div>
-          <div className="txt">click the Trash 👀 ↘</div>
-        </div>
         <button type="button" className="trash" onClick={() => openModal('trash')} aria-label="Open Trash">
           <svg viewBox="0 0 48 48" width="50" height="50" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
             <rect x="13" y="8" width="22" height="4" rx="1" fill="currentColor" />
