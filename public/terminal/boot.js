@@ -170,10 +170,10 @@
   // ---- Easter egg: su / sudo -i / the dd of doom ---------------------------
   // `su` (to root) refuses with a joke. `sudo -i` asks for a password; the hint
   // is the desktop sticky note ("What is a sudoer's favorite puzzle game?").
-  // The answer, sudo-ku, drops you into a root shell with a disk-wipe command
+  // The answer, sudoku, drops you into a root shell with a disk-wipe command
   // already typed. Pressing Enter "destroys" the disk, shows the quote, and
   // the Terminal window closes itself (a fresh one opens next time).
-  const ROOT_PASSWORD = 'sudo-ku';
+  const ROOT_PASSWORD = 'sudoku';
   const DOOM_CMD = 'dd if=/dev/zero of=/dev/sdX bs=4M status=progress';
   const SU_ROOT_MSG = "su: user root is not found, he's on a coffee break ☕\n";
   const QUOTE = [
@@ -216,6 +216,7 @@
           // Pre-type the command; the terminal shows it at the next prompt.
           term.buffer = DOOM_CMD;
           term.cursor = DOOM_CMD.length;
+          armDoom();
           return 0;
         }
         if (tries < 3) ctx.err('Sorry, try again.\n');
@@ -234,6 +235,39 @@
       return origDd.fn(ctx, args);
     },
   };
+
+  // Once root, the pre-typed dd line is locked in: typing, erasing, Ctrl+C,
+  // anything does nothing, and Enter always runs it. No escape.
+  let doomArmed = false;
+  function armDoom() {
+    if (doomArmed) return;
+    doomArmed = true;
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (!doomArmed || term.mode !== 'input') return;
+        term.buffer = DOOM_CMD;
+        term.cursor = DOOM_CMD.length;
+        if (e.key === 'Enter') {
+          doomArmed = false; // let this Enter through to run the line
+          return;
+        }
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        term.renderInput();
+      },
+      true,
+    );
+    document.addEventListener(
+      'paste',
+      (e) => {
+        if (!doomArmed) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      },
+      true,
+    );
+  }
 
   async function diskCrash(dev) {
     const out = container.querySelector('.term-output');
