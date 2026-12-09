@@ -79,7 +79,7 @@ function MenuGroup({
 }
 
 export function MenuBar() {
-  const { openWindow, openModal, minimizeWindow, closeMenu } = useOs();
+  const { openWindow, openModal, minimizeWindow, closeMenu, openSafari } = useOs();
   const { pathname } = useLocation();
   const activeKey = keyForPath(pathname);
   const ext = (href: string, text: string) => (
@@ -136,7 +136,12 @@ export function MenuBar() {
           <span className="dis">Paste</span>
           <div className="sep" />
           <WinLink winKey="services">Course design service ▸</WinLink>
-          <WinLink winKey="apps">CourseCraft — my app</WinLink>
+          <button
+            type="button"
+            onClick={() => openSafari({ title: 'CourseCraft', url: 'https://coursecraft.build/', status: 'live' })}
+          >
+            CourseCraft — my app
+          </button>
         </MenuGroup>
 
         <MenuGroup name="view" label="View">

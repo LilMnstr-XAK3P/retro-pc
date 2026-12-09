@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { OsProvider, useOs } from './osState';
 import { MenuBar, Desktop, Dock, StatusStrip } from './Chrome';
@@ -63,7 +63,7 @@ function DesktopShell() {
         <Desktop />
         <div className="winlayer">
           <Routes>
-            <Route path="/" element={<AboutWindow />} />
+            <Route path="/" element={<HomeRoute />} />
             <Route path="/about" element={<AboutWindow />} />
             <Route path="/desktop" element={<BareDesktop />} />
             <Route path="/teaching" element={<WorkWindow />} />
@@ -100,6 +100,25 @@ function DesktopShell() {
 function BareDesktop() {
   useSeo(siteConfig.siteName);
   return null;
+}
+
+/** Matches the phone-mode breakpoint in retro.css. */
+const PHONE_QUERY = '(max-width: 600px)';
+function useIsPhone() {
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE_QUERY).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_QUERY);
+    const on = () => setPhone(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return phone;
+}
+
+/** First view: the About card on big screens; on phones the bare home
+ *  screen (About opens from the avatar in the top-left corner). */
+function HomeRoute() {
+  return useIsPhone() ? <BareDesktop /> : <AboutWindow />;
 }
 
 /** The retro desktop-OS shell: menu bar, desktop, dock, and the active window
