@@ -253,7 +253,9 @@ function buildSections(): CVSection[] {
               {publicOnly(competitionResults)
                 .filter((r) => r.verified)
                 .map((r) => (
-                  <li key={r.id}>{r.detail}</li>
+                  <li key={r.id}>
+                    {r.season}: {r.detail}
+                  </li>
                 ))}
             </ul>
           </Entry>

@@ -49,7 +49,7 @@ As coach of the CSN CTF Squad, she mentors students in national cybersecurity co
   professionalPhilosophy:
     'Education should prepare students for the workforce they will actually enter. That means curriculum grounded in industry certifications and real tooling, honest engagement with emerging technology such as AI, and programs designed around measurable student outcomes rather than tradition.',
   teachingPhilosophy:
-    'Students learn cybersecurity by doing cybersecurity. Hands-on labs, Capture-the-Flag challenges, simulations, and reflection-driven assessment turn abstract concepts into durable skills — and gamified, experiential learning builds the confidence and self-efficacy students need to persist in the field.',
+    'Students learn cybersecurity by doing Cyber and practice Security. Hands-on labs, Capture-the-Flag challenges, simulations, and reflection-driven assessment turn abstract concepts into durable skills — and gamified, experiential learning builds the confidence and self-efficacy students need to persist in the field.',
   affiliations: [
     'ACM Committee for Computing Education in Community Colleges (CCECC) — Contributor (2026)',
     'AP Reader — AP Cybersecurity Pilot Program, Contributor (2026)',

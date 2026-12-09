@@ -298,7 +298,7 @@ export function StatusStrip() {
   return (
     <div className="statusstrip">
       LOADED ✓ &nbsp; 7+ yrs teaching · 12 courses built/redesigned · 336 PD hrs · 24 certificates ·
-      NCL Spring 2026 #56 team / #59 college · bugs: 0 (allegedly)
+      NCL Fall 2026 #18 college nationally · bugs: 0 (allegedly)
     </div>
   );
 }

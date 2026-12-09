@@ -59,7 +59,7 @@ export function AboutWindow() {
               researcher and instructor, CTF coach, Doctoral Student at UNLV, big nerd
             </p>
             <p className="ui" style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 16px' }}>
-              “Students learn cybersecurity by doing cybersecurity.”
+              “Students learn cybersecurity by doing Cyber and practice Security.”
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <button type="button" className="btn" onClick={() => openWindow('cv')}>
@@ -126,7 +126,7 @@ export function WorkWindow() {
         <WorkRow icon="📘" title="CIT 274 — Ethical Hacking Essentials" meta="College of Southern Nevada" tag="redesigned" />
         <WorkRow icon="📘" title="CSEC 110 — Digital Forensics Essentials" meta="College of Southern Nevada" tag="redesigned" />
         <WorkRow icon="🏛️" title="Cybersecurity AAS — Network Security & Digital Forensics" meta="Led degree + certificate redesign · CSN" tag="program lead" />
-        <WorkRow icon="🚩" title="CSN CTF Squad — Faculty Coach & Mentor" meta="NCL Spring 2026 · #56 team / #59 college nationally" tag="role" />
+        <WorkRow icon="🚩" title="CSN CTF Squad — Faculty Coach & Mentor" meta="NCL Fall 2026 · #18 college Power Ranking nationally (up from #59)" tag="role" />
         <div style={{ marginTop: 14 }}>
           <span className="note" style={{ transform: 'rotate(-2deg)' }}>
             5 courses created · 7 redesigned · 2 AAS pathways led
@@ -562,27 +562,28 @@ export function StudentsWindow() {
           CSN CTF Squad — Faculty Coach & Mentor
         </p>
         <p className="ui" style={{ fontSize: 14, margin: '0 0 10px' }}>
-          Trained CSN students for the Spring 2026 National Cyber League season across the full range
+          Trained CSN students for the Spring and Fall 2026 National Cyber League seasons across the full range
           of competition skill areas.
         </p>
         <div className="frow" style={{ borderTop: 'none', justifyContent: 'space-between', gap: 12 }}>
           <div style={{ flex: '1 1 300px', minWidth: 0 }}>
             <p className="px" style={{ fontSize: 12, margin: '0 0 4px' }}>
-              NCL — CSN Team Placement
+              NCL — College Power Ranking
             </p>
             <span className="ui" style={{ fontSize: 13, color: 'var(--muted)' }}>
-              Spring 2026
+              Fall 2026 · among 500+ colleges · team #25 · individual #28 · participation #17
             </span>
           </div>
           <span className="px" style={{ fontSize: 16, flex: '0 0 auto' }}>
-            #56 nationally
+            #18 nationally
           </span>
         </div>
         <RankRow
           title="NCL — College Power Ranking"
-          meta="among ~500 colleges & universities"
+          meta="Spring 2026 · among ~500 colleges & universities"
           rank="#59 nationally"
         />
+        <RankRow title="NCL — CSN Team Placement" meta="Spring 2026" rank="#56 nationally" />
         <p className="px" style={{ fontSize: 11, margin: '16px 0 6px', color: 'var(--teal)' }}>
           Skill areas trained
         </p>
@@ -741,7 +742,7 @@ export function CvWindow() {
             '12 courses built/redesigned',
             '336 PD hours',
             '24 certificates',
-            'NCL #56 team / #59 college',
+            'NCL #18 college (Fall 2026)',
           ]}
         />
         <div style={{ marginTop: 18, display: 'flex', gap: 12, flexWrap: 'wrap' }}>

@@ -9,9 +9,10 @@
       // requested path into a query string and redirects to index.html, where
       // the companion script restores the original URL for React Router.
       //
-      // pathSegmentsToKeep = 0 for a root-served site (custom domain lilmnstr.com
-      // or a user site username.github.io). Was 1 for the project subpath /portfolio/.
-      var pathSegmentsToKeep = 0;
+      // pathSegmentsToKeep = 1 for the GitHub Pages test site, served from a
+      // project subpath (username.github.io/retro-pc/), and 0 for a root-served
+      // custom domain like lilmnstr.com.
+      var pathSegmentsToKeep = /\.github\.io$/.test(window.location.hostname) ? 1 : 0;
 
       var l = window.location;
       l.replace(

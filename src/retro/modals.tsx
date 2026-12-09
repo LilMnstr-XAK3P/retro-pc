@@ -8,21 +8,15 @@ const BOOKING = 'https://outlook.office.com/book/MorningstarOfficeHours@student.
 /**
  * 🥚 Hidden game, disguised as Help → Keyboard shortcuts.
  *
- * The game is being built separately (in Antigravity). Until its build is
- * dropped into the repo this shows the in-world "coming soon" page.
- *
- * TO GO LIVE: export the finished game as a self-contained static build
- * (index.html + its js/css/assets, all relative paths) and copy that folder to
- *   public/games/deadline/
- * then change the two fields below to:
- *   route: '/games/deadline/', status: 'live'
- * (delete the `status: 'coming-soon'` line). That's the only change needed —
- * it will then load inside the Safari window via same-origin iframe.
+ * The game lives in its own repo (LilMnstR-XAK3P/LilMnstR-vs-DeadLine) and is
+ * published on GitHub Pages; it loads inside the Safari window via iframe.
+ * It is deliberately NOT listed in src/data/games.ts, so it stays hidden from
+ * Finder, Terminal, and the Safari bookmarks.
  */
 const EASTER_EGG_GAME: SafariTarget = {
-  title: 'Deadline — the game',
-  status: 'coming-soon',
-  // route: '/games/deadline/',
+  title: 'LilMnstR vs DeadLine',
+  url: 'https://lilmnstr-xak3p.github.io/LilMnstR-vs-DeadLine/',
+  status: 'live',
 };
 
 function ModalBox({
@@ -384,7 +378,7 @@ export function Modals() {
       ['National Curriculum · ACM CCECC', 'CS-Transfer2026: Artificial Intelligence and Data Management', 'Participated in the development of national curricular guidance for AI and data management in community-college computing programs.'],
       ['National Curriculum · ACM CCECC', 'CS-Transfer2026: Cybersecurity and Society, Ethics, and the Profession', "Active contributor proposing Bloom's-taxonomy-aligned revisions that increased rigor and assessment alignment."],
       ['National Assessment · AP', 'AP Cybersecurity Curriculum Evaluation', 'AP Reader / Contributor — evaluated AP Cybersecurity curriculum for alignment with AP expectations.'],
-      ['Student Success', 'National Cyber League Coaching', 'Coached the CSN CTF Squad through Spring 2026 NCL: 56th nationally as a team, 59th in the college Power Ranking among ~500 colleges.'],
+      ['Student Success', 'National Cyber League Coaching', 'Coached the CSN CTF Squad through the 2026 NCL seasons: CSN rose from 59th (Spring) to 18th (Fall) in the national college Power Ranking among 500+ colleges.'],
       ['Curriculum Leadership', 'CSN Cybersecurity Degree Redesign', 'Led the redesign of two AAS degrees with specialization pathways in cloud security, digital forensics, offensive security, compliance, and AI.'],
       ['Workforce Alignment', 'Industry & CTE Pathway Collaboration', 'Industry-advisory participation and high-school-to-college pathway alignment connecting CSN programs to regional workforce needs.'],
     ];
