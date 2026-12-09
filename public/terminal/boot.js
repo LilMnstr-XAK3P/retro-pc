@@ -38,7 +38,7 @@
         : this.cwd.startsWith(this.env.HOME + '/')
           ? '~' + this.cwd.slice(this.env.HOME.length)
           : this.cwd;
-    return { user: this.user, host: this.env.HOSTNAME, dir, sym: ' %' };
+    return { user: this.user, host: this.env.HOSTNAME, dir, sym: this.user === 'root' ? ' #' : ' %' };
   };
 
   // Create a directory and any missing parents (VFS.mkdir is single-level).
@@ -166,6 +166,149 @@
       return 0;
     },
   };
+
+  // ---- Easter egg: su / sudo -i / the dd of doom ---------------------------
+  // `su` (to root) refuses with a joke. `sudo -i` asks for a password; the hint
+  // is the desktop sticky note ("What is a sudoer's favorite puzzle game?").
+  // The answer, sudo-ku, drops you into a root shell with a disk-wipe command
+  // already typed. Pressing Enter "destroys" the disk, shows the quote, and
+  // the Terminal window closes itself (a fresh one opens next time).
+  const ROOT_PASSWORD = 'sudo-ku';
+  const DOOM_CMD = 'dd if=/dev/zero of=/dev/sdX bs=4M status=progress';
+  const SU_ROOT_MSG = "su: user root is not found, he's on a coffee break ☕\n";
+  const QUOTE = [
+    "Macs are for those who don't want to know why their computer works.",
+    'Linux is for those who want to know why their computer works.',
+    "DOS is for those who want to know why their computer doesn't work.",
+    "Windows is for those who don't want to know why their computer doesn't work.",
+  ];
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const red = (s) => '\x01err\x02' + s + '\x03';
+
+  const origSu = window.Commands['su'];
+  window.Commands['su'] = {
+    ...origSu,
+    fn: async (ctx, args) => {
+      const names = args.filter((a) => a !== '-' && a !== '-l' && a !== '--login');
+      const target = names.find((a) => !a.startsWith('-')) || 'root';
+      if (target === 'root' && ctx.user !== 'root') {
+        ctx.err(SU_ROOT_MSG);
+        return 1;
+      }
+      return origSu.fn(ctx, args);
+    },
+  };
+
+  const origSudo = window.Commands['sudo'];
+  window.Commands['sudo'] = {
+    ...origSudo,
+    fn: async (ctx, args) => {
+      const loginShell = args.length === 1 && (args[0] === '-i' || args[0] === '--login');
+      if (!loginShell || ctx.user === 'root') return origSudo.fn(ctx, args);
+      for (let tries = 1; tries <= 3; tries++) {
+        const pw = await ctx.term.readSecret('[sudo] password for ' + ctx.user + ': ');
+        if (pw === ROOT_PASSWORD) {
+          ctx.shell.userStack.push({ user: ctx.shell.user, cwd: ctx.shell.cwd });
+          ctx.shell.becomeUser('root');
+          mkdirp('/root');
+          ctx.shell.cwd = '/root';
+          // Pre-type the command; the terminal shows it at the next prompt.
+          term.buffer = DOOM_CMD;
+          term.cursor = DOOM_CMD.length;
+          return 0;
+        }
+        if (tries < 3) ctx.err('Sorry, try again.\n');
+      }
+      ctx.err('sudo: 3 incorrect password attempts\n');
+      return 1;
+    },
+  };
+
+  const origDd = window.Commands['dd'];
+  window.Commands['dd'] = {
+    ...origDd,
+    fn: async (ctx, args) => {
+      const of = (args.find((a) => a.startsWith('of=')) || '').slice(3);
+      if (ctx.user === 'root' && /^\/dev\/(sd|nvme|disk|hd|vd)/.test(of)) return diskCrash(of);
+      return origDd.fn(ctx, args);
+    },
+  };
+
+  async function diskCrash(dev) {
+    const out = container.querySelector('.term-output');
+    const screen = container.querySelector('.term-screen');
+    const scroll = () => (screen.scrollTop = screen.scrollHeight);
+
+    // 1. dd's progress line, updating in place.
+    const line = document.createElement('div');
+    out.appendChild(line);
+    let bytes = 0;
+    for (let s = 1; s <= 7; s++) {
+      bytes += 1_100_000_000 + Math.floor(Math.random() * 300_000_000);
+      const gb = (bytes / 1e9).toFixed(1);
+      const gib = (bytes / 2 ** 30).toFixed(1);
+      line.textContent = `${bytes} bytes (${gb} GB, ${gib} GiB) copied, ${s} s, ${(bytes / 1e9 / s).toFixed(1)} GB/s`;
+      scroll();
+      await sleep(420);
+    }
+
+    // 2. The system notices it is eating itself.
+    const d = dev.replace('/dev/', '');
+    const t0 = 61 + Math.random() * 3;
+    const errors = [
+      `blk_update_request: I/O error, dev ${d}, sector 0 op 0x1:(WRITE)`,
+      `EXT4-fs error (device ${d}1): ext4_find_entry:1455: inode #2: comm zsh: reading directory lblock 0`,
+      `Buffer I/O error on dev ${d}1, logical block 0, lost async page write`,
+      `EXT4-fs (${d}1): previous I/O error to superblock detected`,
+      `Aborting journal on device ${d}1-8.`,
+      `EXT4-fs (${d}1): Remounting filesystem read-only`,
+      'zsh: /bin/ls: Input/output error',
+      'zsh: /usr/lib/dyld: Input/output error',
+      'systemd[1]: Caught <SIGBUS>, dumped core as pid 4242.',
+      'systemd[1]: Freezing execution.',
+    ];
+    for (let i = 0; i < errors.length; i++) {
+      term.write(red(`[ ${(t0 + i * 0.137).toFixed(6)}] ${errors[i]}`) + '\n');
+      scroll();
+      await sleep(160 + Math.random() * 180);
+    }
+    term.write(
+      red('---[ end Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0) ]---') + '\n',
+    );
+    scroll();
+    await sleep(700);
+
+    // 3. Screen glitch, then black.
+    document.body.classList.add('crash-glitch');
+    await sleep(1400);
+    document.body.classList.remove('crash-glitch');
+    document.body.classList.add('crash-dead');
+    await sleep(900);
+
+    // 4. The moral of the story.
+    const q = document.createElement('div');
+    q.className = 'crash-quote';
+    document.body.appendChild(q);
+    for (const sentence of QUOTE) {
+      const p = document.createElement('p');
+      q.appendChild(p);
+      for (const ch of sentence) {
+        p.textContent += ch;
+        await sleep(22);
+      }
+      await sleep(500);
+    }
+    await sleep(6000);
+
+    // 5. The Terminal "dies": ask the desktop to close this window.
+    try {
+      window.parent.postMessage({ type: 'lilmnstr:close-terminal' }, ORIGIN);
+    } catch (e) {
+      /* standalone */
+    }
+    return 0;
+  }
 
   // ---- MOTD + go ----------------------------------------------------------
   function motd() {

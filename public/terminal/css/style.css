@@ -428,3 +428,24 @@ html, body { height: 100%; background: var(--term-bg); }
 .titlebar { display: none; }        /* our OS window already has one */
 .term-screen { font-size: 14px; padding: 12px 14px 18px; }
 .prompt-dir { color: var(--term-blue); }
+
+/* ---- Easter egg: the dd of doom (see boot.js) ---- */
+.c-err { color: var(--term-red); }
+@keyframes crash-shake {
+  0% { transform: translate(0, 0) skewX(0); filter: none; }
+  20% { transform: translate(-6px, 3px) skewX(4deg); filter: hue-rotate(90deg) contrast(1.6); }
+  40% { transform: translate(5px, -4px) skewX(-6deg); filter: invert(1); }
+  60% { transform: translate(-3px, 6px) skewX(2deg); filter: hue-rotate(-120deg) saturate(3); }
+  80% { transform: translate(7px, 0) skewX(-3deg); filter: invert(0.85) contrast(2); }
+  100% { transform: translate(0, 0) skewX(0); filter: none; }
+}
+body.crash-glitch .app { animation: crash-shake 0.18s steps(2) infinite; }
+body.crash-dead { background: #000; }
+body.crash-dead .app { display: none; }
+.crash-quote {
+  position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center;
+  gap: 14px; padding: 28px 8%; background: #000; color: #e8e8e8;
+  font-family: var(--mono); font-size: 18px; line-height: 1.45;
+}
+.crash-quote p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { body.crash-glitch .app { animation: none; filter: invert(1); } }

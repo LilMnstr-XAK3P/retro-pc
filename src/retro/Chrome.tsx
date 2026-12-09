@@ -329,6 +329,13 @@ export function Desktop() {
       </div>
 
       <div className="desktrash">
+        {/* Hint for the Terminal easter egg (sudo -i → password "sudo-ku"). */}
+        <div className="sticky" style={{ transform: 'rotate(2deg)' }} aria-hidden="true">
+          <div className="bar">
+            <i />
+          </div>
+          <div className="txt">What is a sudoer's favorite puzzle game?</div>
+        </div>
         <div className="sticky" style={{ transform: 'rotate(-3deg)' }} aria-hidden="true">
           <div className="bar">
             <i />

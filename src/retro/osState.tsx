@@ -192,11 +192,14 @@ export function OsProvider({ children }: { children: ReactNode }) {
         );
       } else if (data.type === 'lilmnstr:open' && data.action) {
         launch(data.action);
+      } else if (data.type === 'lilmnstr:close-terminal') {
+        // End of the `sudo -i` easter egg: the "crashed" Terminal closes itself.
+        closeWindow('terminal');
       }
     }
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [launch]);
+  }, [launch, closeWindow]);
 
   const toggleTheme = useCallback(
     () => setTheme(isDark ? 'light' : 'dark'),
