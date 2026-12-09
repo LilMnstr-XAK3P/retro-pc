@@ -6,7 +6,7 @@ import { profile } from '../data/profile';
 import { youtubeId } from '../lib/youtube';
 
 const asset = (p: string) => import.meta.env.BASE_URL + p;
-const BOOKING = 'https://outlook.office.com/book/MorningstarOfficeHours@student.csn.edu/?ismsaljsauthenabled';
+const BOOKING = profile.bookingUrl;
 
 /** Space-separated retro tags. */
 function Tags({ items }: { items: string[] }) {
@@ -139,71 +139,6 @@ export function WorkWindow() {
 }
 
 /* --------------------------------------------------------------- Services */
-function ServiceRow({ title, desc, onEnquire }: { title: string; desc: string; onEnquire: () => void }) {
-  return (
-    <div className="frow" style={{ justifyContent: 'space-between' }}>
-      <div>
-        {title}
-        <p className="ui" style={{ fontSize: 14, color: 'var(--muted)', margin: '2px 0 0' }}>
-          {desc}
-        </p>
-      </div>
-      <button
-        type="button"
-        onClick={onEnquire}
-        style={{ fontSize: 20, background: 'none', border: 'none', color: 'var(--blue)', cursor: 'pointer' }}
-      >
-        enquire ▸
-      </button>
-    </div>
-  );
-}
-
-export function ServicesWindow() {
-  const { openWindow } = useOs();
-  const enquire = () => openWindow('contact');
-  return (
-    <Window winKey="services" seoTitle="Services">
-      <div
-        className="winbody body"
-        style={{ display: 'flex', gap: 22, alignItems: 'flex-start', flexWrap: 'wrap' }}
-      >
-        <img
-          src={asset('images/retro/lily-hips.webp')}
-          alt=""
-          aria-hidden="true"
-          className="pixel"
-          style={{ height: 230, flex: '0 0 auto' }}
-        />
-        <div style={{ flex: '1 1 320px', minWidth: 0, fontSize: 22 }}>
-          <div className="frow" style={{ borderTop: 'none', justifyContent: 'space-between' }}>
-            <div>
-              AI consulting
-              <p className="ui" style={{ fontSize: 14, color: 'var(--muted)', margin: '2px 0 0' }}>
-                AI strategy & integration for programs and teams
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={enquire}
-              style={{ fontSize: 20, background: 'none', border: 'none', color: 'var(--blue)', cursor: 'pointer' }}
-            >
-              enquire ▸
-            </button>
-          </div>
-          <ServiceRow title="AI training" desc="Faculty & workforce AI and cybersecurity training" onEnquire={enquire} />
-          <ServiceRow title="Speaking" desc="Keynotes & talks on AI, security, and education" onEnquire={enquire} />
-          <ServiceRow
-            title="Course design & development"
-            desc="I create & redesign courses, labs, and certification pathways — powered by my app, CourseCraft"
-            onEnquire={enquire}
-          />
-        </div>
-      </div>
-    </Window>
-  );
-}
-
 /* ---------------------------------------------------------------- NotePad */
 export function NotepadWindow() {
   return (

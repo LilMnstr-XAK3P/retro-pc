@@ -7,7 +7,6 @@ import { keyForPath } from './windows.config';
 import {
   AboutWindow,
   WorkWindow,
-  ServicesWindow,
   NotepadWindow,
   ContactWindow,
   AiWindow,
@@ -22,6 +21,7 @@ import {
 import { AppsWindow } from './Apps';
 import { FinderWindow } from './Finder';
 import { TerminalWindow } from './Terminal';
+import { ServicesWindow } from './Services';
 import { SafariWindow } from './Safari';
 import { DocumentsWindow } from './Documents';
 import { QuickTimeWindow } from './QuickTime';
