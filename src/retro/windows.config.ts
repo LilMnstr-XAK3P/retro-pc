@@ -20,6 +20,7 @@ export type WinKey =
   | 'terminal'
   | 'safari'
   | 'quicktime'
+  | 'basketball'
   | 'syllabi';
 
 export interface WinDef {
@@ -65,6 +66,12 @@ export const WINDOWS: Record<WinKey, WinDef> = {
   terminal: { key: 'terminal', path: '/terminal', title: 'Terminal — zsh', dock: 'Terminal' },
   safari: { key: 'safari', path: '/safari', title: 'Safari', dock: 'Safari' },
   quicktime: { key: 'quicktime', path: '/quicktime', title: 'QuickTime Player', dock: 'QuickTime' },
+  basketball: {
+    key: 'basketball',
+    path: '/office-basketball',
+    title: 'Office Basketball',
+    dock: 'Basketball',
+  },
   syllabi: { key: 'syllabi', path: '/syllabi', title: 'Syllabi', dock: 'Syllabi' },
 };
 
@@ -82,6 +89,7 @@ export const DOCK_ORDER: WinKey[] = [
   'terminal',
   'safari',
   'quicktime',
+  'basketball',
   'syllabi',
   'work',
   'documents',

@@ -25,6 +25,7 @@ import { ServicesWindow } from './Services';
 import { SafariWindow } from './Safari';
 import { DocumentsWindow } from './Documents';
 import { QuickTimeWindow } from './QuickTime';
+import { BasketballWindow } from './Basketball';
 import { SyllabiWindow } from './Syllabi';
 
 function DesktopShell() {
@@ -79,6 +80,7 @@ function DesktopShell() {
             <Route path="/terminal" element={<TerminalWindow />} />
             <Route path="/safari" element={<SafariWindow />} />
             <Route path="/quicktime" element={<QuickTimeWindow />} />
+            <Route path="/office-basketball" element={<BasketballWindow />} />
             <Route path="/syllabi" element={<SyllabiWindow />} />
             <Route path="*" element={<NotFoundWindow />} />
           </Routes>

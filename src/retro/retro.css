@@ -144,7 +144,8 @@
 .os .winframe:has(.sfbody),
 .os .winframe:has(.termbody),
 .os .winframe:has(.fdrbody),
-.os .winframe:has(.appbody) {
+.os .winframe:has(.appbody),
+.os .winframe:has(.gamebody) {
   width: min(1040px, 96%);
   height: min(720px, calc(100% - 20px));
 }
@@ -521,3 +522,14 @@
   .os .statusstrip .marquee span { overflow: hidden; text-overflow: ellipsis; }
   .os .statusstrip .marquee span[aria-hidden] { display: none; }
 }
+
+/* ---- Office Basketball (Trash easter egg) ---- */
+.os .winbody.gamebody { padding: 0; overflow: hidden; position: relative; display: flex; background: #000; }
+.os .gameframe { border: 0; width: 100%; height: 100%; display: block; background: #000; }
+.os .gamesplash { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--win); color: var(--ink); text-align: center; padding: 20px; }
+.os .gamelogo { margin-bottom: 6px; }
+.os .gametitle { font-size: 18px; margin: 0; }
+.os .gamever { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
+.os .gamebar { width: min(280px, 80%); height: 16px; border: 2px solid var(--line); background: var(--bar); padding: 2px; }
+.os .gamebar i { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--blue) 0 8px, transparent 8px 10px); }
+.os .gameload { font-size: 15px; color: var(--muted); margin: 4px 0 0; }

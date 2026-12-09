@@ -282,7 +282,7 @@ function CalendarIcon() {
 }
 
 export function Desktop() {
-  const { openModal } = useOs();
+  const { openWindow } = useOs();
   return (
     <>
       <div className="deskicons">
@@ -356,7 +356,7 @@ export function Desktop() {
           </div>
           <div className="txt">What is a sudoer's favorite puzzle game?</div>
         </div>
-        <button type="button" className="trash" onClick={() => openModal('trash')} aria-label="Open Trash">
+        <button type="button" className="trash" onClick={() => openWindow('basketball')} aria-label="Open Trash">
           <svg viewBox="0 0 48 48" width="50" height="50" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
             <rect x="13" y="8" width="22" height="4" rx="1" fill="currentColor" />
             <rect x="20" y="5" width="8" height="3" rx="1" fill="currentColor" />
