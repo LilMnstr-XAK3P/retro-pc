@@ -285,3 +285,49 @@ export function RepoPage({ name }: { name: string }) {
     </div>
   );
 }
+
+/**
+ * The GitHub profile page inside Safari: every public repo from the build-time
+ * snapshot (no API call), each opening its in-Safari repo page.
+ */
+export function GitHubProfilePage({ onOpenRepo }: { onOpenRepo: (name: string) => void }) {
+  return (
+    <div className="ghpage">
+      <div className="ghtop">
+        <span className="ghcat" aria-hidden="true">
+          🐙
+        </span>
+        <span className="ghcrumb">
+          <b>{GITHUB_USER}</b>
+        </span>
+        <span className="ghpill">{repos.length} public repositories</span>
+      </div>
+      <p className="ghdesc">
+        Course labs, teaching apps, games, and the code behind this website.
+      </p>
+      <div className="ghbox">
+        <div className="ghboxh">
+          <span>Repositories</span>
+          <span className="ghmuted">recently updated first</span>
+        </div>
+        <ul className="ghfiles ghrepos">
+          {repos.map((r) => (
+            <li key={r.name}>
+              <span aria-hidden="true">📦</span>
+              <div style={{ minWidth: 0 }}>
+                <button type="button" className="ghrepolink" onClick={() => onOpenRepo(r.name)}>
+                  {r.name}
+                </button>
+                {r.description && <div className="ghrepodesc">{r.description}</div>}
+                <div className="ghrepometa">
+                  {r.language && <span>● {r.language}</span>}
+                  {r.pushedAt && <span>Updated {fmtDate(r.pushedAt)}</span>}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}

@@ -149,10 +149,11 @@ export const homeTree: TreeNode = {
     {
       name: 'Documents',
       kind: 'folder',
-      description: 'CV, contact, and certificates.',
+      description: 'CV, contact, syllabi, and certificates.',
       children: [
         { name: 'CV.pdf', kind: 'doc', winKey: 'cv', description: 'Curriculum vitae.' },
         { name: 'Contact.card', kind: 'doc', winKey: 'contact', description: 'How to reach Lily.' },
+        { name: 'Syllabi', kind: 'doc', winKey: 'syllabi', description: 'Course syllabi, by semester.' },
         {
           name: 'Certificates',
           kind: 'doc',
@@ -216,12 +217,51 @@ export interface Bookmark {
   description?: string;
   url?: string;
   route?: string;
-  kind: 'app' | 'game' | 'portfolio';
+  kind: 'app' | 'game' | 'portfolio' | 'site' | 'code';
   status: 'live' | 'coming-soon';
+  /** Opens the in-Safari GitHub profile page. */
+  githubProfile?: boolean;
+  /** Site that can't be framed — Safari shows an "opens outside" notice. */
+  external?: string;
 }
+
+/**
+ * Pinned to the TOP of Safari's search results, in this order.
+ * Owner: reorder or edit here.
+ */
+export const featuredBookmarks: Bookmark[] = [
+  {
+    title: 'CourseCraft',
+    description: 'Coursecraft 1.0 Beta — Course Shell Studio. Build complete course shells, fast.',
+    url: 'https://coursecraft.build/',
+    kind: 'site',
+    status: 'live',
+  },
+  {
+    title: 'coursecraft.courses',
+    description: 'Courses built with CourseCraft. Coming soon.',
+    kind: 'site',
+    status: 'coming-soon',
+  },
+  {
+    title: 'GitHub — LilMnstR-XAK3P',
+    description: "Every public repository: course labs, apps, games, and this website's code.",
+    kind: 'code',
+    status: 'live',
+    githubProfile: true,
+  },
+  {
+    title: 'CSN Cyber Security Center',
+    description: "The College of Southern Nevada's Cyber Security Center.",
+    external: 'https://www.csn.edu/cybercenter',
+    kind: 'site',
+    status: 'live',
+  },
+];
 
 export const safariBookmarks: Bookmark[] = (() => {
   const marks: Bookmark[] = [
+    ...featuredBookmarks,
     {
       title: 'lilmnstr.com',
       description: 'The full portfolio website.',

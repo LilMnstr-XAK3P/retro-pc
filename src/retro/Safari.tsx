@@ -1,32 +1,35 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Window } from './Window';
 import { useOs, type SafariTarget } from './osState';
-import { safariBookmarks, isAllowedUrl, type Bookmark } from './siteTree';
+import { safariBookmarks, featuredBookmarks, isAllowedUrl, type Bookmark } from './siteTree';
 import { profile, socialLinks } from '../data/profile';
 import { GITHUB_USER, repos } from '../data/repos';
-import { RepoPage } from './RepoPage';
+import { RepoPage, GitHubProfilePage } from './RepoPage';
 
 /** A page shown in Safari. `null` is the start / home page. */
 type Page = SafariTarget | null;
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** The browser's bookmarks bar — Lily's real external links, plus her future
- *  CourseCraft projects (which show an in-browser "coming soon" page until live).
- *  Owner: when CourseCraft launches, give each a `href` and drop `soon`. */
+/** The browser's bookmarks bar. `page` opens inside this Safari, `href` opens a
+ *  new tab (sites that cannot be framed), `soon` shows the "coming soon" page.
+ *  Owner: when coursecraft.courses launches, give it a `page` and drop `soon`. */
 interface BkMark {
   label: string;
   icon: string;
   display: string;
+  /** Opens in a new tab (sites that can't be shown in a frame). */
   href?: string;
+  /** Opens inside this Safari. */
+  page?: SafariTarget;
   soon?: boolean;
 }
-const BOOKMARKS: BkMark[] = [
+const ALL_BOOKMARKS: BkMark[] = [
   {
     label: 'GitHub',
     icon: '🐙',
     display: 'github.com/LilMnstr-XAK3P',
-    href: socialLinks.find((s) => s.id === 'github')?.url,
+    page: { title: 'GitHub — LilMnstR-XAK3P', githubProfile: true, status: 'live' },
   },
   {
     label: 'LinkedIn',
@@ -35,9 +38,15 @@ const BOOKMARKS: BkMark[] = [
     href: socialLinks.find((s) => s.id === 'linkedin')?.url,
   },
   { label: 'Office Hours', icon: '📅', display: 'outlook.office.com', href: profile.bookingUrl },
-  { label: 'coursecraft.build', icon: '⚒️', display: 'coursecraft.build', soon: true },
+  {
+    label: 'coursecraft.build',
+    icon: '⚒️',
+    display: 'coursecraft.build',
+    page: { title: 'CourseCraft', url: 'https://coursecraft.build/', status: 'live' },
+  },
   { label: 'coursecraft.courses', icon: '🎓', display: 'coursecraft.courses', soon: true },
-].filter((b) => b.soon || b.href);
+];
+const BOOKMARKS = ALL_BOOKMARKS.filter((b) => b.soon || b.href || b.page);
 
 function pageSrc(page: Page): string | undefined {
   if (!page) return undefined;
@@ -49,6 +58,8 @@ function pageSrc(page: Page): string | undefined {
 function displayUrl(page: Page): string {
   if (!page) return '';
   if (page.repo) return `github.com/${GITHUB_USER}/${page.repo}`;
+  if (page.githubProfile) return `github.com/${GITHUB_USER}`;
+  if (page.external) return page.external.replace(/^https?:\/\//, '');
   if (page.route) return 'lilmnstr.com' + page.route.replace('/classic', '');
   if (page.url) return page.url.replace(/^https?:\/\//, '');
   return page.title;
@@ -56,6 +67,9 @@ function displayUrl(page: Page): string {
 
 /** The URL a bookmark points at, for the status bar / address field. */
 function markUrl(m: Bookmark): string {
+  if (m.githubProfile) return `github.com/${GITHUB_USER}`;
+  if (m.external) return m.external.replace(/^https?:\/\//, '');
+  if (!m.url && !m.route && m.status !== 'live') return m.title;
   if (m.url) return m.url.replace(/^https?:\/\//, '');
   if (m.route) return 'lilmnstr.com' + m.route.replace('/classic', '');
   return 'lilmnstr.com';
@@ -143,6 +157,11 @@ export function SafariWindow() {
     if (!raw) return;
     const url = /^https?:\/\//.test(raw) ? raw : 'https://' + raw;
     // github.com/LilMnstR-XAK3P/<repo> → the in-Safari repo page.
+    const ghUser = url.match(/^https?:\/\/(?:www\.)?github\.com\/([^/?#]+)\/?$/i);
+    if (ghUser && ghUser[1].toLowerCase() === GITHUB_USER.toLowerCase()) {
+      openPage({ title: `GitHub — ${GITHUB_USER}`, githubProfile: true, status: 'live' });
+      return;
+    }
     const gh = url.match(/^https?:\/\/(?:www\.)?github\.com\/([^/?#]+)\/([^/?#]+)/i);
     if (gh && gh[1].toLowerCase() === GITHUB_USER.toLowerCase()) {
       const r = repos.find((x) => x.name.toLowerCase() === gh[2].toLowerCase());
@@ -216,7 +235,20 @@ export function SafariWindow() {
         {/* bookmarks bar */}
         <div className="sffav">
           {BOOKMARKS.map((b) =>
-            b.href ? (
+            b.page ? (
+              <button
+                key={b.label}
+                type="button"
+                className="sfbk"
+                onClick={() => b.page && openPage(b.page)}
+                onMouseEnter={() => setHover(b.display)}
+                onMouseLeave={() => setHover('')}
+                onFocus={() => setHover(b.display)}
+                onBlur={() => setHover('')}
+              >
+                <span aria-hidden="true">{b.icon}</span> {b.label}
+              </button>
+            ) : b.href ? (
               <a
                 key={b.label}
                 className="sfbk"
@@ -260,10 +292,17 @@ export function SafariWindow() {
             />
           ) : page?.repo ? (
             <RepoPage name={page.repo} />
+          ) : page?.githubProfile ? (
+            <GitHubProfilePage
+              onOpenRepo={(name) => openPage({ title: name, repo: name, status: 'live' })}
+            />
+          ) : page?.external ? (
+            <OutsideNotice title={page.title} url={page.external} />
           ) : page ? (
             <ComingSoon title={page.title} />
           ) : (
             <SearchResults
+              featured={featuredBookmarks}
               portfolio={portfolio}
               apps={apps}
               games={gamesList}
@@ -283,7 +322,7 @@ export function SafariWindow() {
             </span>
           )}
           <span className="sfzone" aria-hidden="true">
-            🔒 {page?.repo ? 'github.com' : 'lilmnstr.com'}
+            🔒 {page?.repo || page?.githubProfile ? 'github.com' : 'lilmnstr.com'}
           </span>
         </div>
       </div>
@@ -293,7 +332,37 @@ export function SafariWindow() {
 
 function markToPage(m: Bookmark): Page {
   if (m.status !== 'live') return { title: m.title, status: 'coming-soon' };
-  return { title: m.title, url: m.url, route: m.route, status: 'live' };
+  return {
+    title: m.title,
+    url: m.url,
+    route: m.route,
+    githubProfile: m.githubProfile,
+    external: m.external,
+    status: 'live',
+  };
+}
+
+/** For sites that refuse to load inside a frame (e.g. csn.edu): stay in-world
+ *  and let the visitor choose to leave. */
+function OutsideNotice({ title, url }: { title: string; url: string }) {
+  const shown = url.replace(/^https?:\/\//, '');
+  const host = shown.replace(/\/.*$/, '');
+  return (
+    <div className="sfweb">
+      <div className="sfconstruction">
+        <p className="px" style={{ fontSize: 15, margin: '0 0 12px' }}>
+          🌐 {title}
+        </p>
+        <p>{host} doesn't allow its pages to be shown inside other websites.</p>
+        <p className="sfweb-small">You can open it in a new browser tab. This desktop stays right here.</p>
+        <p style={{ marginTop: 18 }}>
+          <a className="sfweb-a" href={url} target="_blank" rel="noopener noreferrer">
+            Open {shown} in a new tab ↗
+          </a>
+        </p>
+      </div>
+    </div>
+  );
 }
 
 function ComingSoon({ title }: { title: string }) {
@@ -321,6 +390,8 @@ const LOGO: ReadonlyArray<readonly [string, string]> = [
 ];
 
 const CATEGORY: Record<Bookmark['kind'], string> = {
+  site: "Lily's Web > Sites",
+  code: "Lily's Web > Code",
   portfolio: "Lily's Web > Home",
   app: "Lily's Web > Applications",
   game: "Lily's Web > Games",
@@ -384,6 +455,7 @@ function ResultRow({
 }
 
 function SearchResults({
+  featured,
   portfolio,
   apps,
   games,
@@ -391,6 +463,7 @@ function SearchResults({
   onOpen,
   onHover,
 }: {
+  featured: Bookmark[];
   portfolio?: Bookmark;
   apps: Bookmark[];
   games: Bookmark[];
@@ -400,9 +473,10 @@ function SearchResults({
 }) {
   const [query, setQuery] = useState('');
 
+  // Pinned results first (featuredBookmarks order), then the portfolio, apps, games.
   const all = useMemo(
-    () => [...(portfolio ? [portfolio] : []), ...apps, ...games],
-    [portfolio, apps, games],
+    () => [...featured, ...(portfolio ? [portfolio] : []), ...apps, ...games],
+    [featured, portfolio, apps, games],
   );
 
   const q = query.trim().toLowerCase();

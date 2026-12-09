@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useOs } from './osState';
 import { WINDOWS, DOCK_ORDER, keyForPath, type WinKey } from './windows.config';
+import { profile } from '../data/profile';
 
 const asset = (p: string) => import.meta.env.BASE_URL + p;
 const GITHUB = 'https://github.com/LilMnstr-XAK3P';
@@ -205,6 +206,53 @@ function DeskIcon({ winKey, label, children }: { winKey: WinKey; label: string; 
   );
 }
 
+/** Today's date, refreshed every minute so the icon flips over at midnight. */
+function useToday() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(t);
+  }, []);
+  return now;
+}
+
+/**
+ * Desktop calendar widget: an iCal-style page showing today's month and day.
+ * Clicking opens Lily's public Outlook calendar in a new tab (profile.publicCalendarUrl);
+ * until that's set, it opens an in-desktop "coming soon" page.
+ */
+function CalendarIcon() {
+  const { openSafari } = useOs();
+  const now = useToday();
+  const month = now.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+  const day = now.getDate();
+  const weekday = now.toLocaleDateString('en-US', { weekday: 'long' });
+  const full = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const open = () => {
+    if (profile.publicCalendarUrl) {
+      window.open(profile.publicCalendarUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      openSafari({ title: "Lily's Calendar", status: 'coming-soon' });
+    }
+  };
+  return (
+    <button
+      type="button"
+      className="ico"
+      onClick={open}
+      aria-label={`Calendar — today is ${full}. Open Lily's public calendar.`}
+      title={full}
+    >
+      <span className="calico" aria-hidden="true">
+        <span className="calmon">{month}</span>
+        <span className="calday">{day}</span>
+        <span className="calwk">{weekday}</span>
+      </span>
+      <span className="lbl">Calendar</span>
+    </button>
+  );
+}
+
 export function Desktop() {
   const { openModal } = useOs();
   return (
@@ -223,6 +271,15 @@ export function Desktop() {
           <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
             <path d="M5 13 h13 l4 4 h21 v23 h-38 z" fill="var(--amber)" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
             <path d="M5 20 h43" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.45" />
+          </svg>
+        </DeskIcon>
+        <DeskIcon winKey="syllabi" label="Syllabi">
+          <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
+            <path d="M5 13 h13 l4 4 h21 v23 h-38 z" fill="var(--blue)" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+            <rect x="15" y="21" width="18" height="15" fill="var(--win)" stroke="currentColor" strokeWidth="1.8" />
+            <rect x="18" y="25" width="12" height="2" fill="currentColor" />
+            <rect x="18" y="29" width="12" height="2" fill="currentColor" />
+            <rect x="18" y="33" width="7" height="2" fill="currentColor" />
           </svg>
         </DeskIcon>
         <DeskIcon winKey="apps" label="Apps">
@@ -268,6 +325,7 @@ export function Desktop() {
             <circle cx="24" cy="24" r="2" fill="currentColor" />
           </svg>
         </DeskIcon>
+        <CalendarIcon />
       </div>
 
       <div className="desktrash">

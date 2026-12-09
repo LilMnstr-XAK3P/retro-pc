@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   homeTree,
   safariBookmarks,
+  featuredBookmarks,
   isAllowedUrl,
   terminalTree,
   nodeAction,
@@ -48,6 +49,17 @@ describe('site tree (Finder / Terminal / Safari share one model)', () => {
     expect(kids.some((c) => c.name === 'LilMnstR-vs-DeadLine')).toBe(false);
     const action = nodeAction(kids[0]);
     expect(action).toMatchObject({ kind: 'safari', repo: kids[0].repo });
+  });
+
+  it('Safari pins CourseCraft, coursecraft.courses, GitHub, then the CSN Cyber Center on top', () => {
+    expect(featuredBookmarks.map((b) => b.title)).toEqual([
+      'CourseCraft',
+      'coursecraft.courses',
+      'GitHub — LilMnstR-XAK3P',
+      'CSN Cyber Security Center',
+    ]);
+    expect(safariBookmarks.slice(0, 4)).toEqual(featuredBookmarks);
+    expect(isAllowedUrl('https://coursecraft.build/')).toBe(true);
   });
 
   it('Safari app bookmarks are only runnable web apps', () => {

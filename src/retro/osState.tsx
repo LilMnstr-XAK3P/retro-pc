@@ -21,6 +21,11 @@ export interface SafariTarget {
   route?: string;
   /** GitHub repo name: shows a GitHub-style repo page (not an iframe). */
   repo?: string;
+  /** Show the in-Safari GitHub profile page (all repos). */
+  githubProfile?: boolean;
+  /** A site that refuses to be framed: Safari shows an "opens outside" notice
+   *  with a button to open this URL in a new tab. */
+  external?: string;
   status?: 'live' | 'coming-soon';
 }
 

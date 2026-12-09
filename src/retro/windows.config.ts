@@ -19,7 +19,8 @@ export type WinKey =
   | 'finder'
   | 'terminal'
   | 'safari'
-  | 'quicktime';
+  | 'quicktime'
+  | 'syllabi';
 
 export interface WinDef {
   key: WinKey;
@@ -64,6 +65,7 @@ export const WINDOWS: Record<WinKey, WinDef> = {
   terminal: { key: 'terminal', path: '/terminal', title: 'Terminal — zsh', dock: 'Terminal' },
   safari: { key: 'safari', path: '/safari', title: 'Safari', dock: 'Safari' },
   quicktime: { key: 'quicktime', path: '/quicktime', title: 'QuickTime Player', dock: 'QuickTime' },
+  syllabi: { key: 'syllabi', path: '/syllabi', title: 'Syllabi', dock: 'Syllabi' },
 };
 
 /** Which window a given pathname shows. `/` boots to About. */
@@ -80,6 +82,7 @@ export const DOCK_ORDER: WinKey[] = [
   'terminal',
   'safari',
   'quicktime',
+  'syllabi',
   'work',
   'documents',
   'apps',
