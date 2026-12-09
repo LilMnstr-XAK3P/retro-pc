@@ -141,6 +141,11 @@ export function SafariWindow() {
 
   const openMark = (m: Bookmark) => {
     setVisited((v) => new Set(v).add(m.title));
+    // Sites that refuse to be framed (csn.edu) open in a real browser tab.
+    if (m.external && m.status === 'live') {
+      window.open(m.external, '_blank', 'noopener,noreferrer');
+      return;
+    }
     openPage(markToPage(m));
   };
 
@@ -318,6 +323,7 @@ export function SafariWindow() {
               games={gamesList}
               visited={visited}
               onOpen={openMark}
+              onVisit={(t) => setVisited((v) => new Set(v).add(t))}
               onHover={setHover}
             />
           )}
@@ -428,18 +434,34 @@ function ResultRow({
   mark,
   visited,
   onOpen,
+  onVisit,
   onHover,
 }: {
   mark: Bookmark;
   visited: Set<string>;
   onOpen: (m: Bookmark) => void;
+  onVisit: (title: string) => void;
   onHover: (s: string) => void;
 }) {
   const live = mark.status === 'live';
   return (
     <div className="ggresult">
       <div className="ggcat">Category: {CATEGORY[mark.kind]}</div>
-      {live ? (
+      {live && mark.external ? (
+        <a
+          href={mark.external}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`gglink ggtitle${visited.has(mark.title) ? ' visited' : ''}`}
+          onClick={() => onVisit(mark.title)}
+          onMouseEnter={() => onHover(markUrl(mark))}
+          onMouseLeave={() => onHover('')}
+          onFocus={() => onHover(markUrl(mark))}
+          onBlur={() => onHover('')}
+        >
+          {mark.title} ↗
+        </a>
+      ) : live ? (
         <button
           type="button"
           className={`gglink ggtitle${visited.has(mark.title) ? ' visited' : ''}`}
@@ -471,6 +493,7 @@ function SearchResults({
   games,
   visited,
   onOpen,
+  onVisit,
   onHover,
 }: {
   featured: Bookmark[];
@@ -479,6 +502,7 @@ function SearchResults({
   games: Bookmark[];
   visited: Set<string>;
   onOpen: (m: Bookmark) => void;
+  onVisit: (title: string) => void;
   onHover: (s: string) => void;
 }) {
   const [query, setQuery] = useState('');
@@ -561,7 +585,14 @@ function SearchResults({
       <div className="ggbody">
         <div className="ggmain">
           {results.map((m) => (
-            <ResultRow key={m.title} mark={m} visited={visited} onOpen={onOpen} onHover={onHover} />
+            <ResultRow
+              key={m.title}
+              mark={m}
+              visited={visited}
+              onOpen={onOpen}
+              onVisit={onVisit}
+              onHover={onHover}
+            />
           ))}
         </div>
         <div className="ggads">
