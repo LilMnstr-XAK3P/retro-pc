@@ -14,6 +14,9 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const USER = 'LilMnstR-XAK3P';
+/** Repos never shown on the site, even while they still exist on GitHub.
+ *  cybercenter: unofficial CSN Cyber Center mockup, not approved by CSN. */
+const HIDDEN = new Set(['cybercenter']);
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../src/data/repos.generated.ts');
 
 async function main() {
@@ -28,7 +31,7 @@ async function main() {
   const data = await res.json();
 
   const repos = data
-    .filter((r) => !r.private)
+    .filter((r) => !r.private && !HIDDEN.has(r.name))
     .map((r) => ({
       name: r.name,
       description: r.description ?? '',

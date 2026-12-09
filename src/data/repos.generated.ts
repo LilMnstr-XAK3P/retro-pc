@@ -14,7 +14,7 @@ export const repoSnapshot: RepoSnapshot[] = [
     "fork": false,
     "archived": false,
     "empty": false,
-    "pushedAt": "2026-12-09T21:29:40Z",
+    "pushedAt": "2026-12-09T22:01:03Z",
     "topics": []
   },
   {
@@ -253,20 +253,6 @@ export const repoSnapshot: RepoSnapshot[] = [
     "archived": false,
     "empty": false,
     "pushedAt": "2026-06-10T22:38:30Z",
-    "topics": []
-  },
-  {
-    "name": "cybercenter",
-    "description": "mockup of the cybersecurity center page",
-    "language": "HTML",
-    "htmlUrl": "https://github.com/LilMnstr-XAK3P/cybercenter",
-    "pagesUrl": "https://lilmnstr-xak3p.github.io/cybercenter/",
-    "homepage": "",
-    "stars": 1,
-    "fork": false,
-    "archived": false,
-    "empty": false,
-    "pushedAt": "2026-06-10T21:18:43Z",
     "topics": []
   }
 ];

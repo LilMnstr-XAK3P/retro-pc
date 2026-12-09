@@ -76,19 +76,6 @@ export const projects: Project[] = [
     public: true,
   },
   {
-    id: 'cybercenter',
-    title: 'CyberCenter',
-    status: 'in-development',
-    description:
-      'Development and editing of the CSN Cyber Center web page — program information and resources for cybersecurity students.',
-    technologies: ['TypeScript', 'React', 'AI'],
-    repoUrl: 'https://github.com/LilMnstr-XAK3P/cybercenter',
-    demoUrl: 'https://lilmnstr-xak3p.github.io/cybercenter/',
-    visibility: 'public',
-    tags: ['ai', 'cybersecurity', 'student-success'],
-    public: true,
-  },
-  {
     id: 'ai-assessment-workflows',
     title: 'AI Assessment Workflows',
     status: 'planned',
