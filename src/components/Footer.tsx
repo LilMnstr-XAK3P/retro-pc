@@ -28,8 +28,8 @@ export function Footer() {
                 <ContactButton
                   encoded={email.addressEnc}
                   kind="email"
-                  label="Email"
-                  ariaLabel={`Email ${profile.shortName}`}
+                  label={email.label}
+                  ariaLabel={`Email ${email.label.toLowerCase()} — ${email.purpose}`}
                   icon={<Mail className="h-3.5 w-3.5" aria-hidden="true" />}
                   className="link inline-flex items-center gap-1.5 bg-transparent p-0"
                   fallbackHref={profile.bookingUrl}

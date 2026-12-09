@@ -4,6 +4,14 @@ import type { SocialLink } from './types';
  * Core professional identity. Edit this file to update the name, titles,
  * biography, contact information, and social links shown across the site.
  */
+export type EmailKey = 'professor' | 'sales' | 'help' | 'info';
+export interface EmailBox {
+  key: EmailKey;
+  label: string;
+  purpose: string;
+  addressEnc: string;
+}
+
 export const profile = {
   name: 'Professor Lily Morningstar',
   shortName: 'Lily Morningstar',
@@ -17,11 +25,18 @@ export const profile = {
   /** Year she began teaching cybersecurity at CSN. Drives the
    *  "years teaching cybersecurity" statistic — edit if incorrect. */
   teachingSince: 2019,
-  /** Email is stored BASE64-ENCODED (addressEnc) so the raw address never
-   *  appears in the page source / bundle / public repo. It is decoded only at
-   *  runtime inside a click handler — see src/lib/contact.ts + ContactButton.
-   *  addressEnc below decodes to the CSN work address. */
-  emails: [{ label: 'CSN', addressEnc: 'bGlseS5tb3JuaW5nc3RhckBjc24uZWR1' }],
+  /** The site's own @lilmnstr.com mailboxes (never the work or personal
+   *  address). Each is stored BASE64-ENCODED (addressEnc) so the raw address
+   *  never appears in the page source / bundle / public repo; it is decoded
+   *  only at runtime inside a click handler — see src/lib/contact.ts +
+   *  ContactButton. Look one up with emailEnc('sales') etc.
+   *  To encode a new one:  printf 'name@lilmnstr.com' | base64 */
+  emails: [
+    { key: 'professor', label: 'Professor', purpose: 'Teaching, talks, research and collaboration', addressEnc: 'cHJvZmVzc29yQGxpbG1uc3RyLmNvbQ==' },
+    { key: 'sales', label: 'Sales', purpose: 'Workshops, course builds and other services', addressEnc: 'c2FsZXNAbGlsbW5zdHIuY29t' },
+    { key: 'help', label: 'Help', purpose: 'Support for my apps, games and this site', addressEnc: 'aGVscEBsaWxtbnN0ci5jb20=' },
+    { key: 'info', label: 'Info', purpose: 'General questions and permissions', addressEnc: 'aW5mb0BsaWxtbnN0ci5jb20=' },
+  ] as EmailBox[],
   /** Campus office contact. Public office location; the phone is likewise
    *  base64-encoded (phoneEnc). Set office: null to hide the office section. */
   office: {
@@ -82,3 +97,8 @@ export const socialLinks: SocialLink[] = [
   { id: 'scholar', label: 'Google Scholar', url: '' }, // TODO: owner to supply
   { id: 'researchgate', label: 'ResearchGate', url: '' }, // TODO: owner to supply
 ];
+
+/** Base64-encoded address of one site mailbox (see profile.emails). */
+export function emailEnc(key: EmailKey): string {
+  return profile.emails.find((e) => e.key === key)?.addressEnc ?? '';
+}

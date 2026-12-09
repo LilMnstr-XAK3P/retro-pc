@@ -73,14 +73,14 @@ export function ContactPage() {
               <div>
                 <p className="eyebrow">{email.label}</p>
                 <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-                  Opens your mail app with a message to {profile.shortName}.
+                  {email.purpose}
                 </p>
               </div>
               <ContactButton
                 encoded={email.addressEnc}
                 kind="email"
                 label="Email me"
-                ariaLabel={`Email ${profile.shortName}`}
+                ariaLabel={`Email ${email.label.toLowerCase()} — ${email.purpose}`}
                 icon={<Mail className="h-4 w-4" aria-hidden="true" />}
                 className="btn-primary"
                 fallbackHref={profile.bookingUrl}

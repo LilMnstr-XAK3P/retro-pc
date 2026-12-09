@@ -8,13 +8,13 @@ export const repoSnapshot: RepoSnapshot[] = [
     "description": "My personal website, that will unite all my websites and pages, and apps in one place",
     "language": "JavaScript",
     "htmlUrl": "https://github.com/LilMnstr-XAK3P/retro-pc",
-    "pagesUrl": "https://lilmnstr-xak3p.github.io/retro-pc/",
-    "homepage": "",
+    "pagesUrl": "",
+    "homepage": "https://lilmnstr.com",
     "stars": 0,
     "fork": false,
     "archived": false,
     "empty": false,
-    "pushedAt": "2026-12-09T20:18:39Z",
+    "pushedAt": "2026-12-09T21:29:40Z",
     "topics": []
   },
   {

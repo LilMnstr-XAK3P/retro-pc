@@ -2,7 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useOs } from './osState';
 import { WINDOWS, DOCK_ORDER, keyForPath, type WinKey } from './windows.config';
-import { profile } from '../data/profile';
+import { profile, emailEnc } from '../data/profile';
+import { ContactButton } from '../components/ContactButton';
 import { copyrightNotice } from '../data/siteConfig';
 
 const asset = (p: string) => import.meta.env.BASE_URL + p;
@@ -188,6 +189,14 @@ export function MenuBar() {
 
         <MenuGroup name="help" label="Help">
           <WinLink winKey="contact">Contact a human ▸</WinLink>
+          <ContactButton
+            encoded={emailEnc('help')}
+            kind="email"
+            label="Email support…"
+            ariaLabel="Email support about my apps, games or this site"
+            subject="Help: lilmnstr.com"
+            fallbackHref={profile.bookingUrl}
+          />
           <button type="button" onClick={() => openModal('shortcuts')}>
             Keyboard shortcuts
           </button>

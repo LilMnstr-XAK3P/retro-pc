@@ -58,13 +58,15 @@ describe('Retro Contact window — no scrapeable contact info', () => {
   it('renders an email action without exposing the raw address or phone', () => {
     const { container } = renderOS('/contact');
 
-    const email = atob(profile.emails[0].addressEnc);
+    const emails = profile.emails.map((m) => atob(m.addressEnc));
+    const email = emails[0];
     const phone = profile.office ? atob(profile.office.phoneEnc) : '';
     const phoneDigits = phone.replace(/\D/g, '');
 
     const html = container.innerHTML;
-    expect(email).toContain('@csn.edu'); // guard: we decoded the right field
-    expect(html).not.toContain(email);
+    expect(email).toBe('professor@lilmnstr.com'); // guard: we decoded the right field
+    for (const e of emails) expect(html).not.toContain(e);
+    expect(html).not.toContain('@lilmnstr.com');
     expect(html).not.toContain('@csn.edu');
     if (phoneDigits) {
       expect(html).not.toContain(phone);
@@ -72,6 +74,6 @@ describe('Retro Contact window — no scrapeable contact info', () => {
     }
 
     // The obfuscated email control is still offered.
-    expect(screen.getByRole('button', { name: /email/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Email Lily Morningstar' })).toBeInTheDocument();
   });
 });

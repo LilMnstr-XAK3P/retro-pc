@@ -576,3 +576,9 @@
   .os .on-mouse { display: none; }
   .os .on-touch { display: inline; }
 }
+
+/* Contact window: the other site mailboxes */
+.os .mailboxes { margin-top: 16px; display: grid; gap: 8px; }
+.os .mailbox { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.os .mailbox .ui { font-size: 14px; color: var(--muted); }
+.os .mailbtn { font-size: 17px; padding: 2px 12px; min-width: 84px; background: var(--win); color: var(--ink); }

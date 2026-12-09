@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Window } from './Window';
 import { useOs } from './osState';
 import { ContactButton } from '../components/ContactButton';
-import { profile } from '../data/profile';
+import { profile, emailEnc } from '../data/profile';
 import { youtubeId } from '../lib/youtube';
 
 const asset = (p: string) => import.meta.env.BASE_URL + p;
@@ -168,7 +168,6 @@ export function NotepadWindow() {
 /* ---------------------------------------------------------------- Contact */
 export function ContactWindow() {
   const { openModal } = useOs();
-  const enc = profile.emails[0]?.addressEnc ?? '';
   return (
     <Window winKey="contact" seoTitle="Contact">
       <div className="winbody body">
@@ -189,7 +188,7 @@ export function ContactWindow() {
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
               <ContactButton
-                encoded={enc}
+                encoded={emailEnc('professor')}
                 kind="email"
                 label="Email me ▸"
                 ariaLabel="Email Lily Morningstar"
@@ -204,6 +203,24 @@ export function ContactWindow() {
               <button type="button" className="btn blue" onClick={() => openModal('booking')}>
                 book a meeting
               </button>
+            </div>
+            <div className="mailboxes">
+              {profile.emails
+                .filter((m) => m.key !== 'professor')
+                .map((m) => (
+                  <div key={m.key} className="mailbox">
+                    <ContactButton
+                      encoded={m.addressEnc}
+                      kind="email"
+                      label={`${m.label} ▸`}
+                      ariaLabel={`Email ${m.label.toLowerCase()} — ${m.purpose}`}
+                      subject="Hello from lilmnstr.com"
+                      className="btn mailbtn"
+                      fallbackHref={BOOKING}
+                    />
+                    <span className="ui">{m.purpose}</span>
+                  </div>
+                ))}
             </div>
             <p className="ui" style={{ fontSize: 12, color: 'var(--muted)', margin: '14px 0 0' }}>
               Find me on{' '}

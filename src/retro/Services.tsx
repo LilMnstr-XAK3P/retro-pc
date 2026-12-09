@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Window } from './Window';
 import { useOs } from './osState';
 import { ContactButton } from '../components/ContactButton';
-import { profile } from '../data/profile';
+import { profile, emailEnc } from '../data/profile';
 import { CTA_LABEL, STATUS_LABEL, offeringCategories, type Offering } from '../data/offerings';
 
 const asset = (p: string) => import.meta.env.BASE_URL + p;
@@ -132,7 +132,7 @@ function ServiceCard({ o }: { o: Offering }) {
           <i aria-hidden="true" /> {STATUS_LABEL[o.status]}
         </span>
         <ContactButton
-          encoded={profile.emails[0]?.addressEnc ?? ''}
+          encoded={emailEnc('sales')}
           kind="email"
           label={CTA_LABEL[o.status]}
           ariaLabel={`${o.status === 'soon' ? 'Join the waitlist for' : 'Enquire about'} ${o.title} by email`}
