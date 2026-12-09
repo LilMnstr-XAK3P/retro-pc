@@ -4,6 +4,8 @@ import { OsProvider, useOs } from './osState';
 import { MenuBar, Desktop, Dock, StatusStrip } from './Chrome';
 import { Modals } from './modals';
 import { keyForPath } from './windows.config';
+import { useSeo } from '../hooks/useSeo';
+import { siteConfig } from '../data/siteConfig';
 import {
   AboutWindow,
   WorkWindow,
@@ -63,6 +65,7 @@ function DesktopShell() {
           <Routes>
             <Route path="/" element={<AboutWindow />} />
             <Route path="/about" element={<AboutWindow />} />
+            <Route path="/desktop" element={<BareDesktop />} />
             <Route path="/teaching" element={<WorkWindow />} />
             <Route path="/documents" element={<DocumentsWindow />} />
             <Route path="/apps" element={<AppsWindow />} />
@@ -91,6 +94,12 @@ function DesktopShell() {
       <Modals />
     </div>
   );
+}
+
+/** The empty desktop (every window closed) — just resets the page title. */
+function BareDesktop() {
+  useSeo(siteConfig.siteName);
+  return null;
 }
 
 /** The retro desktop-OS shell: menu bar, desktop, dock, and the active window

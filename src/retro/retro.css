@@ -533,3 +533,46 @@
 .os .gamebar { width: min(280px, 80%); height: 16px; border: 2px solid var(--line); background: var(--bar); padding: 2px; }
 .os .gamebar i { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--blue) 0 8px, transparent 8px 10px); }
 .os .gameload { font-size: 15px; color: var(--muted); margin: 4px 0 0; }
+
+/* ================= Phone mode =================
+   Same retro look, but laid out like a phone home screen: the desktop icons
+   become an app grid, a window opens full-screen like an app (its close box
+   returns to the home screen), and the menu bar fits on one row. */
+@media (max-width: 600px) {
+  .os .menubar .in { padding: 5px 8px; gap: 2px; flex-wrap: nowrap; overflow: hidden; }
+  .os .mi { font-size: 18px; padding: 2px 6px; }
+  .os .menubar .clock { display: none; }
+  .os .mgroup { position: static; }
+  .os .menu { position: fixed; top: 40px; left: 8px; right: 8px; min-width: 0; max-height: calc(100dvh - 120px); overflow-y: auto; }
+  .os .menu a, .os .menu button, .os .menu .dis { font-size: 21px; padding: 7px 10px; }
+
+  .os .deskicons { left: 8px; right: 8px; top: 14px; bottom: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 4px; }
+  .os .ico { width: auto; }
+  .os .ico svg { width: 46px; height: 46px; }
+  .os .ico .lbl { font-size: 16px; padding: 0 4px; }
+  .os .desktrash { right: 12px; bottom: 12px; gap: 12px; }
+  .os .sticky { width: 128px; }
+  .os .sticky .txt { font-size: 19px; padding: 7px 10px 10px; }
+
+  .os .winlayer { padding: 0; }
+  .os .winframe,
+  .os .winframe:has(.sfbody),
+  .os .winframe:has(.termbody),
+  .os .winframe:has(.fdrbody),
+  .os .winframe:has(.appbody),
+  .os .winframe:has(.gamebody) { width: 100%; height: 100%; max-height: 100%; }
+  .os .win { box-shadow: none; border-left: 0; border-right: 0; }
+  .os .tb { font-size: 18px; padding: 8px 44px; }
+  .os .cls, .os .min, .os .zoom { width: 22px; height: 22px; }
+  .os .body { padding: 16px; }
+
+  .os .dock .hint { display: none; }
+  .os .statusstrip { font-size: 15px; padding: 4px 10px; }
+}
+
+/* Touch screens have no double-click: swap hint wording. */
+.os .on-touch { display: none; }
+@media (hover: none) {
+  .os .on-mouse { display: none; }
+  .os .on-touch { display: inline; }
+}

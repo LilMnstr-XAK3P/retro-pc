@@ -387,6 +387,48 @@
   }
   setTimeout(() => start(null), 1500);
 
+  // ---- Phone keyboard ------------------------------------------------------
+  // The engine reads keydown on the document, but a phone only shows its
+  // keyboard for a real text field. On touch screens a tap focuses a hidden
+  // input. iOS sends normal keydowns (the engine handles them); Android sends
+  // "Unidentified" (229), so we read the input event and replay each character
+  // as a keydown the engine and the doom lock understand.
+  if (window.matchMedia('(hover: none)').matches) {
+    const kb = document.createElement('input');
+    kb.type = 'text';
+    kb.setAttribute('autocapitalize', 'off');
+    kb.setAttribute('autocorrect', 'off');
+    kb.setAttribute('autocomplete', 'off');
+    kb.setAttribute('spellcheck', 'false');
+    kb.setAttribute('aria-label', 'Terminal input');
+    kb.style.cssText =
+      'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px;';
+    document.body.appendChild(kb);
+    const SENTINEL = ' '; // keeps Backspace producing an input event
+    const reset = () => { kb.value = SENTINEL; kb.setSelectionRange(1, 1); };
+    reset();
+    const send = (key) =>
+      document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    let handled = false;
+    kb.addEventListener('keydown', (e) => { handled = !(e.key === 'Unidentified' || e.keyCode === 229); });
+    kb.addEventListener('input', (e) => {
+      if (!handled) {
+        if (e.inputType === 'deleteContentBackward') send('Backspace');
+        else if (e.inputType === 'insertLineBreak') send('Enter');
+        else {
+          const typed = kb.value.startsWith(SENTINEL) ? kb.value.slice(1) : kb.value;
+          for (const ch of typed) send(ch);
+        }
+      }
+      handled = false;
+      reset();
+    });
+    const screen = container.querySelector('.term-screen');
+    screen.addEventListener('click', () => {
+      if (!window.getSelection().toString()) kb.focus({ preventScroll: true });
+    });
+  }
+
   // debugging hook
   window.LAB_ENV = { fs, shell, term, run: (line) => shell.execLine(line) };
 })();

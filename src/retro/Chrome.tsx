@@ -43,7 +43,7 @@ function Clock() {
     return () => clearInterval(id);
   }, []);
   const time = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-  return <span style={{ marginLeft: 'auto' }}>{time}</span>;
+  return <span className="clock" style={{ marginLeft: 'auto' }}>{time}</span>;
 }
 
 function MenuGroup({

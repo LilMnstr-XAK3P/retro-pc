@@ -105,7 +105,8 @@ export function FinderWindow() {
           )}
         </div>
         <div className="fdrhint">
-          Double-click to open · folders drill in · repos &amp; games open in Safari
+          <span className="on-mouse">Double-click to open</span>
+          <span className="on-touch">Tap, then Open</span> · folders drill in · repos &amp; games open in Safari
         </div>
       </div>
     </Window>

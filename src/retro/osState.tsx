@@ -137,7 +137,9 @@ export function OsProvider({ children }: { children: ReactNode }) {
     (key: WinKey) => {
       setOpened((o) => o.filter((k) => k !== key));
       setMinimized((m) => m.filter((k) => k !== key));
-      navigate('/');
+      // Back to the bare desktop (not '/', which is the About window), so the
+      // icons show — on phones a window covers the whole screen.
+      navigate('/desktop');
     },
     [navigate],
   );
