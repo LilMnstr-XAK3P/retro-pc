@@ -149,11 +149,13 @@ export const homeTree: TreeNode = {
     {
       name: 'Documents',
       kind: 'folder',
-      description: 'CV, contact, syllabi, and certificates.',
+      description: 'CV, contact, syllabi, diplomas, pictures, and certificates.',
       children: [
         { name: 'CV.pdf', kind: 'doc', winKey: 'cv', description: 'Curriculum vitae.' },
         { name: 'Contact.card', kind: 'doc', winKey: 'contact', description: 'How to reach Lily.' },
         { name: 'Syllabi', kind: 'doc', winKey: 'syllabi', description: 'Course syllabi, by semester.' },
+        { name: 'Diplomas', kind: 'doc', winKey: 'documents', description: 'Degrees, in the Documents window.' },
+        { name: 'Pictures', kind: 'doc', winKey: 'documents', description: 'Art & craft photos, in the Documents window.' },
         {
           name: 'Certificates',
           kind: 'doc',

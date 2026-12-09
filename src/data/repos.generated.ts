@@ -4,6 +4,20 @@ import type { RepoSnapshot } from './repos';
 
 export const repoSnapshot: RepoSnapshot[] = [
   {
+    "name": "retro-pc",
+    "description": "My personal website, that will unite all my websites and pages, and apps in one place",
+    "language": "JavaScript",
+    "htmlUrl": "https://github.com/LilMnstr-XAK3P/retro-pc",
+    "pagesUrl": "https://lilmnstr-xak3p.github.io/retro-pc/",
+    "homepage": "",
+    "stars": 0,
+    "fork": false,
+    "archived": false,
+    "empty": false,
+    "pushedAt": "2026-12-09T16:36:09Z",
+    "topics": []
+  },
+  {
     "name": "ai-today",
     "description": "Daily short updates on AI",
     "language": "",
@@ -15,20 +29,6 @@ export const repoSnapshot: RepoSnapshot[] = [
     "archived": false,
     "empty": true,
     "pushedAt": "2026-12-09T14:54:05Z",
-    "topics": []
-  },
-  {
-    "name": "retro-pc",
-    "description": "My personal website, that will unite all my websites and pages, and apps in one place",
-    "language": "JavaScript",
-    "htmlUrl": "https://github.com/LilMnstr-XAK3P/retro-pc",
-    "pagesUrl": "https://lilmnstr-xak3p.github.io/retro-pc/",
-    "homepage": "",
-    "stars": 0,
-    "fork": false,
-    "archived": false,
-    "empty": false,
-    "pushedAt": "2026-12-09T07:41:33Z",
     "topics": []
   },
   {

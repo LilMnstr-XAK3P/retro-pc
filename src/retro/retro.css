@@ -464,3 +464,15 @@
 .os .calmon { background: #d64541; color: #fff; font-family: 'VT323', monospace; font-size: 14px; line-height: 15px; letter-spacing: 1px; border-bottom: 2px solid var(--ink); }
 .os .calday { font-family: 'VT323', monospace; font-size: 26px; line-height: 23px; font-weight: bold; }
 .os .calwk { font-family: 'VT323', monospace; font-size: 9px; line-height: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+
+/* Documents › Pictures / Syllabi */
+.os .docempty { padding: 22px 16px; font-family: 'VT323', monospace; font-size: 17px; color: var(--muted); flex: 1 1 auto; }
+.os .docgroup { font-family: 'VT323', monospace; font-size: 15px; color: var(--teal); padding: 8px 10px 2px; }
+.os .doclist.docsub { padding: 0 0 0 14px; overflow: visible; }
+.os .picgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; padding: 12px; overflow-y: auto; flex: 1 1 auto; }
+.os .picthumb { display: flex; flex-direction: column; gap: 6px; background: var(--win); border: 2px solid var(--line); box-shadow: 2px 2px 0 var(--sh); padding: 6px; cursor: pointer; color: var(--ink); font-family: 'VT323', monospace; font-size: 14px; text-align: left; }
+.os .picthumb img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--bar); }
+.os .picview { flex: 1 1 auto; overflow: auto; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.os .picview img { max-width: 100%; max-height: 60vh; object-fit: contain; border: 2px solid var(--line); background: var(--bar); }
+.os .piccap { font-family: 'VT323', monospace; font-size: 15px; color: var(--muted); text-align: center; max-width: 60ch; }
+.os .piccap b { color: var(--ink); }

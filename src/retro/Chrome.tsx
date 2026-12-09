@@ -300,15 +300,6 @@ export function Desktop() {
             <path d="M5 20 h43" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.45" />
           </svg>
         </DeskIcon>
-        <DeskIcon winKey="syllabi" label="Syllabi">
-          <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
-            <path d="M5 13 h13 l4 4 h21 v23 h-38 z" fill="var(--blue)" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
-            <rect x="15" y="21" width="18" height="15" fill="var(--win)" stroke="currentColor" strokeWidth="1.8" />
-            <rect x="18" y="25" width="12" height="2" fill="currentColor" />
-            <rect x="18" y="29" width="12" height="2" fill="currentColor" />
-            <rect x="18" y="33" width="7" height="2" fill="currentColor" />
-          </svg>
-        </DeskIcon>
         <DeskIcon winKey="apps" label="Apps">
           <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
             <rect x="8" y="10" width="32" height="28" rx="2" fill="var(--win)" stroke="currentColor" strokeWidth="2.5" />
