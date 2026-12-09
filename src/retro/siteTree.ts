@@ -77,13 +77,19 @@ const appNodes: TreeNode[] = projects
   }));
 
 /** Every public GitHub repo — the Finder's ~/Applications folder. */
-const repoNodes: TreeNode[] = repos.map((r) => ({
-  name: r.name,
-  kind: 'repo' as const,
-  description: r.description || `GitHub repository${r.language ? ` · ${r.language}` : ''}`,
-  repo: r.name,
-  status: 'live' as const,
-}));
+/** A→Z, case-insensitive (how Finder sorts by name). */
+const byName = (a: TreeNode, b: TreeNode) =>
+  a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
+
+const repoNodes: TreeNode[] = repos
+  .map((r) => ({
+    name: r.name,
+    kind: 'repo' as const,
+    description: r.description || `GitHub repository${r.language ? ` · ${r.language}` : ''}`,
+    repo: r.name,
+    status: 'live' as const,
+  }))
+  .sort(byName);
 
 const gameNodes: TreeNode[] = games
   .filter((g) => g.public)
@@ -93,15 +99,24 @@ const gameNodes: TreeNode[] = games
     description: g.description,
     url: g.url || '',
     status: g.status,
-  }));
+  }))
+  .sort(byName);
 
 /** Content sections, in the order they appear under Sites/lilmnstr.com. */
 const sectionPages: Array<{ name: string; winKey: WinKey; description: string }> = [
   { name: 'About', winKey: 'about', description: 'Who Lily is.' },
   { name: 'Teaching', winKey: 'work', description: 'Courses built & redesigned at CSN.' },
-  { name: 'AI Leadership', winKey: 'ai', description: 'AI in curriculum, faculty dev, and policy.' },
+  {
+    name: 'AI Leadership',
+    winKey: 'ai',
+    description: 'AI in curriculum, faculty dev, and policy.',
+  },
   { name: 'Research', winKey: 'research', description: 'Women in CTF study & doctoral work.' },
-  { name: 'Contributions', winKey: 'contribution', description: 'National and local contributions.' },
+  {
+    name: 'Contributions',
+    winKey: 'contribution',
+    description: 'National and local contributions.',
+  },
   { name: 'Student Success', winKey: 'students', description: 'CTF squad & competition results.' },
   {
     name: 'Professional Development',
@@ -129,7 +144,7 @@ const README = [
   'Not Skynet. Promise.',
 ].join('\n');
 
-/** The root of the home folder (~). */
+/** The root of the home folder (~). Folders and files are kept A→Z (README last). */
 export const homeTree: TreeNode = {
   name: '~',
   kind: 'folder',
@@ -141,28 +156,43 @@ export const homeTree: TreeNode = {
       children: repoNodes,
     },
     {
-      name: 'Games',
-      kind: 'folder',
-      description: 'Browser games — playable right here.',
-      children: gameNodes,
-    },
-    {
       name: 'Documents',
       kind: 'folder',
-      description: 'CV, contact, syllabi, diplomas, pictures, and certificates.',
+      description: 'Certificates, contact, CV, diplomas, pictures, and syllabi.',
       children: [
-        { name: 'CV.pdf', kind: 'doc', winKey: 'cv', description: 'Curriculum vitae.' },
-        { name: 'Contact.card', kind: 'doc', winKey: 'contact', description: 'How to reach Lily.' },
-        { name: 'Syllabi', kind: 'doc', winKey: 'syllabi', description: 'Course syllabi, by semester.' },
-        { name: 'Diplomas', kind: 'doc', winKey: 'documents', description: 'Degrees, in the Documents window.' },
-        { name: 'Pictures', kind: 'doc', winKey: 'documents', description: 'Art & craft photos, in the Documents window.' },
         {
           name: 'Certificates',
           kind: 'doc',
           winKey: 'prodev',
           description: '24 certificates / 336 PD hours.',
         },
+        { name: 'Contact.card', kind: 'doc', winKey: 'contact', description: 'How to reach Lily.' },
+        { name: 'CV.pdf', kind: 'doc', winKey: 'cv', description: 'Curriculum vitae.' },
+        {
+          name: 'Diplomas',
+          kind: 'doc',
+          winKey: 'documents',
+          description: 'Degrees, in the Documents window.',
+        },
+        {
+          name: 'Pictures',
+          kind: 'doc',
+          winKey: 'documents',
+          description: 'Art & craft photos, in the Documents window.',
+        },
+        {
+          name: 'Syllabi',
+          kind: 'doc',
+          winKey: 'syllabi',
+          description: 'Course syllabi, by semester.',
+        },
       ],
+    },
+    {
+      name: 'Games',
+      kind: 'folder',
+      description: 'Browser games — playable right here.',
+      children: gameNodes,
     },
     {
       name: 'Sites',
