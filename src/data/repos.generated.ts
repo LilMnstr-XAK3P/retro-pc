@@ -4,6 +4,20 @@ import type { RepoSnapshot } from './repos';
 
 export const repoSnapshot: RepoSnapshot[] = [
   {
+    "name": "ai-today",
+    "description": "Daily short updates on AI",
+    "language": "",
+    "htmlUrl": "https://github.com/LilMnstr-XAK3P/ai-today",
+    "pagesUrl": "",
+    "homepage": "",
+    "stars": 0,
+    "fork": false,
+    "archived": false,
+    "empty": true,
+    "pushedAt": "2026-12-09T14:54:05Z",
+    "topics": []
+  },
+  {
     "name": "retro-pc",
     "description": "My personal website, that will unite all my websites and pages, and apps in one place",
     "language": "JavaScript",
@@ -14,7 +28,7 @@ export const repoSnapshot: RepoSnapshot[] = [
     "fork": false,
     "archived": false,
     "empty": false,
-    "pushedAt": "2026-12-09T07:36:46Z",
+    "pushedAt": "2026-12-09T07:41:33Z",
     "topics": []
   },
   {

@@ -206,6 +206,33 @@ function DeskIcon({ winKey, label, children }: { winKey: WinKey; label: string; 
   );
 }
 
+/** Desktop News icon: opens the "AI Today" site (profile.newsUrl) in Safari,
+ *  or a "coming soon" page there until that site is live. */
+function NewsIcon() {
+  const { openSafari } = useOs();
+  const open = () =>
+    openSafari(
+      profile.newsUrl
+        ? { title: 'AI Today — News', url: profile.newsUrl, status: 'live' }
+        : { title: 'AI Today — News', status: 'coming-soon' },
+    );
+  return (
+    <button type="button" className="ico" onClick={open} aria-label="News — open AI Today in Safari">
+      <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
+        <path d="M9 10 h26 v28 a3 3 0 0 1 -3 3 h-20 a3 3 0 0 1 -3 -3 z" fill="var(--win)" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M35 17 h5 v21 a3 3 0 0 1 -3 3 h-5" fill="var(--win)" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+        <rect x="13" y="14" width="18" height="5" fill="#e8463c" />
+        <rect x="13" y="22" width="8" height="8" fill="var(--blue)" />
+        <rect x="23" y="22" width="8" height="2" fill="currentColor" />
+        <rect x="23" y="26" width="8" height="2" fill="currentColor" />
+        <rect x="13" y="32" width="18" height="2" fill="currentColor" />
+        <rect x="13" y="36" width="12" height="2" fill="currentColor" />
+      </svg>
+      <span className="lbl">News</span>
+    </button>
+  );
+}
+
 /** Today's date, refreshed every minute so the icon flips over at midnight. */
 function useToday() {
   const [now, setNow] = useState(() => new Date());
@@ -326,6 +353,7 @@ export function Desktop() {
           </svg>
         </DeskIcon>
         <CalendarIcon />
+        <NewsIcon />
       </div>
 
       <div className="desktrash">

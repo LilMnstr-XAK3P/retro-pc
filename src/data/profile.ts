@@ -31,6 +31,11 @@ export const profile = {
     address: '3200 E. Cheyenne Ave, North Las Vegas, NV 89030',
     phoneEnc: 'NzAyLjY1MS4yNjUz',
   },
+  /** "AI Today" news site, shown inside Safari by the desktop News icon. Built
+   *  in the LilMnstR-XAK3P/ai-today repo; once GitHub Pages is on it will most
+   *  likely be https://lilmnstr-xak3p.github.io/ai-today/. While '', the icon
+   *  opens an in-desktop "coming soon" page. */
+  newsUrl: '' as string,
   /** Microsoft Bookings page for office-hours appointments (in person or MS
    *  Teams). The desktop Calendar widget shows it inside Safari. Set to '' to
    *  hide the scheduling buttons everywhere. */
