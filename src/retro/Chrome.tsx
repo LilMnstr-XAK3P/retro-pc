@@ -218,8 +218,8 @@ function useToday() {
 
 /**
  * Desktop calendar widget: an iCal-style page showing today's month and day.
- * Clicking opens Lily's public Outlook calendar in a new tab (profile.publicCalendarUrl);
- * until that's set, it opens an in-desktop "coming soon" page.
+ * Clicking shows the Microsoft Bookings office-hours page (profile.bookingUrl)
+ * inside Safari, so visitors see availability without leaving the desktop.
  */
 function CalendarIcon() {
   const { openSafari } = useOs();
@@ -229,18 +229,18 @@ function CalendarIcon() {
   const weekday = now.toLocaleDateString('en-US', { weekday: 'long' });
   const full = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   const open = () => {
-    if (profile.publicCalendarUrl) {
-      window.open(profile.publicCalendarUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      openSafari({ title: "Lily's Calendar", status: 'coming-soon' });
-    }
+    openSafari(
+      profile.bookingUrl
+        ? { title: 'Office Hours — book a time', url: profile.bookingUrl, status: 'live' }
+        : { title: 'Office Hours', status: 'coming-soon' },
+    );
   };
   return (
     <button
       type="button"
       className="ico"
       onClick={open}
-      aria-label={`Calendar — today is ${full}. Open Lily's public calendar.`}
+      aria-label={`Calendar — today is ${full}. Open office hours availability.`}
       title={full}
     >
       <span className="calico" aria-hidden="true">

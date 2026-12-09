@@ -37,7 +37,14 @@ const ALL_BOOKMARKS: BkMark[] = [
     display: 'linkedin.com/in/lily-morningstar',
     href: socialLinks.find((s) => s.id === 'linkedin')?.url,
   },
-  { label: 'Office Hours', icon: '📅', display: 'outlook.office.com', href: profile.bookingUrl },
+  {
+    label: 'Office Hours',
+    icon: '📅',
+    display: 'bookings.cloud.microsoft',
+    page: profile.bookingUrl
+      ? { title: 'Office Hours — book a time', url: profile.bookingUrl, status: 'live' }
+      : undefined,
+  },
   {
     label: 'coursecraft.build',
     icon: '⚒️',

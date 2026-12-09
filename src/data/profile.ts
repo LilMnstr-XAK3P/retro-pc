@@ -31,15 +31,11 @@ export const profile = {
     address: '3200 E. Cheyenne Ave, North Las Vegas, NV 89030',
     phoneEnc: 'NzAyLjY1MS4yNjUz',
   },
-  /** Public (published) Outlook calendar link, opened by the desktop Calendar
-   *  widget. In Outlook on the web: Settings → Calendar → Shared calendars →
-   *  Publish a calendar → copy the HTML link. While '', the widget shows an
-   *  in-desktop "coming soon" page instead. */
-  publicCalendarUrl: '' as string,
-  /** Microsoft Bookings link for office-hours appointments (via MS Teams).
-   *  Set to '' to hide the scheduling buttons everywhere. */
+  /** Microsoft Bookings page for office-hours appointments (in person or MS
+   *  Teams). The desktop Calendar widget shows it inside Safari. Set to '' to
+   *  hide the scheduling buttons everywhere. */
   bookingUrl:
-    'https://outlook.office.com/book/MorningstarOfficeHours@student.csn.edu/?ismsaljsauthenabled',
+    'https://bookings.cloud.microsoft/book/MorningstarOfficeHours@student.csn.edu/?ismsaljsauthenabled',
   /** Path (relative to the site base) of the professional headshot.
    *  Add the image at public/images/headshot.jpg, then set this to
    *  'images/headshot.jpg'. While empty, a styled placeholder is shown. */
