@@ -135,7 +135,19 @@ export function MenuBar() {
         </MenuGroup>
 
         <MenuGroup name="edit" label="Edit">
-          <span className="dis">Undo</span>
+          {/* Owner's secret door: looks like a greyed-out "Undo", but opens the
+              booking app's Host Admin login in a new tab (Google sign-in can't
+              run inside the Safari window). The admin page is password-protected. */}
+          <a
+            className="dis secret"
+            href={`${profile.personalBookingUrl}/admin`}
+            target="_blank"
+            rel="noopener"
+            tabIndex={-1}
+            onClick={closeMenu}
+          >
+            Undo
+          </a>
           <span className="dis">Redo</span>
           <div className="sep" />
           <span className="dis">Cut</span>

@@ -130,6 +130,7 @@
 .os .menu a, .os .menu button { display: block; width: 100%; text-align: left; font-family: 'VT323', monospace; font-size: 19px; color: var(--ink); text-decoration: none; background: none; border: none; cursor: pointer; padding: 4px 10px; border-radius: 5px; box-sizing: border-box; }
 .os .menu a:hover, .os .menu button:hover { background: var(--blue); color: #fff; }
 .os .menu .dis { display: block; color: var(--muted); cursor: default; padding: 4px 10px; font-size: 19px; }
+.os .menu a.dis.secret, .os .menu a.dis.secret:hover { color: var(--muted); background: none; cursor: default; }
 .os .menu .sep { height: 2px; background: var(--line); margin: 5px 4px; opacity: 0.45; }
 /* Below the menu bar (z-80) so open dropdowns stay clickable, but above the
    desktop/windows (z-2) so clicking elsewhere dismisses the menu. */
