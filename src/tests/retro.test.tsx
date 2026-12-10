@@ -89,3 +89,14 @@ describe('Privacy Policy window', () => {
     expect(links[0]).toHaveAttribute('href', `mailto:${help}`);
   });
 });
+
+describe('Terms of Service window', () => {
+  it('opens at /terms with the terms and the legal footer links', () => {
+    renderOS('/terms');
+    expect(screen.getByRole('region', { name: WINDOWS.terms.title })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Terms of Service' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '19. Governing Law' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Privacy Policy' })[0]).toHaveAttribute('href', '/privacy');
+    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact');
+  });
+});

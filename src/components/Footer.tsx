@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CalendarClock, Mail, Phone } from 'lucide-react';
 import { profile, socialLinks } from '../data/profile';
-import { copyrightNotice } from '../data/siteConfig';
+import { copyrightLine } from '../data/siteConfig';
 import { ExternalLink } from './ExternalLink';
 import { ContactButton } from './ContactButton';
 import { useHref } from '../classic/base';
@@ -77,18 +77,27 @@ export function Footer() {
       </div>
       <div className="border-t border-stone-200 dark:border-stone-800">
         <div className="container-content flex flex-col gap-2 py-4 text-xs text-stone-500 dark:text-stone-400 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p>{copyrightLine()}</p>
+            <p>Independently operated personal and educational website.</p>
+          </div>
           <p>
-            {copyrightNotice()}
-          </p>
-          <p>
-            <Link to={href('/cv')} className="link">
-              Curriculum Vitae
-            </Link>
-            {' · '}
-            {/* The policy lives in the desktop's Privacy Policy window. */}
+            {/* Privacy and Terms live in the desktop's legal windows. */}
             <a href="/privacy" className="link">
               Privacy Policy
             </a>
+            {' | '}
+            <a href="/terms" className="link">
+              Terms of Service
+            </a>
+            {' | '}
+            <Link to={href('/contact')} className="link">
+              Contact
+            </Link>
+            {' | '}
+            <Link to={href('/cv')} className="link">
+              Curriculum Vitae
+            </Link>
           </p>
         </div>
       </div>

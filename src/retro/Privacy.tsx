@@ -1,27 +1,12 @@
-import type { ReactNode } from 'react';
 import { Window } from './Window';
-import { emailEnc } from '../data/profile';
+import { Ext, LegalEmail, LegalFooter } from './legal';
 
 /**
  * Privacy Policy window (/privacy). This URL is also the policy link for the
  * Google OAuth consent screen, so keep the path stable.
- *
- * The contact address is decoded at render time (like the rest of the site),
- * so it never sits in the JS bundle as plain text for scrapers.
  */
-function PrivacyEmail() {
-  const addr = atob(emailEnc('help'));
-  return <a href={`mailto:${addr}`}>{addr}</a>;
-}
-
-const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer">
-    {children}
-  </a>
-);
-
 export function PrivacyWindow() {
-  const mail = <PrivacyEmail />;
+  const mail = <LegalEmail />;
   return (
     <Window
       winKey="privacy"
@@ -402,6 +387,8 @@ export function PrivacyWindow() {
             collection, and providing responsible access to educational and professional resources.
           </i>
         </p>
+        <hr />
+        <LegalFooter />
       </div>
     </Window>
   );

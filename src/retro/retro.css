@@ -596,6 +596,8 @@
 .os .legal hr { border: 0; border-top: 2px dashed var(--line); margin: 18px 0 10px; }
 .os .legal .legalfoot { color: var(--muted); }
 .os .legalmeta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0 0 6px; font-size: 16px; }
+.os .legalnav { margin-top: 14px; font-size: 17px; text-align: center; color: var(--muted); }
+.os .legalnav p { margin: 0 0 4px; }
 .os .legalmeta dt { color: var(--muted); }
 .os .legalmeta dd { margin: 0; }
 @media (max-width: 600px) { .os .legalmeta { grid-template-columns: 1fr; } .os .legalmeta dd { margin-bottom: 6px; } }
