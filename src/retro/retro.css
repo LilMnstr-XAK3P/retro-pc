@@ -583,3 +583,19 @@
 .os .mailbox { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .os .mailbox .ui { font-size: 14px; color: var(--muted); }
 .os .mailbtn { font-size: 17px; padding: 2px 12px; min-width: 84px; background: var(--win); color: var(--ink); }
+
+/* Privacy Policy window: long-form legal text */
+.os .legal { font-family: 'VT323', monospace; font-size: 19px; line-height: 1.3; color: var(--ink); }
+.os .legal h1 { font-size: 14px; margin: 0 0 12px; }
+.os .legal h2 { font-family: 'Press Start 2P', monospace; font-size: 11px; line-height: 1.6; color: var(--teal); margin: 22px 0 8px; }
+.os .legal h3 { font-size: 20px; font-weight: bold; margin: 14px 0 4px; }
+.os .legal p { margin: 0 0 9px; }
+.os .legal ul { margin: 0 0 10px; padding-left: 22px; list-style: square; }
+.os .legal li { margin: 2px 0; }
+.os .legal a { color: var(--blue); overflow-wrap: anywhere; }
+.os .legal hr { border: 0; border-top: 2px dashed var(--line); margin: 18px 0 10px; }
+.os .legal .legalfoot { color: var(--muted); }
+.os .legalmeta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0 0 6px; font-size: 16px; }
+.os .legalmeta dt { color: var(--muted); }
+.os .legalmeta dd { margin: 0; }
+@media (max-width: 600px) { .os .legalmeta { grid-template-columns: 1fr; } .os .legalmeta dd { margin-bottom: 6px; } }

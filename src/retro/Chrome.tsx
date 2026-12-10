@@ -218,6 +218,7 @@ export function MenuBar() {
           <button type="button" onClick={() => openModal('shortcuts')}>
             Keyboard shortcuts
           </button>
+          <WinLink winKey="privacy">Privacy Policy</WinLink>
           <div className="sep" />
           <button type="button" onClick={() => openModal('skynet')}>
             Summon Skynet ✗

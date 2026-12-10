@@ -77,3 +77,15 @@ describe('Retro Contact window — no scrapeable contact info', () => {
     expect(screen.getByRole('button', { name: 'Email Lily Morningstar' })).toBeInTheDocument();
   });
 });
+
+describe('Privacy Policy window', () => {
+  it('opens at /privacy with the policy and a working privacy contact', () => {
+    renderOS('/privacy');
+    expect(screen.getByRole('region', { name: WINDOWS.privacy.title })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Privacy Policy' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '5.1. Google Authentication' })).toBeInTheDocument();
+    const help = atob(profile.emails.find((m) => m.key === 'help')!.addressEnc);
+    const links = screen.getAllByRole('link', { name: help });
+    expect(links[0]).toHaveAttribute('href', `mailto:${help}`);
+  });
+});

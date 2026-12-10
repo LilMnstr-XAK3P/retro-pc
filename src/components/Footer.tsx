@@ -84,6 +84,11 @@ export function Footer() {
             <Link to={href('/cv')} className="link">
               Curriculum Vitae
             </Link>
+            {' · '}
+            {/* The policy lives in the desktop's Privacy Policy window. */}
+            <a href="/privacy" className="link">
+              Privacy Policy
+            </a>
           </p>
         </div>
       </div>

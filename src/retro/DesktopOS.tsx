@@ -29,6 +29,7 @@ import { DocumentsWindow } from './Documents';
 import { QuickTimeWindow } from './QuickTime';
 import { BasketballWindow } from './Basketball';
 import { SyllabiWindow } from './Syllabi';
+import { PrivacyWindow } from './Privacy';
 
 function DesktopShell() {
   const { menu, closeMenu, modal, closeModal, closeWindow } = useOs();
@@ -85,6 +86,7 @@ function DesktopShell() {
             <Route path="/quicktime" element={<QuickTimeWindow />} />
             <Route path="/office-basketball" element={<BasketballWindow />} />
             <Route path="/syllabi" element={<SyllabiWindow />} />
+            <Route path="/privacy" element={<PrivacyWindow />} />
             <Route path="*" element={<NotFoundWindow />} />
           </Routes>
         </div>
