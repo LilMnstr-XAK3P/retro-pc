@@ -44,14 +44,6 @@ const ALL_BOOKMARKS: BkMark[] = [
     page: { title: 'Book a Meeting — LilMnstR', url: profile.personalBookingEmbedUrl, status: 'live' },
   },
   {
-    label: 'CSN Office Hours',
-    icon: '🎓',
-    display: 'bookings.cloud.microsoft — CSN students',
-    page: profile.bookingUrl
-      ? { title: 'CSN Office Hours — students', url: profile.bookingUrl, status: 'live' }
-      : undefined,
-  },
-  {
     label: 'coursecraft.build',
     icon: '⚒️',
     display: 'coursecraft.build',

@@ -132,16 +132,6 @@ export function MenuBar() {
           >
             New Session… (book a meeting)
           </button>
-          {profile.bookingUrl && (
-            <button
-              type="button"
-              onClick={() =>
-                openSafari({ title: 'CSN Office Hours — students', url: profile.bookingUrl, status: 'live' })
-              }
-            >
-              CSN Student Office Hours…
-            </button>
-          )}
         </MenuGroup>
 
         <MenuGroup name="edit" label="Edit">
@@ -277,8 +267,7 @@ function useToday() {
 /**
  * Desktop calendar widget: an iCal-style page showing today's month and day.
  * Clicking shows the public booking app (book.lilmnstr.com) inside Safari, so
- * visitors see availability without leaving the desktop. The booking page has
- * its own note pointing CSN students to CSN Office Hours.
+ * visitors see availability without leaving the desktop.
  */
 function CalendarIcon() {
   const { openSafari } = useOs();

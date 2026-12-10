@@ -221,7 +221,7 @@ export function Modals() {
             </div>
             <div className="bub bot" style={{ display: bq('q3') }}>
               Easy — <b>File → New Session</b>, or the <b>book a meeting</b> button on the contact
-              card (Google Meet). CSN students can still use Office Hours.
+              card. She meets over Google Meet.
             </div>
             <div className="bub me" style={{ display: bq('q4') }}>
               What's with "LilMnstR"?
@@ -272,10 +272,6 @@ export function Modals() {
       closeModal();
       openSafari({ title: 'Book a Meeting — LilMnstR', url: profile.personalBookingEmbedUrl, status: 'live' });
     };
-    const officeHours = () => {
-      closeModal();
-      openSafari({ title: 'CSN Office Hours — students', url: profile.bookingUrl, status: 'live' });
-    };
     const bookBtn = (label: string) => (
       <button
         type="button"
@@ -315,14 +311,6 @@ export function Modals() {
               maybe later
             </button>
           </div>
-          {profile.bookingUrl && (
-            <p className="ui" style={{ fontSize: 14, color: 'var(--muted)', margin: '14px 0 0' }}>
-              CSN student?{' '}
-              <button type="button" className="doclink" onClick={officeHours}>
-                Book CSN Office Hours ▸
-              </button>
-            </p>
-          )}
         </div>
       </ModalBox>
     );

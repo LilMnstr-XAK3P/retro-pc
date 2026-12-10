@@ -58,17 +58,6 @@ export function Footer() {
                 Book a meeting
               </ExternalLink>
             </li>
-            {profile.bookingUrl && (
-              <li>
-                <ExternalLink
-                  href={profile.bookingUrl}
-                  className="link inline-flex items-center gap-1.5"
-                >
-                  <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
-                  CSN student office hours
-                </ExternalLink>
-              </li>
-            )}
           </ul>
         </div>
         <div>

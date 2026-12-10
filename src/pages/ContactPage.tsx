@@ -42,21 +42,6 @@ export function ContactPage() {
                   <p className="mt-1 max-w-md text-sm text-stone-600 dark:text-stone-400">
                     Book a services chat, a demo or a collaboration call — meetings are held
                     over Google Meet.
-                    {profile.bookingUrl && (
-                      <>
-                        {' '}
-                        CSN students:{' '}
-                        <a
-                          href={profile.bookingUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="link"
-                        >
-                          book Office Hours here
-                        </a>
-                        .
-                      </>
-                    )}
                   </p>
                 </div>
               </div>
