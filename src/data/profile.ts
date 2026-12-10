@@ -50,11 +50,16 @@ export const profile = {
    *  inside Safari by the desktop News icon. Set to '' to show a "coming soon"
    *  page instead. */
   newsUrl: 'https://lilmnstr-xak3p.github.io/ai-today/' as string,
-  /** Microsoft Bookings page for office-hours appointments (in person or MS
-   *  Teams). The desktop Calendar widget shows it inside Safari. Set to '' to
-   *  hide the scheduling buttons everywhere. */
+  /** CSN STUDENT office hours only (Microsoft Bookings, in person or Teams).
+   *  Shown as "CSN Office Hours" — kept separate from the public booking app.
+   *  Set to '' to hide the student links. */
   bookingUrl:
     'https://bookings.cloud.microsoft/book/MorningstarOfficeHours@student.csn.edu/?ismsaljsauthenabled',
+  /** Public booking app (book.lilmnstr.com: services, demos, collaborations,
+   *  Google Meet). Everything that isn't CSN office hours books here. */
+  personalBookingUrl: 'https://book.lilmnstr.com' as string,
+  /** Same app without its own menu bar/dock, for showing inside Safari. */
+  personalBookingEmbedUrl: 'https://book.lilmnstr.com/?embed=1' as string,
   /** Path (relative to the site base) of the professional headshot.
    *  Add the image at public/images/headshot.jpg, then set this to
    *  'images/headshot.jpg'. While empty, a styled placeholder is shown. */

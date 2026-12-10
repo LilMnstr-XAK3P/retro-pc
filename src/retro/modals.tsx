@@ -221,7 +221,7 @@ export function Modals() {
             </div>
             <div className="bub bot" style={{ display: bq('q3') }}>
               Easy — <b>File → New Session</b>, or the <b>book a meeting</b> button on the contact
-              card. She meets over Microsoft Teams.
+              card (Google Meet). CSN students can still use Office Hours.
             </div>
             <div className="bub me" style={{ display: bq('q4') }}>
               What's with "LilMnstR"?
@@ -267,10 +267,14 @@ export function Modals() {
   }
 
   if (modal === 'booking') {
-    // Bookings opens inside the desktop's Safari, so visitors stay on the site.
+    // The booking app opens inside the desktop's Safari, so visitors stay on the site.
     const book = () => {
       closeModal();
-      openSafari({ title: 'Office Hours — book a time', url: profile.bookingUrl, status: 'live' });
+      openSafari({ title: 'Book a Meeting — LilMnstR', url: profile.personalBookingEmbedUrl, status: 'live' });
+    };
+    const officeHours = () => {
+      closeModal();
+      openSafari({ title: 'CSN Office Hours — students', url: profile.bookingUrl, status: 'live' });
     };
     const bookBtn = (label: string) => (
       <button
@@ -286,8 +290,8 @@ export function Modals() {
       <ModalBox title="Book a meeting" label="Book a meeting" maxWidth={540}>
         <div className="body">
           <p className="ui" style={{ fontSize: 15, margin: '0 0 14px' }}>
-            Pick a time for a short chat about any of these, or something custom. Booking opens in
-            Safari.
+            Pick a time for a short chat about any of these, or something custom. Meetings are over
+            Google Meet; booking opens in Safari.
           </p>
           {offeringCategories.map((c, i) => (
             <FrowSplit
@@ -311,6 +315,14 @@ export function Modals() {
               maybe later
             </button>
           </div>
+          {profile.bookingUrl && (
+            <p className="ui" style={{ fontSize: 14, color: 'var(--muted)', margin: '14px 0 0' }}>
+              CSN student?{' '}
+              <button type="button" className="doclink" onClick={officeHours}>
+                Book CSN Office Hours ▸
+              </button>
+            </p>
+          )}
         </div>
       </ModalBox>
     );

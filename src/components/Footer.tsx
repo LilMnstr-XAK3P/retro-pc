@@ -32,7 +32,7 @@ export function Footer() {
                   ariaLabel={`Email ${email.label.toLowerCase()} — ${email.purpose}`}
                   icon={<Mail className="h-3.5 w-3.5" aria-hidden="true" />}
                   className="link inline-flex items-center gap-1.5 bg-transparent p-0"
-                  fallbackHref={profile.bookingUrl}
+                  fallbackHref={profile.personalBookingUrl}
                 />
               </li>
             ))}
@@ -45,10 +45,19 @@ export function Footer() {
                   ariaLabel={`Call ${profile.shortName}'s office`}
                   icon={<Phone className="h-3.5 w-3.5" aria-hidden="true" />}
                   className="link inline-flex items-center gap-1.5 bg-transparent p-0"
-                  fallbackHref={profile.bookingUrl}
+                  fallbackHref={profile.personalBookingUrl}
                 />
               </li>
             )}
+            <li>
+              <ExternalLink
+                href={profile.personalBookingUrl}
+                className="link inline-flex items-center gap-1.5"
+              >
+                <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
+                Book a meeting
+              </ExternalLink>
+            </li>
             {profile.bookingUrl && (
               <li>
                 <ExternalLink
@@ -56,7 +65,7 @@ export function Footer() {
                   className="link inline-flex items-center gap-1.5"
                 >
                   <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
-                  Schedule an appointment
+                  CSN student office hours
                 </ExternalLink>
               </li>
             )}

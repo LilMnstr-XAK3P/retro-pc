@@ -277,6 +277,14 @@ export const featuredBookmarks: Bookmark[] = [
     status: 'coming-soon',
   },
   {
+    title: 'Book a Meeting — LilMnstR',
+    description:
+      'Book a 15-minute services chat or a 30-minute demo / collaboration call over Google Meet.',
+    url: profile.personalBookingUrl,
+    kind: 'site',
+    status: 'live',
+  },
+  {
     title: 'GitHub — LilMnstR-XAK3P',
     description: "Every public repository: course labs, apps, games, and this website's code.",
     kind: 'code',

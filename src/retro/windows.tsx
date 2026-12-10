@@ -6,7 +6,7 @@ import { profile, emailEnc } from '../data/profile';
 import { youtubeId } from '../lib/youtube';
 
 const asset = (p: string) => import.meta.env.BASE_URL + p;
-const BOOKING = profile.bookingUrl;
+const BOOKING = profile.personalBookingUrl;
 
 /** Space-separated retro tags. */
 function Tags({ items }: { items: string[] }) {
@@ -184,7 +184,7 @@ export function ContactWindow() {
             </p>
             <p className="ui" style={{ fontSize: 16, margin: '0 0 16px' }}>
               Bring me your hardest AI or cybersecurity problem — consulting, training, or a talk for
-              your event. Email me directly, or book a live meeting over Microsoft Teams.
+              your event. Email me directly, or book a live meeting over Google Meet.
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
               <ContactButton

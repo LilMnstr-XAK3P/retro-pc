@@ -10,7 +10,6 @@ const asset = (p: string) => import.meta.env.BASE_URL + p;
 const GITHUB = 'https://github.com/LilMnstr-XAK3P';
 const LINKEDIN = 'https://www.linkedin.com/in/lily-morningstar-7532a8124';
 const IDCARD = 'https://www.csn.edu/directory/lily-morningstar';
-const BOOKING = 'https://outlook.office.com/book/MorningstarOfficeHours@student.csn.edu/?ismsaljsauthenabled';
 
 /** A real <Link> to a window's route that also updates the dock + closes menus. */
 function WinLink({
@@ -125,7 +124,24 @@ export function MenuBar() {
           <WinLink winKey="apps">Open Files (Projects)</WinLink>
           {ext(GITHUB, 'Open Folders ↗ (GitHub)')}
           <div className="sep" />
-          {ext(BOOKING, 'New Session… (book a meeting) ↗')}
+          <button
+            type="button"
+            onClick={() =>
+              openSafari({ title: 'Book a Meeting — LilMnstR', url: profile.personalBookingEmbedUrl, status: 'live' })
+            }
+          >
+            New Session… (book a meeting)
+          </button>
+          {profile.bookingUrl && (
+            <button
+              type="button"
+              onClick={() =>
+                openSafari({ title: 'CSN Office Hours — students', url: profile.bookingUrl, status: 'live' })
+              }
+            >
+              CSN Student Office Hours…
+            </button>
+          )}
         </MenuGroup>
 
         <MenuGroup name="edit" label="Edit">
@@ -195,7 +211,7 @@ export function MenuBar() {
             label="Email support…"
             ariaLabel="Email support about my apps, games or this site"
             subject="Help: lilmnstr.com"
-            fallbackHref={profile.bookingUrl}
+            fallbackHref={profile.personalBookingUrl}
           />
           <button type="button" onClick={() => openModal('shortcuts')}>
             Keyboard shortcuts
@@ -260,8 +276,9 @@ function useToday() {
 
 /**
  * Desktop calendar widget: an iCal-style page showing today's month and day.
- * Clicking shows the Microsoft Bookings office-hours page (profile.bookingUrl)
- * inside Safari, so visitors see availability without leaving the desktop.
+ * Clicking shows the public booking app (book.lilmnstr.com) inside Safari, so
+ * visitors see availability without leaving the desktop. The booking page has
+ * its own note pointing CSN students to CSN Office Hours.
  */
 function CalendarIcon() {
   const { openSafari } = useOs();
@@ -271,18 +288,14 @@ function CalendarIcon() {
   const weekday = now.toLocaleDateString('en-US', { weekday: 'long' });
   const full = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   const open = () => {
-    openSafari(
-      profile.bookingUrl
-        ? { title: 'Office Hours — book a time', url: profile.bookingUrl, status: 'live' }
-        : { title: 'Office Hours', status: 'coming-soon' },
-    );
+    openSafari({ title: 'Book a Meeting — LilMnstR', url: profile.personalBookingEmbedUrl, status: 'live' });
   };
   return (
     <button
       type="button"
       className="ico"
       onClick={open}
-      aria-label={`Calendar — today is ${full}. Open office hours availability.`}
+      aria-label={`Calendar — today is ${full}. Book a meeting.`}
       title={full}
     >
       <span className="calico" aria-hidden="true">

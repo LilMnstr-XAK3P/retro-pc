@@ -38,11 +38,17 @@ const ALL_BOOKMARKS: BkMark[] = [
     href: socialLinks.find((s) => s.id === 'linkedin')?.url,
   },
   {
-    label: 'Office Hours',
+    label: 'Book a Meeting',
     icon: '📅',
-    display: 'bookings.cloud.microsoft',
+    display: 'book.lilmnstr.com',
+    page: { title: 'Book a Meeting — LilMnstR', url: profile.personalBookingEmbedUrl, status: 'live' },
+  },
+  {
+    label: 'CSN Office Hours',
+    icon: '🎓',
+    display: 'bookings.cloud.microsoft — CSN students',
     page: profile.bookingUrl
-      ? { title: 'Office Hours — book a time', url: profile.bookingUrl, status: 'live' }
+      ? { title: 'CSN Office Hours — students', url: profile.bookingUrl, status: 'live' }
       : undefined,
   },
   {
@@ -598,9 +604,9 @@ function SearchResults({
         <div className="ggads">
           <div className="ggadsh">Sponsored Links</div>
           <div className="ggad">
-            <div className="ggadt">Office Hours</div>
-            <div className="ggadd">Book time with Professor Morningstar.</div>
-            <div className="ggadu">lilmnstr.com/contact</div>
+            <div className="ggadt">Book a Meeting</div>
+            <div className="ggadd">Services chats, demos &amp; collaborations over Google Meet.</div>
+            <div className="ggadu">book.lilmnstr.com</div>
           </div>
           <div className="ggad">
             <div className="ggadt">LilMnstR Labs</div>

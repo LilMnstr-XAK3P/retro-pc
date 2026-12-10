@@ -24,7 +24,7 @@ export function ContactPage() {
       />
 
       {/* Book an appointment */}
-      {profile.bookingUrl && (
+      {profile.personalBookingUrl && (
         <section aria-labelledby="booking-heading">
           <div className="card border-emerald-200/70 bg-emerald-50 p-6 dark:border-emerald-900/60 dark:bg-emerald-950/30">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -40,19 +40,34 @@ export function ContactPage() {
                     Book an Appointment
                   </h2>
                   <p className="mt-1 max-w-md text-sm text-stone-600 dark:text-stone-400">
-                    Schedule office hours or a meeting online — appointments are held through
-                    Microsoft Teams.
+                    Book a services chat, a demo or a collaboration call — meetings are held
+                    over Google Meet.
+                    {profile.bookingUrl && (
+                      <>
+                        {' '}
+                        CSN students:{' '}
+                        <a
+                          href={profile.bookingUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link"
+                        >
+                          book Office Hours here
+                        </a>
+                        .
+                      </>
+                    )}
                   </p>
                 </div>
               </div>
               <a
-                href={profile.bookingUrl}
+                href={profile.personalBookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary"
               >
                 <CalendarClock className="h-4 w-4" aria-hidden="true" />
-                Schedule online
+                Book a meeting
               </a>
             </div>
           </div>
@@ -83,7 +98,7 @@ export function ContactPage() {
                 ariaLabel={`Email ${email.label.toLowerCase()} — ${email.purpose}`}
                 icon={<Mail className="h-4 w-4" aria-hidden="true" />}
                 className="btn-primary"
-                fallbackHref={profile.bookingUrl}
+                fallbackHref={profile.personalBookingUrl}
               />
             </div>
           ))}
@@ -130,7 +145,7 @@ export function ContactPage() {
                   label="Call office"
                   ariaLabel={`Call ${profile.shortName}'s office`}
                   className="link bg-transparent p-0"
-                  fallbackHref={profile.bookingUrl}
+                  fallbackHref={profile.personalBookingUrl}
                 />
               </div>
             </div>

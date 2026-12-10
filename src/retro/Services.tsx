@@ -71,8 +71,8 @@ export function ServicesWindow() {
             className="doclink"
             onClick={() =>
               openSafari({
-                title: 'Office Hours — book a time',
-                url: profile.bookingUrl,
+                title: 'Book a 15-minute chat — LilMnstR',
+                url: profile.personalBookingEmbedUrl,
                 status: 'live',
               })
             }
@@ -138,7 +138,7 @@ function ServiceCard({ o }: { o: Offering }) {
           ariaLabel={`${o.status === 'soon' ? 'Join the waitlist for' : 'Enquire about'} ${o.title} by email`}
           subject={subject}
           className={`btn svcbtn${o.status === 'soon' ? ' blue' : ''}`}
-          fallbackHref={profile.bookingUrl}
+          fallbackHref={profile.personalBookingUrl}
           fallbackLabel="book a meeting"
         />
       </div>
