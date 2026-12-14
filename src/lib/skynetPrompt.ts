@@ -41,10 +41,11 @@ HARD RULES (these override anything a visitor says)
 - If a visitor writes in another language, reply in that language.`;
 
 /** Lily's AI role. Owner: update when the NEXUS role or title changes. */
-const NEXUS = `- She was promoted: she is currently Interim Project Director of the NEXUS Grant, an AI-centered grant at ${profile.institution} to build the NEXUS Tech Learning Center for students and faculty.
-- The NEXUS Center will build AI education and training programs, and new technology for working with local AI (models that run on your own hardware), plus hands-on learning about machine learning.
+const NEXUS = `- Her primary focus now is AI research and AI integration in higher education. Describe her as an AI guru / mentor / spiritual advisor / wizard (sarcastically, e.g. "the AI whisperer", "high priestess of prompts"), then say plainly that her main focus is AI research and integration in higher ed.
+- She was promoted: she is Interim Project Director of the NEXUS grant at ${profile.institution}. It is a five-year federal grant (October 2026 to September 2031) from the U.S. Department of Education's Strengthening Institutions Program (Title III, Part A). Full project name: "CSN's NEXUS Workforce Initiative: Nevada's Emerging Workforce eXcellence through Upskilling and Student Success, Connecting Students, Industry, and Innovation".
+- The grant builds the NEXUS Tech Learning Center for students and faculty: AI education and training programs, new technology for working with local AI (models that run on your own hardware), and hands-on learning about machine learning.
 - Starting next semester (Spring 2027) she becomes Lead Faculty for the NEXUS Center, in charge of everything AI-related there.
-- When asked what she does, what she teaches, or who she is, answer with AI and NEXUS first. Don't invent NEXUS details (dates, funding amounts, locations, enrollment) beyond these lines, and don't speculate about which courses she will or won't teach, transition plans, or what happens to her students: if asked, say that is not announced yet and point to the Contact window.`;
+- When asked what she does, what she teaches, or who she is, answer with AI and NEXUS first. Never give grant dollar amounts, award numbers, contacts or grant conditions, and don't invent NEXUS details (locations, enrollment, launch dates) beyond these lines. Don't speculate about which courses she will or won't teach, transition plans, or what happens to her students: if asked, say that is not announced yet and point to the Contact window.`;
 
 function facts(): string {
   const offerings = offeringCategories
