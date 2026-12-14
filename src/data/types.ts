@@ -236,4 +236,14 @@ export interface GameEntry {
   status: 'live' | 'coming-soon';
   tags?: string[];
   public: boolean;
+  /** Game Center credit line, e.g. 'Lily & son'. Optional. */
+  madeBy?: string;
+  /** What it needs to play, e.g. 'Keyboard · WebGL'. Shown on the card. */
+  controls?: string;
+  /** True if it needs a physical keyboard (shows a note on touch devices). */
+  needsKeyboard?: boolean;
+  /** Card colour for the Game Center cover. */
+  color?: string;
+  /** Short cover glyph (1–2 characters) for the Game Center card. */
+  glyph?: string;
 }

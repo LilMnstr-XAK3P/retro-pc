@@ -23,7 +23,8 @@ export type WinKey =
   | 'basketball'
   | 'syllabi'
   | 'privacy'
-  | 'terms';
+  | 'terms'
+  | 'games';
 
 export interface WinDef {
   key: WinKey;
@@ -77,6 +78,7 @@ export const WINDOWS: Record<WinKey, WinDef> = {
   syllabi: { key: 'syllabi', path: '/syllabi', title: 'Syllabi', dock: 'Syllabi' },
   privacy: { key: 'privacy', path: '/privacy', title: 'Privacy Policy', dock: 'Privacy' },
   terms: { key: 'terms', path: '/terms', title: 'Terms of Service', dock: 'Terms' },
+  games: { key: 'games', path: '/games', title: 'Game Center', dock: 'Games' },
 };
 
 /** Which window a given pathname shows. `/` boots to About. */
@@ -109,6 +111,7 @@ export const DOCK_ORDER: WinKey[] = [
   'research',
   'privacy',
   'terms',
+  'games',
 ];
 
 export function keyForPath(pathname: string): WinKey | undefined {

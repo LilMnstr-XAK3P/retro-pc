@@ -2,19 +2,34 @@ import type { GameEntry } from './types';
 
 /**
  * Browser-playable games, hosted on GitHub Pages, shown in the retro OS
- * (Terminal `~/Games`, Finder, and the Safari start page) and launched inside
- * the in-OS Safari window.
+ * (desktop Games icon → Game Center, Terminal `~/Games`, Finder, and the Safari
+ * start page). The Game Center plays them full screen; newest goes first.
  *
  * HOW TO ADD A GAME (owner):
  *   1. Publish the game to GitHub Pages (any repo under the LilMnstR-XAK3P
  *      account works; GitHub Pages allows iframe embedding by default).
  *   2. Add an entry below with a live `url` and `status: 'live'`.
- *   3. That's it — it appears in the Terminal, Finder, and Safari automatically.
+ *   3. That's it — it appears in the Game Center, Terminal, Finder, and Safari
+ *      automatically. Optional: madeBy, controls, needsKeyboard, color, glyph.
  *
  * Until then, keep a `status: 'coming-soon'` placeholder (url: '') so the Games
  * folder isn't empty. Only entries with `public: true` are shown.
  */
 export const games: GameEntry[] = [
+  {
+    id: 'shellwood',
+    title: 'Shellwood: Linux Village',
+    description:
+      'A 3D village where you learn Linux by playing: explore, take on quests and solve them at the terminal.',
+    url: 'https://lilmnstr-xak3p.github.io/shellwood/',
+    status: 'live',
+    tags: ['linux', '3d'],
+    public: true,
+    controls: 'Keyboard · 3D (WebGL)',
+    needsKeyboard: true,
+    color: '#9ddcda',
+    glyph: '$_',
+  },
   {
     id: 'operation-forbidden-bricks',
     title: 'Operation: The Forbidden Bricks',
@@ -24,5 +39,7 @@ export const games: GameEntry[] = [
     status: 'live',
     tags: ['forensics', 'holiday'],
     public: true,
+    color: '#e8463c',
+    glyph: '🔍',
   },
 ];

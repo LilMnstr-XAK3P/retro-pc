@@ -100,3 +100,34 @@ describe('Terms of Service window', () => {
     expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact');
   });
 });
+
+describe('Game Center', () => {
+  it('opens from the desktop Games icon and plays a game full screen', async () => {
+    const user = userEvent.setup();
+    renderOS('/desktop');
+    expect(screen.getByRole('link', { name: 'Games' })).toHaveAttribute('href', WINDOWS.games.path);
+    await user.click(screen.getByRole('link', { name: 'Games' }));
+    expect(screen.getByRole('region', { name: WINDOWS.games.title })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Play Shellwood/ }));
+    const player = screen.getByRole('dialog', { name: /Playing Shellwood/ });
+    expect(player.querySelector('iframe')).toHaveAttribute('src', 'https://lilmnstr-xak3p.github.io/shellwood/');
+    await user.click(screen.getByRole('button', { name: 'Exit game' }));
+    expect(screen.queryByRole('dialog', { name: /Playing/ })).not.toBeInTheDocument();
+  });
+});
+
+describe('Safari full screen', () => {
+  it('expands the open app over the whole screen and back, keeping the same frame', async () => {
+    const user = userEvent.setup();
+    renderOS('/safari');
+    expect(screen.getByRole('button', { name: 'Full screen' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: /coursecraft\.build/ }));
+    const frame = document.querySelector('iframe.sfframe');
+    expect(frame).not.toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Full screen' }));
+    expect(frame!.closest('.sfview')).toHaveClass('full');
+    await user.click(screen.getByRole('button', { name: 'Exit full screen' }));
+    expect(frame!.closest('.sfview')).not.toHaveClass('full');
+    expect(document.querySelector('iframe.sfframe')).toBe(frame);
+  });
+});

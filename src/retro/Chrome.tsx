@@ -343,6 +343,15 @@ export function Desktop() {
             <rect x="26" y="23" width="9" height="9" fill="var(--teal)" />
           </svg>
         </DeskIcon>
+        <DeskIcon winKey="games" label="Games">
+          <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
+            <path d="M9 17 h30 a6 6 0 0 1 6 6 l1 9 a5 5 0 0 1 -9 3 l-3 -4 h-20 l-3 4 a5 5 0 0 1 -9 -3 l1 -9 a6 6 0 0 1 6 -6 z" fill="var(--amber)" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+            <rect x="12" y="23" width="9" height="3" fill="currentColor" />
+            <rect x="15" y="20" width="3" height="9" fill="currentColor" />
+            <circle cx="32" cy="22" r="2.2" fill="#e8463c" stroke="currentColor" strokeWidth="1.2" />
+            <circle cx="37" cy="27" r="2.2" fill="var(--blue)" stroke="currentColor" strokeWidth="1.2" />
+          </svg>
+        </DeskIcon>
         <DeskIcon winKey="services" label="Services">
           <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style={{ display: 'block', margin: '0 auto 5px' }}>
             <rect x="18" y="9" width="12" height="7" rx="2" fill="none" stroke="currentColor" strokeWidth="2.5" />

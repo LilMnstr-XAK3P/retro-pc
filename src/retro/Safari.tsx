@@ -159,6 +159,24 @@ export function SafariWindow() {
   const goHome = () => openPage(null);
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  // Full screen: the page's own frame grows over the whole screen (no reload,
+  // the app keeps its state), plus real browser full screen where allowed.
+  const [full, setFull] = useState(false);
+  const enterFull = () => {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    setFull(true);
+  };
+  const exitFull = () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    setFull(false);
+  };
+  useEffect(() => {
+    if (!src) setFull(false);
+  }, [src]);
+  useEffect(() => {
+    document.documentElement.classList.toggle('sf-full', full);
+    return () => document.documentElement.classList.remove('sf-full');
+  }, [full]);
   const reload = () => {
     if (iframeRef.current && src) {
       setLoading(true);
@@ -226,6 +244,16 @@ export function SafariWindow() {
             </button>
             <button type="button" className="sfhome" onClick={goHome} aria-label="Home">
               ⌂
+            </button>
+            <button
+              type="button"
+              className="sffs"
+              onClick={enterFull}
+              disabled={!src}
+              aria-label="Full screen"
+              title="Full screen: see the whole app"
+            >
+              ⛶ <span className="sffslbl">Full screen</span>
             </button>
           </div>
           <form className="sfurlform" onSubmit={submitUrl}>
@@ -299,7 +327,23 @@ export function SafariWindow() {
         {blocked && <div className="sfnote">{blocked}</div>}
 
         {/* content */}
-        <div className="sfview">
+        <div
+          className={`sfview${full && src ? ' full' : ''}`}
+          onKeyDown={(e) => {
+            if (!full) return;
+            // Escape leaves full screen instead of closing the Safari window.
+            e.stopPropagation();
+            if (e.key === 'Escape') exitFull();
+          }}
+        >
+          {full && src && (
+            <div className="sffullbar">
+              <span>{page?.title}</span>
+              <button type="button" onClick={exitFull} aria-label="Exit full screen">
+                ✕ Exit full screen
+              </button>
+            </div>
+          )}
           {src ? (
             <iframe
               ref={iframeRef}

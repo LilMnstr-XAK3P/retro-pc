@@ -164,6 +164,18 @@
   width: min(1040px, 96%);
   height: min(720px, calc(100% - 20px));
 }
+/* Safari gets as much of the desktop as possible, so web apps fit. */
+.os .winframe:has(.sfbody) { width: min(1440px, 98%); height: calc(100% - 8px); }
+.os .sffs { white-space: nowrap; }
+.os .sffs[disabled] { opacity: 0.4; cursor: default; }
+@media (max-width: 760px) { .os .sffslbl { display: none; } }
+/* Safari full screen: the page frame covers the whole screen. */
+.sf-full .os .winlayer { z-index: 2147483000; }
+.os .sfview.full { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; background: #000; overflow: hidden; height: 100vh; height: 100dvh; }
+.os .sfview.full .sfframe { flex: 1 1 auto; height: auto; }
+.os .sffullbar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 4px 8px; padding-top: max(4px, env(safe-area-inset-top)); background: #15201b; color: #f6f4ec; font: 18px/1.2 'VT323', monospace; }
+.os .sffullbar span { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.os .sffullbar button { font: inherit; color: #15201b; background: #e8a33d; border: 2px solid #f6f4ec; border-radius: 6px; padding: 2px 10px; cursor: pointer; min-height: 32px; }
 
 /* ---- Terminal ---- */
 .os .winbody.termbody { padding: 0; overflow: hidden; display: flex; }
@@ -615,3 +627,29 @@
 .os .legalmeta dt { color: var(--muted); }
 .os .legalmeta dd { margin: 0; }
 @media (max-width: 600px) { .os .legalmeta { grid-template-columns: 1fr; } .os .legalmeta dd { margin-bottom: 6px; } }
+
+/* Game Center (desktop Games icon, /games) */
+.os .gamecenter .gchead h1 { font-size: 22px; margin: 0 0 6px; }
+.os .gamecenter .gchead p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+.os .gcgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.os .gccard { border: 2px solid var(--line); border-radius: 10px; background: var(--win); box-shadow: 3px 3px 0 var(--sh); overflow: hidden; display: flex; flex-direction: column; }
+.os .gccover { aspect-ratio: 16 / 9; display: grid; place-items: center; border-bottom: 2px solid var(--line); }
+.os .gccover span { font-family: 'Press Start 2P', monospace; font-size: 34px; color: #15201b; text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.55); }
+.os .gcinfo { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.os .gcinfo h2 { font-size: 24px; margin: 0; line-height: 1.1; }
+.os .gcinfo p { margin: 0; font-size: 14px; }
+.os .gcby { color: var(--teal); font-weight: 600; }
+.os .gcmeta { color: var(--muted); font-size: 13px !important; }
+.os .gcinfo .btn { margin-top: auto; align-self: flex-start; }
+.os .gcsoon { margin-top: auto; color: var(--muted); }
+.os .gckb { display: none; }
+@media (hover: none) and (pointer: coarse) { .os .gckb { display: block; color: #b4532a; } }
+
+/* Full-screen game player (portalled to <body>, outside .os) */
+.gameplayer { position: fixed; inset: 0; z-index: 2147483000; background: #000; display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.gameplayer .gpbar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 4px 8px; padding-top: max(4px, env(safe-area-inset-top)); background: #15201b; color: #f6f4ec; font: 18px/1.2 'VT323', monospace; }
+.gameplayer .gptitle { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gameplayer .gpbar button { font: inherit; color: #15201b; background: #e8a33d; border: 2px solid #f6f4ec; border-radius: 6px; padding: 2px 10px; cursor: pointer; min-height: 32px; }
+.gameplayer .gpbar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.gameplayer iframe { flex: 1 1 auto; width: 100%; border: 0; display: block; background: #000; }
+.gameplayer .gploading { position: absolute; inset: 44px 0 0; display: grid; place-items: center; color: #f6f4ec; font: 24px 'VT323', monospace; pointer-events: none; }
