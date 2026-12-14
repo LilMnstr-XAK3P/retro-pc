@@ -51,9 +51,10 @@ describe('site tree (Finder / Terminal / Safari share one model)', () => {
     expect(action).toMatchObject({ kind: 'safari', repo: kids[0].repo });
   });
 
-  it('Safari pins CourseCraft, coursecraft.courses, Book a Meeting, GitHub, the CSN Cyber Center, then AI Today on top', () => {
+  it('Safari pins CourseCraft, CourseCraft for Claude, coursecraft.courses, Book a Meeting, GitHub, the CSN Cyber Center, then AI Today on top', () => {
     expect(featuredBookmarks.map((b) => b.title)).toEqual([
       'CourseCraft',
+      'CourseCraft for Claude',
       'coursecraft.courses',
       'Book a Meeting — LilMnstR',
       'GitHub — LilMnstR-XAK3P',

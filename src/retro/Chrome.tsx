@@ -161,6 +161,9 @@ export function MenuBar() {
           >
             CourseCraft — my app
           </button>
+          <a href="https://claude.ai/artifact/4AAhDT5B1cNvmtBsKWyRSq" target="_blank" rel="noopener" onClick={closeMenu}>
+            CourseCraft in Claude ↗
+          </a>
         </MenuGroup>
 
         <MenuGroup name="view" label="View">

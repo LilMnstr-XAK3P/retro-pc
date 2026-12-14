@@ -49,6 +49,12 @@ const ALL_BOOKMARKS: BkMark[] = [
     display: 'coursecraft.build',
     page: { title: 'CourseCraft', url: 'https://coursecraft.build/', status: 'live' },
   },
+  {
+    label: 'CourseCraft for Claude',
+    icon: '✳️',
+    display: 'claude.ai — CourseCraft',
+    href: 'https://claude.ai/artifact/4AAhDT5B1cNvmtBsKWyRSq',
+  },
   { label: 'coursecraft.courses', icon: '🎓', display: 'coursecraft.courses', soon: true },
 ];
 const BOOKMARKS = ALL_BOOKMARKS.filter((b) => b.soon || b.href || b.page);

@@ -271,6 +271,14 @@ export const featuredBookmarks: Bookmark[] = [
     status: 'live',
   },
   {
+    title: 'CourseCraft for Claude',
+    description:
+      'CourseCraft running inside Claude: plan and build a course shell using your own Claude account. Opens on claude.ai.',
+    external: 'https://claude.ai/artifact/4AAhDT5B1cNvmtBsKWyRSq',
+    kind: 'site',
+    status: 'live',
+  },
+  {
     title: 'coursecraft.courses',
     description: 'Courses built with CourseCraft. Coming soon.',
     kind: 'site',
