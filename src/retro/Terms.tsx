@@ -23,7 +23,7 @@ export function TermsWindow() {
           <dt>Effective Date</dt>
           <dd>December 9, 2026</dd>
           <dt>Last Updated</dt>
-          <dd>December 9, 2026</dd>
+          <dd>December 13, 2026</dd>
           <dt>Contact</dt>
           <dd>{mail}</dd>
         </dl>
@@ -202,7 +202,7 @@ export function TermsWindow() {
         <h2>9. Artificial Intelligence Services</h2>
         <p>
           Certain applications may incorporate artificial intelligence functionality through
-          third-party providers, including Anthropic&rsquo;s Claude API.
+          third-party providers, including Anthropic&rsquo;s Claude API and Cloudflare Workers AI.
         </p>
         <p>By using AI-enabled Services, you acknowledge that:</p>
         <ul>
@@ -236,6 +236,14 @@ export function TermsWindow() {
         <p>
           Use of AI-enabled Services is also subject to applicable third-party terms, usage
           policies, and technical limitations.
+        </p>
+        <p>
+          The website&rsquo;s &ldquo;Skynet&rdquo; chatbot is a humorous, intentionally sarcastic AI
+          persona provided for entertainment and general information about this website. Its name
+          and personality are a parody; it is not affiliated with or endorsed by any film or media
+          franchise. Its replies are generated automatically and do not represent the views of Lily
+          Morningstar or any institution, and it cannot make bookings, commitments, or offers on
+          anyone&rsquo;s behalf.
         </p>
 
         <h2>10. Academic Integrity</h2>

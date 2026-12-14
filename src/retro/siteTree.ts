@@ -142,7 +142,7 @@ const README = [
   '',
   'Try:  ls, cd Games, open "<name>", help',
   '',
-  'Not Skynet. Promise.',
+  'Skynet status: summoned. (Help → Summon Skynet.) No promises.',
 ].join('\n');
 
 /** The root of the home folder (~). Folders and files are kept A→Z (README last). */

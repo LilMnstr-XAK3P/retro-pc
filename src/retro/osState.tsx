@@ -43,7 +43,6 @@ export type ModalKey =
   | 'impact'
   | 'recent';
 
-export type BotKey = '' | 'q1' | 'q2' | 'q3' | 'q4';
 
 interface OsContextValue {
   // menu-bar dropdowns
@@ -54,9 +53,6 @@ interface OsContextValue {
   modal: ModalKey;
   openModal: (name: ModalKey) => void;
   closeModal: () => void;
-  // LilBot quick-reply
-  bot: BotKey;
-  askBot: (q: BotKey) => void;
   // dock / windows
   opened: WinKey[];
   minimized: WinKey[];
@@ -99,7 +95,6 @@ export function OsProvider({ children }: { children: ReactNode }) {
 
   const [menu, setMenu] = useState('');
   const [modal, setModal] = useState<ModalKey>('');
-  const [bot, setBot] = useState<BotKey>('');
   const [opened, setOpened] = useState<WinKey[]>([]);
   const [minimized, setMinimized] = useState<WinKey[]>([]);
   const [safariTarget, setSafariTarget] = useState<SafariTarget | null>(null);
@@ -110,13 +105,10 @@ export function OsProvider({ children }: { children: ReactNode }) {
   const openModal = useCallback((name: ModalKey) => {
     setModal(name);
     setMenu('');
-    setBot('');
   }, []);
   const closeModal = useCallback(() => {
     setModal('');
-    setBot('');
   }, []);
-  const askBot = useCallback((q: BotKey) => setBot(q), []);
 
   const markOpened = useCallback((key: WinKey) => {
     setOpened((o) => (o.includes(key) ? o : [...o, key]));
@@ -216,8 +208,6 @@ export function OsProvider({ children }: { children: ReactNode }) {
       modal,
       openModal,
       closeModal,
-      bot,
-      askBot,
       opened,
       minimized,
       openWindow,
@@ -238,8 +228,6 @@ export function OsProvider({ children }: { children: ReactNode }) {
       modal,
       openModal,
       closeModal,
-      bot,
-      askBot,
       opened,
       minimized,
       openWindow,

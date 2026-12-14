@@ -3,6 +3,7 @@ import { type ReactNode } from 'react';
 import { useOs, type SafariTarget } from './osState';
 import { offeringCategories } from '../data/offerings';
 import { profile } from '../data/profile';
+import { SkynetChat } from './Skynet';
 
 const asset = (p: string) => import.meta.env.BASE_URL + p;
 
@@ -82,7 +83,7 @@ function FrowSplit({
 }
 
 export function Modals() {
-  const { modal, openModal, closeModal, openSafari, bot, askBot, isDark, toggleTheme } = useOs();
+  const { modal, openModal, closeModal, openSafari, isDark, toggleTheme } = useOs();
   if (!modal) return null;
 
   if (modal === 'trash') {
@@ -192,76 +193,9 @@ export function Modals() {
   }
 
   if (modal === 'skynet') {
-    const bq = (k: string) => (bot === k ? 'block' : 'none');
     return (
-      <ModalBox title="Ask LilBot — (definitely not Skynet)" label="Ask LilBot" maxWidth={540}>
-        <div className="body">
-          <div className="chat">
-            <div className="bub bot">
-              🤖 Hi! I'm <b>LilBot</b> — Professor Morningstar's friendly AI assistant. Not Skynet.
-              Ask me something 👇
-            </div>
-            <div className="bub me" style={{ display: bq('q1') }}>
-              What does she teach?
-            </div>
-            <div className="bub bot" style={{ display: bq('q1') }}>
-              Cybersecurity, Linux, digital forensics, and ethical hacking — plus responsible AI
-              across the curriculum. She's built 5 courses and redesigned 7 at the College of
-              Southern Nevada.
-            </div>
-            <div className="bub me" style={{ display: bq('q2') }}>
-              Wait… is this actually Skynet?
-            </div>
-            <div className="bub bot" style={{ display: bq('q2') }}>
-              Absolutely not. 🤖🚫 No world-ending robots here — she builds AI tools and teaches
-              humans to use them responsibly. No Skynet, promise.
-            </div>
-            <div className="bub me" style={{ display: bq('q3') }}>
-              How do I book her?
-            </div>
-            <div className="bub bot" style={{ display: bq('q3') }}>
-              Easy — <b>File → New Session</b>, or the <b>book a meeting</b> button on the contact
-              card. She meets over Google Meet.
-            </div>
-            <div className="bub me" style={{ display: bq('q4') }}>
-              What's with "LilMnstR"?
-            </div>
-            <div className="bub bot" style={{ display: bq('q4') }}>
-              That's her handle across the internet. The meaning? Classified. 😉
-            </div>
-          </div>
-          <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', marginTop: 12 }}>
-            <button type="button" className="qr" onClick={() => askBot('q1')}>
-              What does she teach?
-            </button>
-            <button type="button" className="qr" onClick={() => askBot('q2')}>
-              Is this Skynet?
-            </button>
-            <button type="button" className="qr" onClick={() => askBot('q3')}>
-              How do I book her?
-            </button>
-            <button type="button" className="qr" onClick={() => askBot('q4')}>
-              Why "LilMnstR"?
-            </button>
-          </div>
-          <div className="chatin">
-            <input
-              type="text"
-              placeholder="type a message…"
-              aria-label="Chat message (demo)"
-              disabled
-            />
-            <button type="button" className="btn" disabled>
-              send
-            </button>
-          </div>
-          <p className="ui" style={{ fontSize: 12, color: 'var(--muted)', margin: '8px 0 10px' }}>
-            Demo assistant — canned answers for now. A real grounded chat can plug in later.
-          </p>
-          <button type="button" className="btn def" onClick={closeModal}>
-            Close
-          </button>
-        </div>
+      <ModalBox title="SKYNET — summoned" label="Chat with Skynet" maxWidth={560}>
+        <SkynetChat />
       </ModalBox>
     );
   }

@@ -1,0 +1,9 @@
+# Cloudflare Pages config for lilmnstr.com (project "lilmnstr").
+# The GitHub Action deploys dist/ plus functions/ with `wrangler pages deploy`.
+name = "lilmnstr"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-09"
+
+# Workers AI, used by functions/api/skynet.ts (the Skynet chatbot).
+[ai]
+binding = "AI"

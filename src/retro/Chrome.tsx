@@ -225,7 +225,7 @@ export function MenuBar() {
           <WinLink winKey="terms">Terms of Service</WinLink>
           <div className="sep" />
           <button type="button" onClick={() => openModal('skynet')}>
-            Summon Skynet ✗
+            Summon Skynet ☠
           </button>
         </MenuGroup>
 

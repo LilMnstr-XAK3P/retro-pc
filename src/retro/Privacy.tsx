@@ -25,7 +25,7 @@ export function PrivacyWindow() {
           <dt>Effective Date</dt>
           <dd>December 9, 2026</dd>
           <dt>Last Updated</dt>
-          <dd>December 9, 2026</dd>
+          <dd>December 13, 2026</dd>
           <dt>Privacy Contact</dt>
           <dd>{mail}</dd>
         </dl>
@@ -206,6 +206,40 @@ export function PrivacyWindow() {
           </li>
           <li>
             <Ext href="https://privacy.anthropic.com/">Anthropic Privacy Center</Ext>
+          </li>
+        </ul>
+        <h3>5.4. Cloudflare Workers AI — Skynet Chatbot</h3>
+        <p>
+          The website's chatbot (&ldquo;Skynet,&rdquo; opened from Help → Summon Skynet) generates
+          replies with an open-weight artificial intelligence model run on Cloudflare Workers AI.
+        </p>
+        <p>
+          When a user sends a message, that message and the recent conversation shown in the chat
+          window are transmitted to Cloudflare for processing so a reply can be generated. Lilmnstr.com
+          does not save chatbot conversations on its servers. The conversation is kept only in the
+          user's own browser tab (session storage) until the tab is closed or the user selects
+          &ldquo;wipe memory.&rdquo; To limit abuse, the user's IP address may be held briefly in
+          memory to enforce rate limits; it is not logged or stored by lilmnstr.com.
+        </p>
+        <p>
+          Cloudflare may process this information, along with associated technical data, under its own
+          privacy policy and data processing terms.
+        </p>
+        <p>
+          The chatbot is intentionally sarcastic and is provided for entertainment and general
+          information about this website. Its replies are AI-generated and may be inaccurate. Users
+          should not submit sensitive, confidential, or personally identifiable information to the
+          chatbot.
+        </p>
+        <p>Additional information:</p>
+        <ul>
+          <li>
+            <Ext href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</Ext>
+          </li>
+          <li>
+            <Ext href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">
+              Cloudflare Workers AI Data Usage
+            </Ext>
           </li>
         </ul>
 

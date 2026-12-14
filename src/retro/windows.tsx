@@ -53,7 +53,7 @@ export function AboutWindow() {
               …but my students call me Professor Morningstar.
             </p>
             <p className="ui" style={{ fontSize: 16, margin: '0 0 12px' }}>
-              I build AI tools and teach humans to use them. No Skynet, promise.
+              I build AI tools and teach humans to use them. Skynet? No promises.
             </p>
             <p style={{ fontSize: 21, color: 'var(--muted)', margin: '0 0 10px' }}>
               Professor of Cybersecurity and Digital Forensics at the College of Southern Nevada, AI
