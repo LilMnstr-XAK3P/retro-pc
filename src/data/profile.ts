@@ -16,7 +16,7 @@ export const profile = {
   name: 'Professor Lily Morningstar',
   shortName: 'Lily Morningstar',
   // Title per CV (2026): appointed 2019, tenured 2023; serves as lead faculty.
-  primaryTitle: 'Professor of Cybersecurity and Digital Forensics',
+  primaryTitle: 'Professor of Cybersecurity and Digital Forensics, Interim Director of NEXUS Grant, Lead Faculty',
   institution: 'College of Southern Nevada',
   doctoralProgram:
     'Doctoral Student in Curriculum and Instruction, Interaction & Media Sciences — University of Nevada, Las Vegas',

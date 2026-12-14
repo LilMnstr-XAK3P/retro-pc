@@ -4,7 +4,7 @@ import type { ExperienceEntry } from './types';
 export const experience: ExperienceEntry[] = [
   {
     id: 'csn-professor',
-    role: 'Professor of Cybersecurity and Digital Forensics',
+    role: 'Professor of Cybersecurity and Digital Forensics, Interim Director of NEXUS Grant, Lead Faculty',
     organization: 'College of Southern Nevada (CSN)',
     location: 'Las Vegas, NV',
     period: '2019 to Present',

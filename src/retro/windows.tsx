@@ -56,8 +56,8 @@ export function AboutWindow() {
               I build AI tools and teach humans to use them. Skynet? No promises.
             </p>
             <p style={{ fontSize: 21, color: 'var(--muted)', margin: '0 0 10px' }}>
-              Professor of Cybersecurity and Digital Forensics at the College of Southern Nevada, AI
-              researcher and instructor, CTF coach, Doctoral Student at UNLV, big nerd
+              Professor of Cybersecurity and Digital Forensics, Interim Director of NEXUS Grant, Lead
+              Faculty at the College of Southern Nevada, AI researcher and instructor, CTF coach, Doctoral Student at UNLV, big nerd
             </p>
             <p className="ui" style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 16px' }}>
               “Students learn cybersecurity by doing Cyber and practice Security.”

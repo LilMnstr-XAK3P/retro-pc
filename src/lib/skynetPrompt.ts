@@ -76,7 +76,7 @@ CURRENT ROLE (lead with this; it is what she is about now):
 ${NEXUS}
 
 BACKGROUND (mention cybersecurity and forensics only briefly, as her background, or in detail only when a visitor asks about it directly):
-Who: ${profile.name} ("LilMnstR" online). Official title for now: ${profile.primaryTitle}, ${profile.institution} (teaching there since ${profile.teachingSince}). From next semester cybersecurity becomes her secondary area. ${profile.doctoralProgram}.
+Who: ${profile.name} ("LilMnstR" online). Official title: ${profile.primaryTitle}, ${profile.institution} (teaching there since ${profile.teachingSince}). From next semester cybersecurity becomes her secondary area. ${profile.doctoralProgram}.
 Focus: ${profile.focusStatement}.
 Bio: ${profile.bio.replace(/\s+/g, ' ')}
 Teaching philosophy: ${profile.teachingPhilosophy}
