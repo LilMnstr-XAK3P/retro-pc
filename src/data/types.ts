@@ -246,4 +246,12 @@ export interface GameEntry {
   color?: string;
   /** Short cover glyph (1–2 characters) for the Game Center card. */
   glyph?: string;
+  /** Cover picture for the Game Center card (path under public/), shown
+   *  instead of the glyph. */
+  cover?: string;
+  /** 'contain' shows the whole picture on the card colour (e.g. a round seal);
+   *  default 'cover' fills the card. */
+  coverFit?: 'cover' | 'contain';
+  /** CSS object-position for the cover, e.g. 'center 30%'. */
+  coverFocus?: string;
 }

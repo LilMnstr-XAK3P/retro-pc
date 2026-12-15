@@ -29,6 +29,7 @@ export const games: GameEntry[] = [
     controls: 'Keyboard or touch · Assist, Normal & Hard modes',
     color: '#90def9',
     glyph: '🔔',
+    cover: 'images/games/bellis-quest.webp',
   },
   {
     id: 'shellwood',
@@ -43,6 +44,8 @@ export const games: GameEntry[] = [
     needsKeyboard: true,
     color: '#9ddcda',
     glyph: '$_',
+    cover: 'images/games/shellwood.webp',
+    coverFocus: 'center 35%',
   },
   {
     id: 'operation-forbidden-bricks',
@@ -53,7 +56,9 @@ export const games: GameEntry[] = [
     status: 'live',
     tags: ['forensics', 'holiday'],
     public: true,
-    color: '#e8463c',
+    color: '#234c39',
     glyph: '🔍',
+    cover: 'images/games/forbidden-bricks.webp',
+    coverFit: 'contain',
   },
 ];

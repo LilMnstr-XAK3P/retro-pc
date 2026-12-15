@@ -36,7 +36,16 @@ export function GameCenterWindow() {
           {list.map((g) => (
             <li key={g.id} className="gccard">
               <div className="gccover" style={{ background: g.color ?? 'var(--teal)' }} aria-hidden="true">
-                <span>{g.glyph ?? g.title.charAt(0)}</span>
+                {g.cover ? (
+                  <img
+                    src={import.meta.env.BASE_URL + g.cover}
+                    alt=""
+                    loading="lazy"
+                    style={{ objectFit: g.coverFit ?? 'cover', objectPosition: g.coverFocus }}
+                  />
+                ) : (
+                  <span>{g.glyph ?? g.title.charAt(0)}</span>
+                )}
               </div>
               <div className="gcinfo">
                 <h2>{g.title}</h2>
