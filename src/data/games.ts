@@ -17,6 +17,20 @@ import type { GameEntry } from './types';
  */
 export const games: GameEntry[] = [
   {
+    id: 'bellis-quest',
+    title: "Belli's Quest",
+    description:
+      'Help Belli cross nine sky courses, collect silver bells and defeat Demon Bell. Ring the Platinum Bell at the end of each level to move on.',
+    url: 'https://lilmnstr-xak3p.github.io/dean-bell-game/',
+    status: 'live',
+    tags: ['platformer', 'family'],
+    public: true,
+    madeBy: "Lily's son",
+    controls: 'Keyboard or touch · Assist, Normal & Hard modes',
+    color: '#90def9',
+    glyph: '🔔',
+  },
+  {
     id: 'shellwood',
     title: 'Shellwood: Linux Village',
     description:
