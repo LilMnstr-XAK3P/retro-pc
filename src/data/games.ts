@@ -25,7 +25,7 @@ export const games: GameEntry[] = [
     status: 'live',
     tags: ['platformer', 'family'],
     public: true,
-    madeBy: "Lily's son",
+    madeBy: 'Coolby',
     controls: 'Keyboard or touch · Assist, Normal & Hard modes',
     color: '#90def9',
     glyph: '🔔',
