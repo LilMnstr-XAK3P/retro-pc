@@ -266,7 +266,7 @@ export const featuredBookmarks: Bookmark[] = [
   {
     title: 'CourseCraft',
     description: 'Coursecraft 1.0 Beta — Course Shell Studio. Build complete course shells, fast.',
-    url: 'https://coursecraft.build/',
+    url: 'https://www.coursecraft.build/',
     kind: 'site',
     status: 'live',
   },

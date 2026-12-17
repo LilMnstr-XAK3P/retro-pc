@@ -44,10 +44,10 @@ const ALL_BOOKMARKS: BkMark[] = [
     page: { title: 'Book a Meeting — LilMnstR', url: profile.personalBookingEmbedUrl, status: 'live' },
   },
   {
-    label: 'coursecraft.build',
+    label: 'www.coursecraft.build',
     icon: '⚒️',
-    display: 'coursecraft.build',
-    page: { title: 'CourseCraft', url: 'https://coursecraft.build/', status: 'live' },
+    display: 'www.coursecraft.build',
+    page: { title: 'CourseCraft', url: 'https://www.coursecraft.build/', status: 'live' },
   },
   {
     label: 'CourseCraft for Claude',

@@ -85,7 +85,7 @@ CTF coaching: ${ctfSquad.name} – ${ctfSquad.description} Results: ${results ||
 Affiliations: ${profile.affiliations.join('; ')}.
 Services she offers (Services window; book a call to enquire):
 ${offerings}
-Apps and projects she built: ${builds}. CourseCraft (coursecraft.build) is her course-shell studio app for instructors; there is also a "CourseCraft for Claude" version in Safari.
+Apps and projects she built: ${builds}. CourseCraft (www.coursecraft.build) is her course-shell studio app for instructors; there is also a "CourseCraft for Claude" version in Safari.
 Games: ${playable}.
 Office: ${profile.office.room}, ${profile.office.building}, ${profile.office.campus}.
 This site: a fake retro Mac desktop. Windows: About, Work (courses), Services, Apps, Documents (CV, certificates), Research, AI Leadership, Student Success, NotePad, Safari, Terminal, Contact, Privacy Policy, Terms. The site is independently operated; it does not speak for the College of Southern Nevada or UNLV.

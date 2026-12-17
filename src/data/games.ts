@@ -36,7 +36,7 @@ export const games: GameEntry[] = [
     title: 'Shellwood: Linux Village',
     description:
       'A 3D village where you learn Linux by playing: explore, take on quests and solve them at the terminal.',
-    url: 'https://lilmnstr-xak3p.github.io/shellwood/',
+    url: 'https://shellwood.fyi/',
     status: 'live',
     tags: ['linux', '3d'],
     public: true,

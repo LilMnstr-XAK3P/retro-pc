@@ -62,7 +62,7 @@ describe('site tree (Finder / Terminal / Safari share one model)', () => {
       'AI Today — News',
     ]);
     expect(safariBookmarks.slice(0, featuredBookmarks.length)).toEqual(featuredBookmarks);
-    expect(isAllowedUrl('https://coursecraft.build/')).toBe(true);
+    expect(isAllowedUrl('https://www.coursecraft.build/')).toBe(true);
     expect(isAllowedUrl('https://lilmnstr-xak3p.github.io/ai-today/')).toBe(true);
     // The public booking app (embed mode) loads in Safari.
     expect(isAllowedUrl('https://book.lilmnstr.com/?embed=1')).toBe(true);

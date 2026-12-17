@@ -110,7 +110,7 @@ describe('Game Center', () => {
     expect(screen.getByRole('region', { name: WINDOWS.games.title })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Play Shellwood/ }));
     const player = screen.getByRole('dialog', { name: /Playing Shellwood/ });
-    expect(player.querySelector('iframe')).toHaveAttribute('src', 'https://lilmnstr-xak3p.github.io/shellwood/');
+    expect(player.querySelector('iframe')).toHaveAttribute('src', 'https://shellwood.fyi/');
     await user.click(screen.getByRole('button', { name: 'Exit game' }));
     expect(screen.queryByRole('dialog', { name: /Playing/ })).not.toBeInTheDocument();
   });

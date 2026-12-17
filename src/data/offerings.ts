@@ -101,7 +101,7 @@ export const offeringCategories: OfferingCategory[] = [
         title: 'LaunchReady Course Shell',
         version: '1.0',
         kind: 'Course template',
-        poweredBy: { name: 'CourseCraft', url: 'https://coursecraft.build/' },
+        poweredBy: { name: 'CourseCraft', url: 'https://www.coursecraft.build/' },
         requires: 'Canvas, Blackboard, D2L or Moodle · your content',
         description:
           'A complete, accessible course framework with modules, rubrics, an AI policy and fill-in AI prompts. You bring the content.',

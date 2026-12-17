@@ -157,7 +157,7 @@ export function MenuBar() {
           <WinLink winKey="services">Course design service ▸</WinLink>
           <button
             type="button"
-            onClick={() => openSafari({ title: 'CourseCraft', url: 'https://coursecraft.build/', status: 'live' })}
+            onClick={() => openSafari({ title: 'CourseCraft', url: 'https://www.coursecraft.build/', status: 'live' })}
           >
             CourseCraft — my app
           </button>
