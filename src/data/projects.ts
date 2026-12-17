@@ -76,6 +76,25 @@ export const projects: Project[] = [
     public: true,
   },
   {
+    id: 'mission-ai-ready',
+    title: 'Mission: AI Ready',
+    status: 'active',
+    description:
+      'A free, gamified course for educators on the safe, ethical, and effective use of generative AI in higher education. Five lessons with games, Mission Checks, optional labs, and a certificate. It runs in any browser, or in any LMS as a SCORM 1.2 package.',
+    technologies: ['JavaScript', 'SCORM 1.2', 'Gamification', 'WCAG 2.2'],
+    outcomes: [
+      'Five lessons: understanding, safe use, ethical use, effective use, and AI leadership',
+      'Games such as Hallucination Hunt, Citation Detective, and an ELIZA-style chat',
+      'Learners who pass the Module 1 Checkpoint earn the title AI Champion',
+    ],
+    repoUrl: 'https://github.com/LilMnstR-XAK3P/ai-ready-ecourseware',
+    demoUrl: 'https://lilmnstr-xak3p.github.io/ai-ready-ecourseware/courseware/index.html',
+    visibility: 'public',
+    tags: ['ai', 'teaching', 'ai-fluency', 'gamification'],
+    featured: true,
+    public: true,
+  },
+  {
     id: 'ai-assessment-workflows',
     title: 'AI Assessment Workflows',
     status: 'planned',
