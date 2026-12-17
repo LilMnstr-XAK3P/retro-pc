@@ -15,8 +15,10 @@ import { fileURLToPath } from 'node:url';
 
 const USER = 'LilMnstR-XAK3P';
 /** Repos never shown on the site, even while they still exist on GitHub.
- *  cybercenter: unofficial CSN Cyber Center mockup, not approved by CSN. */
-const HIDDEN = new Set(['cybercenter']);
+ *  cybercenter: unofficial CSN Cyber Center mockup, not approved by CSN.
+ *  dean-bell-game: the repo name carries Lily's son's real name; the game is
+ *  credited to "Coolby" in the Game Center instead. */
+const HIDDEN = new Set(['cybercenter', 'dean-bell-game']);
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../src/data/repos.generated.ts');
 
 async function main() {
@@ -37,7 +39,8 @@ async function main() {
       description: r.description ?? '',
       language: r.language ?? '',
       htmlUrl: r.html_url,
-      pagesUrl: r.has_pages ? `https://${USER.toLowerCase()}.github.io/${r.name}/` : '',
+      // A custom domain (set as the repo's website) wins over the default github.io address.
+      pagesUrl: r.has_pages ? (r.homepage || `https://${USER.toLowerCase()}.github.io/${r.name}/`) : '',
       homepage: r.homepage ?? '',
       stars: r.stargazers_count,
       fork: r.fork,
