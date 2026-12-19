@@ -4,6 +4,34 @@ import type { RepoSnapshot } from './repos';
 
 export const repoSnapshot: RepoSnapshot[] = [
   {
+    "name": "bellis-quest",
+    "description": "Belli's Quest, a platformer by Coolby",
+    "language": "HTML",
+    "htmlUrl": "https://github.com/LilMnstr-XAK3P/bellis-quest",
+    "pagesUrl": "https://lilmnstr-xak3p.github.io/bellis-quest/",
+    "homepage": "https://lilmnstr-xak3p.github.io/bellis-quest/",
+    "stars": 0,
+    "fork": false,
+    "archived": false,
+    "empty": false,
+    "pushedAt": "2026-12-19T01:51:41Z",
+    "topics": []
+  },
+  {
+    "name": "ai-today",
+    "description": "Daily short updates on AI",
+    "language": "Python",
+    "htmlUrl": "https://github.com/LilMnstr-XAK3P/ai-today",
+    "pagesUrl": "https://lilmnstr-xak3p.github.io/ai-today/",
+    "homepage": "",
+    "stars": 0,
+    "fork": false,
+    "archived": false,
+    "empty": false,
+    "pushedAt": "2026-12-18T15:26:58Z",
+    "topics": []
+  },
+  {
     "name": "retro-pc",
     "description": "My personal website, that will unite all my websites and pages, and apps in one place",
     "language": "JavaScript",
@@ -14,7 +42,7 @@ export const repoSnapshot: RepoSnapshot[] = [
     "fork": false,
     "archived": false,
     "empty": false,
-    "pushedAt": "2026-12-17T22:41:45Z",
+    "pushedAt": "2026-12-17T22:44:27Z",
     "topics": []
   },
   {
@@ -43,20 +71,6 @@ export const repoSnapshot: RepoSnapshot[] = [
     "archived": false,
     "empty": false,
     "pushedAt": "2026-12-17T17:11:56Z",
-    "topics": []
-  },
-  {
-    "name": "ai-today",
-    "description": "Daily short updates on AI",
-    "language": "Python",
-    "htmlUrl": "https://github.com/LilMnstr-XAK3P/ai-today",
-    "pagesUrl": "https://lilmnstr-xak3p.github.io/ai-today/",
-    "homepage": "",
-    "stars": 0,
-    "fork": false,
-    "archived": false,
-    "empty": false,
-    "pushedAt": "2026-12-17T15:15:32Z",
     "topics": []
   },
   {

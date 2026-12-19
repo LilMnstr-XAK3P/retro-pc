@@ -21,7 +21,7 @@ export const games: GameEntry[] = [
     title: "Belli's Quest",
     description:
       'Help Belli cross nine sky courses, collect silver bells and defeat Demon Bell. Ring the Platinum Bell at the end of each level to move on.',
-    url: 'https://lilmnstr-xak3p.github.io/dean-bell-game/',
+    url: 'https://lilmnstr-xak3p.github.io/bellis-quest/',
     status: 'live',
     tags: ['platformer', 'family'],
     public: true,
