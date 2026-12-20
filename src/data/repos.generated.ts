@@ -4,6 +4,48 @@ import type { RepoSnapshot } from './repos';
 
 export const repoSnapshot: RepoSnapshot[] = [
   {
+    "name": "retro-pc",
+    "description": "My personal website, that will unite all my websites and pages, and apps in one place",
+    "language": "JavaScript",
+    "htmlUrl": "https://github.com/LilMnstr-XAK3P/retro-pc",
+    "pagesUrl": "",
+    "homepage": "https://lilmnstr.com",
+    "stars": 0,
+    "fork": false,
+    "archived": false,
+    "empty": false,
+    "pushedAt": "2026-12-20T07:41:33Z",
+    "topics": []
+  },
+  {
+    "name": "ai-ready-ecourseware",
+    "description": "Mission: AI Ready - a free, gamified SCORM course on safe, ethical, and effective generative AI in higher education",
+    "language": "JavaScript",
+    "htmlUrl": "https://github.com/LilMnstr-XAK3P/ai-ready-ecourseware",
+    "pagesUrl": "https://lilmnstr-xak3p.github.io/ai-ready-ecourseware/",
+    "homepage": "https://lilmnstr-xak3p.github.io/ai-ready-ecourseware/",
+    "stars": 0,
+    "fork": false,
+    "archived": false,
+    "empty": false,
+    "pushedAt": "2026-12-20T07:39:44Z",
+    "topics": []
+  },
+  {
+    "name": "ai-today",
+    "description": "Daily short updates on AI",
+    "language": "Python",
+    "htmlUrl": "https://github.com/LilMnstr-XAK3P/ai-today",
+    "pagesUrl": "https://lilmnstr-xak3p.github.io/ai-today/",
+    "homepage": "",
+    "stars": 0,
+    "fork": false,
+    "archived": false,
+    "empty": false,
+    "pushedAt": "2026-12-19T15:43:21Z",
+    "topics": []
+  },
+  {
     "name": "bellis-quest",
     "description": "Belli's Quest, a platformer by Coolby",
     "language": "HTML",
@@ -18,34 +60,6 @@ export const repoSnapshot: RepoSnapshot[] = [
     "topics": []
   },
   {
-    "name": "ai-today",
-    "description": "Daily short updates on AI",
-    "language": "Python",
-    "htmlUrl": "https://github.com/LilMnstr-XAK3P/ai-today",
-    "pagesUrl": "https://lilmnstr-xak3p.github.io/ai-today/",
-    "homepage": "",
-    "stars": 0,
-    "fork": false,
-    "archived": false,
-    "empty": false,
-    "pushedAt": "2026-12-18T15:26:58Z",
-    "topics": []
-  },
-  {
-    "name": "retro-pc",
-    "description": "My personal website, that will unite all my websites and pages, and apps in one place",
-    "language": "JavaScript",
-    "htmlUrl": "https://github.com/LilMnstr-XAK3P/retro-pc",
-    "pagesUrl": "",
-    "homepage": "https://lilmnstr.com",
-    "stars": 0,
-    "fork": false,
-    "archived": false,
-    "empty": false,
-    "pushedAt": "2026-12-17T22:44:27Z",
-    "topics": []
-  },
-  {
     "name": "shellwood",
     "description": "3D Linux learning game for a keyboard and a WebGL-capable browser.",
     "language": "JavaScript",
@@ -57,20 +71,6 @@ export const repoSnapshot: RepoSnapshot[] = [
     "archived": false,
     "empty": false,
     "pushedAt": "2026-12-17T22:33:13Z",
-    "topics": []
-  },
-  {
-    "name": "ai-ready-ecourseware",
-    "description": "Mission: AI Ready - a free, gamified SCORM course on safe, ethical, and effective generative AI in higher education",
-    "language": "JavaScript",
-    "htmlUrl": "https://github.com/LilMnstr-XAK3P/ai-ready-ecourseware",
-    "pagesUrl": "https://lilmnstr-xak3p.github.io/ai-ready-ecourseware/",
-    "homepage": "https://lilmnstr-xak3p.github.io/ai-ready-ecourseware/",
-    "stars": 0,
-    "fork": false,
-    "archived": false,
-    "empty": false,
-    "pushedAt": "2026-12-17T17:11:56Z",
     "topics": []
   },
   {
@@ -155,20 +155,6 @@ export const repoSnapshot: RepoSnapshot[] = [
     "archived": false,
     "empty": false,
     "pushedAt": "2026-12-09T22:30:25Z",
-    "topics": []
-  },
-  {
-    "name": "retro",
-    "description": "Personal website",
-    "language": "",
-    "htmlUrl": "https://github.com/LilMnstr-XAK3P/retro",
-    "pagesUrl": "",
-    "homepage": "",
-    "stars": 0,
-    "fork": false,
-    "archived": false,
-    "empty": true,
-    "pushedAt": "2026-12-09T03:41:53Z",
     "topics": []
   },
   {

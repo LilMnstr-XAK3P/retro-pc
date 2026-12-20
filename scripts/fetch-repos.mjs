@@ -14,9 +14,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const USER = 'LilMnstR-XAK3P';
-/** Repos never shown on the site, even while they still exist on GitHub.
- *  cybercenter: unofficial CSN Cyber Center mockup, not approved by CSN. */
-const HIDDEN = new Set(['cybercenter']);
+/** Repos never shown on the site, even while they still exist on GitHub. */
+const HIDDEN = new Set([]);
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../src/data/repos.generated.ts');
 
 async function main() {
