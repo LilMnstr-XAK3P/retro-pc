@@ -6,7 +6,8 @@ import { profile, socialLinks } from '../data/profile';
 import { GITHUB_USER, repos } from '../data/repos';
 import { RepoPage, GitHubProfilePage } from './RepoPage';
 import { ads, advertiseAd, pickAds, type Ad, type AdOpen } from '../data/ads';
-import { ago, type NewsItem } from '../lib/aiNews';
+import { AiNewsBox, DirectoryTab, GroupsTab, ImagesTab, NewsTab } from './GoogolTabs';
+import { GOOGOL_TABS, type GoogolTab } from './googol';
 
 /** A page shown in Safari. `null` is the start / home page. */
 type Page = SafariTarget | null;
@@ -540,46 +541,13 @@ function ResultRow({
 /** What the Googol box says when Safari opens, as if someone just searched it. */
 export const DEFAULT_QUERY = 'Professor Morningstar projects';
 
-/** "AI news today" box at the top of the results, like the old news onebox.
- *  Headlines come from /api/news (a Pages Function); hidden if it can't load. */
-function AiNews() {
-  const [items, setItems] = useState<NewsItem[]>([]);
-  useEffect(() => {
-    const ctrl = new AbortController();
-    fetch('/api/news', { signal: ctrl.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { items?: NewsItem[] } | null) => {
-        const list = (d?.items ?? []).filter(
-          (n) => typeof n.title === 'string' && /^https:\/\//.test(n.url ?? ''),
-        );
-        setItems(list.slice(0, 5));
-      })
-      .catch(() => {});
-    return () => ctrl.abort();
-  }, []);
-  if (!items.length) return null;
-  return (
-    <section className="ggnews" aria-label="AI news today">
-      <div className="ggnewsh">
-        <span className="ggnewst">AI news today</span>
-        <span className="gggrey"> - Top stories</span>
-      </div>
-      <ul>
-        {items.map((n) => (
-          <li key={n.url}>
-            <a className="ggnewsa" href={n.url} target="_blank" rel="noopener noreferrer">
-              {n.title}
-            </a>
-            <span className="ggnewss">
-              {' '}
-              {n.source} - {ago(n.published)}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
+const BAR_LABEL: Record<GoogolTab, string> = {
+  web: 'Searched the web for',
+  images: 'Searched images for',
+  groups: 'Searched groups for',
+  directory: 'Searched the directory for',
+  news: 'Searched news for',
+};
 
 function SearchResults({
   featured,
@@ -603,6 +571,7 @@ function SearchResults({
   onHover: (s: string) => void;
 }) {
   const [query, setQuery] = useState(DEFAULT_QUERY);
+  const [tab, setTab] = useState<GoogolTab>('web');
 
   // Pinned results first (featuredBookmarks order), then the portfolio, apps, games.
   const all = useMemo(
@@ -654,46 +623,62 @@ function SearchResults({
       </div>
 
       {/* category tabs */}
-      <div className="ggtabs">
-        <span className="ggtab active">Web</span>
-        <span className="ggtab">Images</span>
-        <span className="ggtab">Groups</span>
-        <span className="ggtab">Directory</span>
-        <span className="ggtab">
-          News<sup className="ggnew">New!</sup>
-        </span>
+      <div className="ggtabs" role="tablist" aria-label="Search type">
+        {GOOGOL_TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            className={`ggtab${tab === t.id ? ' active' : ''}`}
+            onClick={() => setTab(t.id)}
+          >
+            {t.label}
+            {t.isNew && <sup className="ggnew">New!</sup>}
+          </button>
+        ))}
       </div>
 
       {/* light-blue results bar */}
       <div className="ggbar">
         <span className="ggbarl">
-          Searched the web for <b>{term}</b>.
+          {BAR_LABEL[tab]} <b>{term}</b>.
         </span>
-        <span className="ggbarr">
-          Results <b>1 - {results.length}</b> of about <b>{results.length}</b>. Search took{' '}
-          <b>0.0{all.length}</b> seconds.
-        </span>
+        {tab === 'web' && (
+          <span className="ggbarr">
+            Results <b>1 - {results.length}</b> of about <b>{results.length}</b>. Search took{' '}
+            <b>0.0{all.length}</b> seconds.
+          </span>
+        )}
       </div>
 
-      {noMatch && (
+      {tab === 'web' && noMatch && (
         <div className="ggnomatch">
           No pages matched "{query.trim()}". Showing all of lilmnstr.com instead.
         </div>
       )}
 
       <div className="ggbody">
-        <div className="ggmain">
-          <AiNews />
-          {results.map((m) => (
-            <ResultRow
-              key={m.title}
-              mark={m}
-              visited={visited}
-              onOpen={onOpen}
-              onVisit={onVisit}
-              onHover={onHover}
-            />
-          ))}
+        <div className="ggmain" role="tabpanel">
+          {tab === 'web' && (
+            <>
+              <AiNewsBox onMore={() => setTab('news')} />
+              {results.map((m) => (
+                <ResultRow
+                  key={m.title}
+                  mark={m}
+                  visited={visited}
+                  onOpen={onOpen}
+                  onVisit={onVisit}
+                  onHover={onHover}
+                />
+              ))}
+            </>
+          )}
+          {tab === 'news' && <NewsTab query={showAll ? '' : q} />}
+          {tab === 'images' && <ImagesTab />}
+          {tab === 'groups' && <GroupsTab />}
+          {tab === 'directory' && <DirectoryTab />}
         </div>
         <SponsoredLinks query={q} onOpenPage={onOpenPage} onHover={onHover} />
       </div>

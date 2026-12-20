@@ -12,6 +12,7 @@
  *     title: 'Crochet dragon',
  *     caption: 'Amigurumi dragon, worsted-weight yarn, about 30 cm.',
  *     date: '2026-11',
+ *     by: 'Lily',          // or 'Coolby'
  *     public: true,
  *   },
  */
@@ -22,6 +23,8 @@ export interface Picture {
   caption?: string;
   /** YYYY or YYYY-MM, shown in the listing. */
   date?: string;
+  /** Who made it, e.g. 'Lily' or 'Coolby' (shown in Safari's Googol Images). */
+  by?: string;
   public: boolean;
 }
 

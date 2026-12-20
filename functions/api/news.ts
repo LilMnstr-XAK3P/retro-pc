@@ -27,7 +27,8 @@ async function fetchFeed(source: string, url: string): Promise<NewsItem[]> {
 
 export async function onRequestGet({ request, waitUntil }: Ctx): Promise<Response> {
   const cache = (caches as unknown as { default: Cache }).default;
-  const key = new Request(new URL('/api/news', request.url).toString());
+  // Bump the version when the response shape changes so old cached copies are skipped.
+  const key = new Request(new URL('/api/news?v=2', request.url).toString());
   const hit = await cache.match(key);
   if (hit) return hit;
 

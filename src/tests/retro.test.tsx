@@ -153,4 +153,20 @@ describe('Safari Googol page', () => {
     await user.type(box, 'platformer');
     expect(titles()[3]).toBe("Play Belli's Quest");
   });
+
+  it('has working Images, Groups and Directory tabs', async () => {
+    const user = userEvent.setup();
+    renderOS('/safari');
+    await user.click(screen.getByRole('tab', { name: 'Images' }));
+    expect(screen.getByText(/Artwork by Lily/)).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: "Belli's Quest" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: 'Groups' }));
+    expect(screen.getByText(/csn\.cit-173\.introduction-to-linux/)).toBeInTheDocument();
+    expect(screen.getByText("Women's Society of Cyberjutsu")).toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: 'Directory' }));
+    await user.click(screen.getByRole('button', { name: 'Research' }));
+    expect(screen.getByTestId('location')).toHaveTextContent(WINDOWS.research.path);
+  });
 });

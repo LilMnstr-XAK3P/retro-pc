@@ -1,8 +1,10 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { DesktopOS } from '../retro/DesktopOS';
 import { ago, mergeNews, parseFeed } from '../lib/aiNews';
+import { resetNewsCache } from '../retro/googol';
 
 const RSS = `<rss><channel>
 <item><title><![CDATA[Robots &amp; teachers]]></title><link>https://a.example/1</link>
@@ -45,6 +47,7 @@ describe('AI news feed parsing', () => {
 });
 
 describe('AI news box on the Googol page', () => {
+  beforeEach(() => resetNewsCache());
   afterEach(() => vi.unstubAllGlobals());
 
   it('shows headlines from /api/news as new-tab links', async () => {
@@ -62,5 +65,26 @@ describe('AI news box on the Googol page', () => {
     expect(link).toHaveAttribute('target', '_blank');
     expect(screen.getByRole('region', { name: 'AI news today' })).toHaveTextContent('The Verge');
     expect(screen.queryByText('Sneaky')).not.toBeInTheDocument();
+  });
+
+  it('opens the AI Today news page from the News tab with summaries', async () => {
+    const user = userEvent.setup();
+    const now = Date.now();
+    const items = [
+      { title: 'Lead story', url: 'https://news.example/1', source: 'Ars Technica', published: new Date(now - 3600000).toISOString(), summary: 'What happened today.' },
+      { title: 'Second story', url: 'https://news.example/2', source: 'The Verge', published: new Date(now - 7200000).toISOString() },
+    ];
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ items }))));
+    render(
+      <MemoryRouter initialEntries={['/safari']}>
+        <DesktopOS />
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole('tab', { name: /News/ }));
+    expect(screen.getByRole('tab', { name: /News/ })).toHaveAttribute('aria-selected', 'true');
+    expect(await screen.findByRole('link', { name: 'Lead story' })).toBeInTheDocument();
+    expect(screen.getByText('AI Today')).toBeInTheDocument();
+    expect(screen.getByText('What happened today.')).toBeInTheDocument();
+    expect(screen.getByText('Top Story')).toBeInTheDocument();
   });
 });

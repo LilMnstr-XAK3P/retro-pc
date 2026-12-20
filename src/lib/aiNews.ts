@@ -10,6 +10,8 @@ export interface NewsItem {
   source: string;
   /** ISO date. */
   published: string;
+  /** The feed's own short summary, plain text, trimmed. Optional. */
+  summary?: string;
 }
 
 export const NEWS_FEEDS = [
@@ -18,7 +20,15 @@ export const NEWS_FEEDS = [
   { source: 'Ars Technica', url: 'https://arstechnica.com/ai/feed/' },
 ] as const;
 
-export const NEWS_COUNT = 5;
+/** Headlines the API returns (the News tab shows them all, the Web tab a few). */
+export const NEWS_COUNT = 15;
+const SUMMARY_MAX = 220;
+
+function clip(s: string, max: number): string {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  return cut.slice(0, Math.max(cut.lastIndexOf(' '), max - 20)).replace(/[\s,.;:]+$/, '') + '…';
+}
 
 const ENTITIES: Record<string, string> = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
@@ -59,7 +69,14 @@ export function parseFeed(xml: string, source: string): NewsItem[] {
     const when = text(tag(b, 'published') ?? tag(b, 'pubDate') ?? tag(b, 'updated'));
     const date = new Date(when);
     if (!title || !/^https:\/\//.test(url) || Number.isNaN(date.getTime())) continue;
-    items.push({ title: title.slice(0, 160), url, source, published: date.toISOString() });
+    const summary = clip(text(tag(b, 'summary') ?? tag(b, 'description')), SUMMARY_MAX);
+    items.push({
+      title: title.slice(0, 160),
+      url,
+      source,
+      published: date.toISOString(),
+      ...(summary ? { summary } : {}),
+    });
   }
   return items;
 }

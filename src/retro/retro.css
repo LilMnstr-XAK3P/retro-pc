@@ -394,8 +394,9 @@
 
 /* Tabs */
 .os .ggtabs { display: flex; gap: 3px; align-items: flex-end; margin: 8px 0 0; padding-left: 2px; }
-.os .ggtab { font-size: 12px; color: #3367d6; background: #eff3fb; border: 1px solid #a8c7fa; border-bottom: 0; padding: 1px 9px; border-radius: 5px 5px 0 0; }
-.os .ggtab.active { color: #000; font-weight: bold; background: #fff; }
+.os .ggtab { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #3367d6; background: #eff3fb; border: 1px solid #a8c7fa; border-bottom: 0; padding: 1px 9px; border-radius: 5px 5px 0 0; cursor: pointer; text-decoration: underline; }
+.os .ggtab:hover { background: #fffbcc; }
+.os .ggtab.active { color: #000; font-weight: bold; background: #fff; text-decoration: none; cursor: default; }
 .os .ggnew { color: #d00; font-size: 8px; margin-left: 1px; }
 
 /* Light-blue results bar */
@@ -433,12 +434,49 @@
 @keyframes ggadin { from { opacity: 0; } to { opacity: 1; } }
 .os .ggnews { margin: 0 0 18px; padding: 6px 8px 4px; max-width: 580px; border: 1px solid #e5ecf9; background: #fafcff; }
 .os .ggnewsh { font-size: 13px; margin-bottom: 3px; }
-.os .ggnewst { color: #0000cc; font-weight: bold; text-decoration: underline; }
+.os .ggnewst { background: none; border: 0; padding: 0; font: bold 13px Arial, Helvetica, sans-serif; color: #0000cc; text-decoration: underline; cursor: pointer; }
 .os .ggnews ul { list-style: none; margin: 0; padding: 0; }
 .os .ggnews li { font-size: 13px; line-height: 1.35; margin: 0 0 3px; }
 .os .ggnewsa { color: #0000cc; text-decoration: underline; }
 .os .ggnewsa:visited { color: #551a8b; }
 .os .ggnewss { font-size: 11px; color: #008000; }
+/* Googol tabs: News (AI Today), Images, Groups, Directory */
+.os .ggsecth { font-weight: bold; font-size: 13px; color: #000; background: #e5ecf9; padding: 2px 6px; margin: 4px 0 10px; max-width: 580px; }
+.os .ggempty { font-size: 13px; color: #555; margin: 0 0 16px; }
+.os .ggnewspage { max-width: 600px; font-family: Arial, Helvetica, sans-serif; }
+.os .ggnpmast { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #3367d6; padding-bottom: 3px; margin-bottom: 4px; flex-wrap: wrap; gap: 6px; }
+.os .ggnptitle { font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-weight: bold; color: #000; }
+.os .ggnpdate { font-size: 12px; color: #555; }
+.os .ggnpnote { font-size: 11px; color: #767676; margin-bottom: 12px; }
+.os .ggnpload { font-size: 13px; color: #555; }
+.os .ggnpsec { font-size: 11px; font-weight: bold; color: #cc0000; text-transform: uppercase; letter-spacing: 0.5px; margin: 10px 0 6px; }
+.os .ggnplead { padding-bottom: 8px; border-bottom: 1px solid #e0e0e0; }
+.os .ggnph { display: inline; font-size: 18px; font-weight: bold; color: #0000cc; text-decoration: underline; line-height: 1.25; }
+.os .ggnph.small { font-size: 14px; }
+.os .ggnph:visited { color: #551a8b; }
+.os .ggnpsrc { font-size: 12px; color: #008000; margin: 2px 0; }
+.os .ggnpsum { font-size: 13px; color: #000; line-height: 1.4; margin: 0; }
+.os .ggnpitem { margin: 0 0 12px; }
+.os .ggimgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px 12px; margin-bottom: 18px; max-width: 600px; }
+.os .ggimg { margin: 0; text-align: center; font-size: 11px; }
+.os .ggimg button { display: block; width: 100%; padding: 0; border: 1px solid #0000cc; background: #fff; cursor: pointer; }
+.os .ggimg img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.os .ggimg figcaption { display: flex; flex-direction: column; margin-top: 3px; line-height: 1.3; }
+.os .ggimgt { color: #000; }
+.os .ggimgc { color: #555; }
+.os .gggintro { font-size: 13px; margin: 0 0 12px; max-width: 580px; }
+.os .gggtopic { margin-bottom: 8px; }
+.os .gggtopich { font-size: 12px; font-weight: bold; color: #555; margin: 0 0 6px; }
+.os .gggrow { margin: 0 0 12px; max-width: 580px; }
+.os .ggtitle.small { font-size: 14px; }
+.os .ggdirpath { font-size: 13px; margin: 0 0 12px; }
+.os .ggdirgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 24px; max-width: 620px; }
+.os .ggdircat { margin-bottom: 12px; }
+.os .ggdirh { font-size: 14px; font-weight: bold; margin-bottom: 3px; }
+.os .ggdircat ul { list-style: none; margin: 0; padding: 0 0 0 10px; }
+.os .ggdircat li { font-size: 13px; margin: 0 0 2px; }
+.os .ggdird { font-size: 11px; color: #555; }
+.os .ggdirfoot { font-size: 11px; color: #767676; margin-top: 10px; border-top: 1px solid #e0e0e0; padding-top: 6px; max-width: 620px; }
 .os .ggadmore { display: block; background: none; border: 0; padding: 0; margin-top: 4px; font-family: Arial, Helvetica, sans-serif; font-size: 11px; color: #0000cc; text-decoration: underline; cursor: pointer; text-align: left; }
 @media (prefers-reduced-motion: reduce) { .os .ggadlist { animation: none; } }
 @media (max-width: 600px) {
