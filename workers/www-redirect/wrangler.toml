@@ -1,0 +1,6 @@
+# Deploy by hand: npx wrangler deploy (from this folder). Not part of the Pages build.
+name = "lilmnstr-www-redirect"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "www.lilmnstr.com/*", zone_name = "lilmnstr.com" }]

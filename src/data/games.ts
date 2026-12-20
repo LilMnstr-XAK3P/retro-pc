@@ -35,11 +35,12 @@ export const games: GameEntry[] = [
     id: 'shellwood',
     title: 'Shellwood: Linux Village',
     description:
-      'A 3D village where you learn Linux by playing: explore, take on quests and solve them at the terminal.',
+      'A 3D village where you learn Linux by playing: explore, take on quests and solve them at the terminal. Lily came up with the idea and built the game logic; Coolby designed the look, the characters and the layout of the town.',
     url: 'https://shellwood.fyi/',
     status: 'live',
     tags: ['linux', '3d'],
     public: true,
+    madeBy: 'Lily & Coolby',
     controls: 'Keyboard · 3D (WebGL)',
     needsKeyboard: true,
     color: '#9ddcda',
