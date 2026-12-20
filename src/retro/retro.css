@@ -423,9 +423,20 @@
 .os .ggads { width: 172px; flex: 0 0 auto; border-left: 1px solid #e0e0e0; padding-left: 14px; }
 .os .ggadsh { color: #cc0000; font-size: 11px; margin-bottom: 9px; }
 .os .ggad { margin-bottom: 13px; }
-.os .ggadt { color: #0000cc; font-size: 13px; text-decoration: underline; }
+.os .ggadt { display: inline; background: none; border: 0; padding: 0; margin: 0 0 1px; font-family: Arial, Helvetica, sans-serif; color: #0000cc; font-size: 13px; text-decoration: underline; cursor: pointer; text-align: left; }
+.os .ggadt:hover { background: #fffbcc; }
+.os .ggadt:focus-visible, .os .ggadmore:focus-visible { outline: 1px dotted #000; outline-offset: 1px; }
 .os .ggadd { font-size: 11px; color: #000; line-height: 1.3; }
+.os .ggadd b, .os .ggadt b { font-weight: bold; }
 .os .ggadu { font-size: 11px; color: #008000; }
+.os .ggadlist { animation: ggadin 0.6s ease-out; }
+@keyframes ggadin { from { opacity: 0; } to { opacity: 1; } }
+.os .ggadmore { display: block; background: none; border: 0; padding: 0; margin-top: 4px; font-family: Arial, Helvetica, sans-serif; font-size: 11px; color: #0000cc; text-decoration: underline; cursor: pointer; text-align: left; }
+@media (prefers-reduced-motion: reduce) { .os .ggadlist { animation: none; } }
+@media (max-width: 600px) {
+  .os .ggbody { flex-direction: column; }
+  .os .ggads { width: auto; border-left: 0; border-top: 1px solid #e0e0e0; padding: 10px 0 0; }
+}
 
 /* Safari bookmarks bar — realistic external bookmark chips */
 .os .sffav .sfbk { display: inline-flex; align-items: center; gap: 4px; font-family: 'VT323', monospace; font-size: 14px; background: var(--bar); border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px; cursor: pointer; color: var(--ink); text-decoration: none; }

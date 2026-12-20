@@ -131,3 +131,17 @@ describe('Safari full screen', () => {
     expect(document.querySelector('iframe.sfframe')).toBe(frame);
   });
 });
+
+describe('Safari sponsored links', () => {
+  it('shows rotating text ads on the search page and opens them', async () => {
+    const user = userEvent.setup();
+    renderOS('/safari');
+    const column = screen.getByRole('complementary', { name: 'Sponsored links' });
+    expect(column).toHaveTextContent('Sponsored Links');
+    expect(column.querySelectorAll('.ggad')).toHaveLength(4);
+    await user.type(screen.getByRole('textbox', { name: 'Search' }), 'linux');
+    const first = column.querySelector('.ggad .ggadt');
+    expect(first).toHaveTextContent('Learn Linux in 3D');
+    expect(first).toHaveAttribute('href', 'https://shellwood.fyi/');
+  });
+});

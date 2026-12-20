@@ -5,6 +5,7 @@ import { safariBookmarks, featuredBookmarks, isAllowedUrl, type Bookmark } from 
 import { profile, socialLinks } from '../data/profile';
 import { GITHUB_USER, repos } from '../data/repos';
 import { RepoPage, GitHubProfilePage } from './RepoPage';
+import { ads, advertiseAd, pickAds, type Ad, type AdOpen } from '../data/ads';
 
 /** A page shown in Safari. `null` is the start / home page. */
 type Page = SafariTarget | null;
@@ -371,6 +372,7 @@ export function SafariWindow() {
               games={gamesList}
               visited={visited}
               onOpen={openMark}
+              onOpenPage={openPage}
               onVisit={(t) => setVisited((v) => new Set(v).add(t))}
               onHover={setHover}
             />
@@ -541,6 +543,7 @@ function SearchResults({
   games,
   visited,
   onOpen,
+  onOpenPage,
   onVisit,
   onHover,
 }: {
@@ -550,6 +553,7 @@ function SearchResults({
   games: Bookmark[];
   visited: Set<string>;
   onOpen: (m: Bookmark) => void;
+  onOpenPage: (p: SafariTarget) => void;
   onVisit: (title: string) => void;
   onHover: (s: string) => void;
 }) {
@@ -643,20 +647,114 @@ function SearchResults({
             />
           ))}
         </div>
-        <div className="ggads">
-          <div className="ggadsh">Sponsored Links</div>
-          <div className="ggad">
-            <div className="ggadt">Book a Meeting</div>
-            <div className="ggadd">Services chats, demos &amp; collaborations over Google Meet.</div>
-            <div className="ggadu">book.lilmnstr.com</div>
-          </div>
-          <div className="ggad">
-            <div className="ggadt">LilMnstR Labs</div>
-            <div className="ggadd">Cyber &amp; forensics, taught with games.</div>
-            <div className="ggadu">lilmnstr.com</div>
-          </div>
-        </div>
+        <SponsoredLinks query={q} onOpenPage={onOpenPage} onHover={onHover} />
       </div>
+    </div>
+  );
+}
+
+/** Ads shown at once, and how often the column rotates. */
+const ADS_SHOWN = 4;
+const AD_ROTATE_MS = 9000;
+
+/** Old-school text ads down the right of the results ("Sponsored Links").
+ *  They rotate every few seconds (paused while the pointer or focus is on
+ *  them, and off for reduced motion); ads matching the search come first. */
+function SponsoredLinks({
+  query,
+  onOpenPage,
+  onHover,
+}: {
+  query: string;
+  onOpenPage: (p: SafariTarget) => void;
+  onHover: (s: string) => void;
+}) {
+  const { openWindow } = useOs();
+  const [offset, setOffset] = useState(() => Math.floor(Math.random() * ads.length));
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (paused || still) return;
+    const t = window.setInterval(() => setOffset((o) => o + ADS_SHOWN), AD_ROTATE_MS);
+    return () => window.clearInterval(t);
+  }, [paused]);
+
+  const shown = pickAds(query, offset, ADS_SHOWN);
+  const words = query.split(/\W+/).filter((w) => w.length > 1);
+
+  const open = (o: AdOpen) => {
+    if ('window' in o) openWindow(o.window);
+    else if ('safari' in o) onOpenPage({ title: o.title, url: o.safari, status: 'live' });
+  };
+
+  return (
+    <aside
+      className="ggads"
+      aria-label="Sponsored links"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="ggadsh">Sponsored Links</div>
+      <div className="ggadlist" key={shown.map((a) => a.id).join()}>
+        {shown.map((a) => (
+          <AdRow key={a.id} ad={a} words={words} onOpen={open} onHover={onHover} />
+        ))}
+      </div>
+      <button
+        type="button"
+        className="ggadmore"
+        onClick={() => open(advertiseAd.open)}
+        onMouseEnter={() => onHover('Advertise on lilmnstr.com')}
+        onMouseLeave={() => onHover('')}
+      >
+        {advertiseAd.text}
+      </button>
+    </aside>
+  );
+}
+
+/** Bold the searched words inside an ad line, like the old results page. */
+function boldWords(text: string, words: string[]) {
+  if (!words.length) return text;
+  const esc = words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const re = new RegExp(`(${esc.join('|')})`, 'ig');
+  return text.split(re).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
+}
+
+function AdRow({
+  ad,
+  words,
+  onOpen,
+  onHover,
+}: {
+  ad: Ad;
+  words: string[];
+  onOpen: (o: AdOpen) => void;
+  onHover: (s: string) => void;
+}) {
+  const hover = {
+    onMouseEnter: () => onHover(ad.displayUrl),
+    onMouseLeave: () => onHover(''),
+    onFocus: () => onHover(ad.displayUrl),
+    onBlur: () => onHover(''),
+  };
+  return (
+    <div className="ggad">
+      {'href' in ad.open ? (
+        <a className="ggadt" href={ad.open.href} target="_blank" rel="noopener noreferrer sponsored" {...hover}>
+          {boldWords(ad.title, words)}
+        </a>
+      ) : (
+        <button type="button" className="ggadt" onClick={() => onOpen(ad.open)} {...hover}>
+          {boldWords(ad.title, words)}
+        </button>
+      )}
+      <div className="ggadd">{boldWords(ad.line1, words)}</div>
+      <div className="ggadd">{boldWords(ad.line2, words)}</div>
+      <div className="ggadu">{ad.displayUrl}</div>
     </div>
   );
 }
