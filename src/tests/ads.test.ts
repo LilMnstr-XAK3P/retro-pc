@@ -13,20 +13,31 @@ describe('Sponsored Links ads', () => {
     expect(new Set(ads.map((a) => a.id)).size).toBe(ads.length);
   });
 
-  it('rotates through every ad without repeats', () => {
-    const seen = new Set<string>();
-    for (let o = 0; o < ads.length; o += 4) {
-      const shown = pickAds('', o, 4);
-      expect(new Set(shown.map((a) => a.id)).size).toBe(shown.length);
-      shown.forEach((a) => seen.add(a.id));
+  it('pins Heilman Tech, CourseCraft and Shellwood at the top, in that order', () => {
+    for (const o of [0, 3, 7]) {
+      expect(pickAds('', o, 6).slice(0, 3).map((a) => a.id)).toEqual([
+        'heilman-tech',
+        'coursecraft',
+        'shellwood',
+      ]);
     }
-    expect(seen.size).toBe(ads.length);
   });
 
-  it('puts ads matching the search first', () => {
-    expect(pickAds('linux', 0, 4)[0].id).toBe('shellwood');
-    expect(pickAds('scorm module', 3, 4)[0].id).toBe('scorm-studio');
-    expect(pickAds('zzzz', 0, 4)).toHaveLength(4);
+  it('rotates the other ads without repeats', () => {
+    const seen = new Set<string>();
+    const pool = ads.filter((a) => !a.pinned);
+    for (let o = 0; o < pool.length; o += 3) {
+      const shown = pickAds('', o, 6);
+      expect(new Set(shown.map((a) => a.id)).size).toBe(shown.length);
+      shown.filter((a) => !a.pinned).forEach((a) => seen.add(a.id));
+    }
+    expect(seen.size).toBe(pool.length);
+  });
+
+  it('puts ads matching the search right after the pinned ones', () => {
+    expect(pickAds('scorm module', 3, 6)[3].id).toBe('scorm-studio');
+    expect(pickAds('platformer', 0, 6)[3].id).toBe('bellis-quest');
+    expect(pickAds('zzzz', 0, 6)).toHaveLength(6);
   });
 
   it('never names Coolby by anything but the handle', () => {

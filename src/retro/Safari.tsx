@@ -6,6 +6,7 @@ import { profile, socialLinks } from '../data/profile';
 import { GITHUB_USER, repos } from '../data/repos';
 import { RepoPage, GitHubProfilePage } from './RepoPage';
 import { ads, advertiseAd, pickAds, type Ad, type AdOpen } from '../data/ads';
+import { ago, type NewsItem } from '../lib/aiNews';
 
 /** A page shown in Safari. `null` is the start / home page. */
 type Page = SafariTarget | null;
@@ -536,6 +537,50 @@ function ResultRow({
   );
 }
 
+/** What the Googol box says when Safari opens, as if someone just searched it. */
+export const DEFAULT_QUERY = 'Professor Morningstar projects';
+
+/** "AI news today" box at the top of the results, like the old news onebox.
+ *  Headlines come from /api/news (a Pages Function); hidden if it can't load. */
+function AiNews() {
+  const [items, setItems] = useState<NewsItem[]>([]);
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetch('/api/news', { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { items?: NewsItem[] } | null) => {
+        const list = (d?.items ?? []).filter(
+          (n) => typeof n.title === 'string' && /^https:\/\//.test(n.url ?? ''),
+        );
+        setItems(list.slice(0, 5));
+      })
+      .catch(() => {});
+    return () => ctrl.abort();
+  }, []);
+  if (!items.length) return null;
+  return (
+    <section className="ggnews" aria-label="AI news today">
+      <div className="ggnewsh">
+        <span className="ggnewst">AI news today</span>
+        <span className="gggrey"> - Top stories</span>
+      </div>
+      <ul>
+        {items.map((n) => (
+          <li key={n.url}>
+            <a className="ggnewsa" href={n.url} target="_blank" rel="noopener noreferrer">
+              {n.title}
+            </a>
+            <span className="ggnewss">
+              {' '}
+              {n.source} - {ago(n.published)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function SearchResults({
   featured,
   portfolio,
@@ -557,7 +602,7 @@ function SearchResults({
   onVisit: (title: string) => void;
   onHover: (s: string) => void;
 }) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(DEFAULT_QUERY);
 
   // Pinned results first (featuredBookmarks order), then the portfolio, apps, games.
   const all = useMemo(
@@ -566,7 +611,9 @@ function SearchResults({
   );
 
   const q = query.trim().toLowerCase();
-  const matches = q
+  // The pre-filled search (or a blank box) lists everything.
+  const showAll = !q || q === DEFAULT_QUERY.toLowerCase();
+  const matches = !showAll
     ? all.filter(
         (m) =>
           m.title.toLowerCase().includes(q) ||
@@ -575,7 +622,7 @@ function SearchResults({
       )
     : all;
   const results = matches.length > 0 ? matches : all; // only ever finds Lily's sites
-  const noMatch = q.length > 0 && matches.length === 0;
+  const noMatch = !showAll && matches.length === 0;
   const term = query.trim() || 'lilmnstr';
 
   return (
@@ -636,6 +683,7 @@ function SearchResults({
 
       <div className="ggbody">
         <div className="ggmain">
+          <AiNews />
           {results.map((m) => (
             <ResultRow
               key={m.title}
@@ -654,8 +702,10 @@ function SearchResults({
 }
 
 /** Ads shown at once, and how often the column rotates. */
-const ADS_SHOWN = 4;
+const ADS_SHOWN = 6;
 const AD_ROTATE_MS = 9000;
+/** How many ads change at each turn (the pinned ones stay put). */
+const ROTATING = Math.max(1, ADS_SHOWN - ads.filter((a) => a.pinned).length);
 
 /** Old-school text ads down the right of the results ("Sponsored Links").
  *  They rotate every few seconds (paused while the pointer or focus is on
@@ -676,11 +726,13 @@ function SponsoredLinks({
   useEffect(() => {
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (paused || still) return;
-    const t = window.setInterval(() => setOffset((o) => o + ADS_SHOWN), AD_ROTATE_MS);
+    const t = window.setInterval(() => setOffset((o) => o + ROTATING), AD_ROTATE_MS);
     return () => window.clearInterval(t);
   }, [paused]);
 
   const shown = pickAds(query, offset, ADS_SHOWN);
+  const top = shown.filter((a) => a.pinned);
+  const turns = shown.filter((a) => !a.pinned);
   const words = query.split(/\W+/).filter((w) => w.length > 1);
 
   const open = (o: AdOpen) => {
@@ -698,8 +750,11 @@ function SponsoredLinks({
       onBlur={() => setPaused(false)}
     >
       <div className="ggadsh">Sponsored Links</div>
-      <div className="ggadlist" key={shown.map((a) => a.id).join()}>
-        {shown.map((a) => (
+      {top.map((a) => (
+        <AdRow key={a.id} ad={a} words={words} onOpen={open} onHover={onHover} />
+      ))}
+      <div className="ggadlist" key={turns.map((a) => a.id).join()}>
+        {turns.map((a) => (
           <AdRow key={a.id} ad={a} words={words} onOpen={open} onHover={onHover} />
         ))}
       </div>

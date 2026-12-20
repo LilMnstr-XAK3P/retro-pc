@@ -132,16 +132,25 @@ describe('Safari full screen', () => {
   });
 });
 
-describe('Safari sponsored links', () => {
-  it('shows rotating text ads on the search page and opens them', async () => {
+describe('Safari Googol page', () => {
+  it('opens as a search for Professor Morningstar projects, listing everything', () => {
+    renderOS('/safari');
+    expect(screen.getByRole('textbox', { name: 'Search' })).toHaveValue('Professor Morningstar projects');
+    expect(screen.queryByText(/No pages matched/)).not.toBeInTheDocument();
+  });
+
+  it('shows pinned and rotating text ads, matching the search', async () => {
     const user = userEvent.setup();
     renderOS('/safari');
     const column = screen.getByRole('complementary', { name: 'Sponsored links' });
     expect(column).toHaveTextContent('Sponsored Links');
-    expect(column.querySelectorAll('.ggad')).toHaveLength(4);
-    await user.type(screen.getByRole('textbox', { name: 'Search' }), 'linux');
-    const first = column.querySelector('.ggad .ggadt');
-    expect(first).toHaveTextContent('Learn Linux in 3D');
-    expect(first).toHaveAttribute('href', 'https://shellwood.fyi/');
+    const titles = () => [...column.querySelectorAll('.ggad .ggadt')].map((e) => e.textContent);
+    expect(titles()).toHaveLength(6);
+    expect(titles().slice(0, 3)).toEqual(['Heilman Tech', 'CourseCraft', 'Learn Linux in 3D']);
+    expect(column.querySelector('.ggad .ggadt')).toHaveAttribute('href', 'https://heilmantech.com/');
+    const box = screen.getByRole('textbox', { name: 'Search' });
+    await user.clear(box);
+    await user.type(box, 'platformer');
+    expect(titles()[3]).toBe("Play Belli's Quest");
   });
 });

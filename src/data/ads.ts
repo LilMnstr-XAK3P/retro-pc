@@ -13,7 +13,9 @@
  *                                                 (only sites Safari allows)
  *        open: { href: 'https://…' }              → a new browser tab
  *                                                 (use this for friends' sites)
- *   4. `keywords` are lowercase words that move the ad to the top when someone
+ *   4. `pinned: true` keeps an ad at the top of the column at all times (in the
+ *      order below); the rest take turns underneath.
+ *   5. `keywords` are lowercase words that move the ad to the top when someone
  *      searches for them.
  *
  * Friends & family ads: set `sponsor: 'friends'` or 'family'. Ask before
@@ -35,12 +37,49 @@ export interface Ad {
   open: AdOpen;
   keywords: string[];
   sponsor: 'lily' | 'family' | 'friends';
+  /** Always shown, at the top of the column, in this file's order. */
+  pinned?: boolean;
 }
 
 export const AD_LIMITS = { title: 25, line: 35, url: 35 } as const;
 
 export const ads: Ad[] = [
-  // ---- Lily's business ----
+  // ---- Pinned at the top, in this order ----
+  {
+    id: 'heilman-tech',
+    title: 'Heilman Tech',
+    line1: 'Wi-Fi, computers & practical AI.',
+    line2: 'On-site help in Las Vegas.',
+    displayUrl: 'heilmantech.com',
+    open: { href: 'https://heilmantech.com/' },
+    keywords: ['tech', 'support', 'wifi', 'computer', 'help', 'las', 'vegas', 'printer', 'ai'],
+    sponsor: 'friends',
+    pinned: true,
+  },
+  {
+    id: 'coursecraft',
+    title: 'CourseCraft',
+    line1: 'Build a whole course with AI.',
+    line2: 'Outcomes, rubrics, activities.',
+    displayUrl: 'www.coursecraft.build',
+    open: { safari: 'https://www.coursecraft.build/', title: 'CourseCraft' },
+    keywords: ['coursecraft', 'course', 'ai', 'builder', 'syllabus', 'rubric'],
+    sponsor: 'lily',
+    pinned: true,
+  },
+  {
+    id: 'shellwood',
+    title: 'Learn Linux in 3D',
+    line1: 'Shellwood: quests solved at the',
+    line2: 'terminal. By Lily & Coolby.',
+    displayUrl: 'shellwood.fyi',
+    open: { href: 'https://shellwood.fyi/' },
+    keywords: ['linux', 'shellwood', 'terminal', 'game', '3d', 'bash', 'coolby'],
+    sponsor: 'family',
+    pinned: true,
+  },
+
+  // ---- Lily's business (take turns) ----
   {
     id: 'ai-essentials',
     title: 'AI Workshops for Faculty',
@@ -91,16 +130,7 @@ export const ads: Ad[] = [
     keywords: ['book', 'meeting', 'call', 'contact', 'lily', 'consulting'],
     sponsor: 'lily',
   },
-  {
-    id: 'coursecraft',
-    title: 'CourseCraft',
-    line1: 'Build a whole course with AI.',
-    line2: 'Outcomes, rubrics, activities.',
-    displayUrl: 'www.coursecraft.build',
-    open: { safari: 'https://www.coursecraft.build/', title: 'CourseCraft' },
-    keywords: ['coursecraft', 'course', 'ai', 'builder', 'syllabus', 'rubric'],
-    sponsor: 'lily',
-  },
+
   {
     id: 'ai-ready',
     title: 'AI Course for Educators',
@@ -126,16 +156,6 @@ export const ads: Ad[] = [
     keywords: ['game', 'games', 'platformer', 'belli', 'coolby', 'play', 'kids'],
     sponsor: 'family',
   },
-  {
-    id: 'shellwood',
-    title: 'Learn Linux in 3D',
-    line1: 'Shellwood: quests solved at the',
-    line2: 'terminal. By Lily & Coolby.',
-    displayUrl: 'shellwood.fyi',
-    open: { href: 'https://shellwood.fyi/' },
-    keywords: ['linux', 'shellwood', 'terminal', 'game', '3d', 'bash', 'coolby'],
-    sponsor: 'family',
-  },
 
   // ---- Friends ----
   // {
@@ -157,18 +177,21 @@ export const advertiseAd = {
 };
 
 /**
- * The ads to show: ones matching the search first, then the rest in a
- * rotation starting at `offset`. Returns at most `count`, never repeating.
+ * The ads to show: pinned ads first (always), then the ones matching the
+ * search, then the rest in a rotation starting at `offset`. Returns at most
+ * `count`, never repeating.
  */
 export function pickAds(query: string, offset: number, count: number, list: Ad[] = ads): Ad[] {
+  const pinned = list.filter((a) => a.pinned);
+  const pool = list.filter((a) => !a.pinned);
   const words = query.toLowerCase().split(/\W+/).filter((w) => w.length > 1);
   const hits = (a: Ad) =>
     words.filter((w) => a.keywords.some((k) => k.startsWith(w) || w.startsWith(k))).length;
   const matched = words.length
-    ? list.filter((a) => hits(a) > 0).sort((a, b) => hits(b) - hits(a))
+    ? pool.filter((a) => hits(a) > 0).sort((a, b) => hits(b) - hits(a))
     : [];
-  const rest = list.filter((a) => !matched.includes(a));
+  const rest = pool.filter((a) => !matched.includes(a));
   const n = rest.length;
   const rotated = n ? rest.map((_, i) => rest[(i + (offset % n) + n) % n]) : [];
-  return [...matched, ...rotated].slice(0, count);
+  return [...pinned, ...matched, ...rotated].slice(0, count);
 }
