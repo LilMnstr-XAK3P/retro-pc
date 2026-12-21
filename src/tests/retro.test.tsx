@@ -170,3 +170,15 @@ describe('Safari Googol page', () => {
     expect(screen.getByTestId('location')).toHaveTextContent(WINDOWS.research.path);
   });
 });
+
+describe('Calendar window', () => {
+  it('opens the booking page on its own, not inside Safari', async () => {
+    const user = userEvent.setup();
+    renderOS('/');
+    await user.click(screen.getByRole('button', { name: /^Calendar — today is/ }));
+    expect(screen.getByTestId('location')).toHaveTextContent(WINDOWS.calendar.path);
+    const frame = screen.getByTitle('Book a meeting with Lily');
+    expect(frame).toHaveAttribute('src', profile.personalBookingEmbedUrl);
+    expect(document.querySelector('.sfbar')).toBeNull();
+  });
+});

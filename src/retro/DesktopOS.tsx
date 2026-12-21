@@ -28,6 +28,7 @@ import { SafariWindow } from './Safari';
 import { DocumentsWindow } from './Documents';
 import { QuickTimeWindow } from './QuickTime';
 import { BasketballWindow } from './Basketball';
+import { CalendarWindow } from './Calendar';
 import { SyllabiWindow } from './Syllabi';
 import { PrivacyWindow } from './Privacy';
 import { TermsWindow } from './Terms';
@@ -91,6 +92,7 @@ function DesktopShell() {
             <Route path="/privacy" element={<PrivacyWindow />} />
             <Route path="/terms" element={<TermsWindow />} />
             <Route path="/games" element={<GameCenterWindow />} />
+            <Route path="/book" element={<CalendarWindow />} />
             <Route path="*" element={<NotFoundWindow />} />
           </Routes>
         </div>

@@ -21,10 +21,9 @@
  * Friends & family ads: set `sponsor: 'friends'` or 'family'. Ask before
  * listing anyone, and never use someone's real name if they go by a handle.
  */
-import { profile } from './profile';
 
 export type AdOpen =
-  | { window: 'services' | 'games' | 'contact' | 'apps' }
+  | { window: 'services' | 'games' | 'contact' | 'apps' | 'calendar' }
   | { safari: string; title: string }
   | { href: string };
 
@@ -126,7 +125,7 @@ export const ads: Ad[] = [
     line1: 'Free 15-minute services chat.',
     line2: 'Pick a time that works for you.',
     displayUrl: 'book.lilmnstr.com',
-    open: { safari: profile.personalBookingEmbedUrl, title: 'Book a Meeting — LilMnstR' },
+    open: { window: 'calendar' },
     keywords: ['book', 'meeting', 'call', 'contact', 'lily', 'consulting'],
     sponsor: 'lily',
   },
@@ -173,7 +172,7 @@ export const ads: Ad[] = [
 /** Shown at the bottom of the column, like "See your message here...". */
 export const advertiseAd = {
   text: 'See your message here...',
-  open: { safari: profile.personalBookingEmbedUrl, title: 'Book a Meeting — LilMnstR' } as AdOpen,
+  open: { window: 'calendar' } as AdOpen,
 };
 
 /**

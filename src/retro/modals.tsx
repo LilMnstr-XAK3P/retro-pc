@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { type ReactNode } from 'react';
 import { useOs, type SafariTarget } from './osState';
 import { offeringCategories } from '../data/offerings';
-import { profile } from '../data/profile';
 import { SkynetChat } from './Skynet';
 
 const asset = (p: string) => import.meta.env.BASE_URL + p;
@@ -83,7 +82,7 @@ function FrowSplit({
 }
 
 export function Modals() {
-  const { modal, openModal, closeModal, openSafari, isDark, toggleTheme } = useOs();
+  const { modal, openModal, closeModal, openSafari, openWindow, isDark, toggleTheme } = useOs();
   if (!modal) return null;
 
   if (modal === 'trash') {
@@ -201,10 +200,10 @@ export function Modals() {
   }
 
   if (modal === 'booking') {
-    // The booking app opens inside the desktop's Safari, so visitors stay on the site.
+    // The booking app opens in the desktop's Calendar window, so visitors stay on the site.
     const book = () => {
       closeModal();
-      openSafari({ title: 'Book a Meeting — LilMnstR', url: profile.personalBookingEmbedUrl, status: 'live' });
+      openWindow('calendar');
     };
     const bookBtn = (label: string) => (
       <button

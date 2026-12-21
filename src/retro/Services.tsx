@@ -15,7 +15,7 @@ const asset = (p: string) => import.meta.env.BASE_URL + p;
  */
 export function ServicesWindow() {
   const [tab, setTab] = useState(offeringCategories[0].id);
-  const { openSafari } = useOs();
+  const { openWindow } = useOs();
   const cat = offeringCategories.find((c) => c.id === tab) ?? offeringCategories[0];
 
   return (
@@ -69,13 +69,7 @@ export function ServicesWindow() {
           <button
             type="button"
             className="doclink"
-            onClick={() =>
-              openSafari({
-                title: 'Book a 15-minute chat — LilMnstR',
-                url: profile.personalBookingEmbedUrl,
-                status: 'live',
-              })
-            }
+            onClick={() => openWindow('calendar')}
           >
             Book a 15-minute chat ▸
           </button>

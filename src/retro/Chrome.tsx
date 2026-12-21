@@ -126,9 +126,7 @@ export function MenuBar() {
           <div className="sep" />
           <button
             type="button"
-            onClick={() =>
-              openSafari({ title: 'Book a Meeting — LilMnstR', url: profile.personalBookingEmbedUrl, status: 'live' })
-            }
+            onClick={() => openWindow('calendar')}
           >
             New Session… (book a meeting)
           </button>
@@ -283,19 +281,17 @@ function useToday() {
 
 /**
  * Desktop calendar widget: an iCal-style page showing today's month and day.
- * Clicking shows the public booking app (book.lilmnstr.com) inside Safari, so
- * visitors see availability without leaving the desktop.
+ * Clicking opens the Calendar window: the public booking app
+ * (book.lilmnstr.com) on its own, so visitors book without leaving the desktop.
  */
 function CalendarIcon() {
-  const { openSafari } = useOs();
+  const { openWindow } = useOs();
   const now = useToday();
   const month = now.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
   const day = now.getDate();
   const weekday = now.toLocaleDateString('en-US', { weekday: 'long' });
   const full = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-  const open = () => {
-    openSafari({ title: 'Book a Meeting — LilMnstR', url: profile.personalBookingEmbedUrl, status: 'live' });
-  };
+  const open = () => openWindow('calendar');
   return (
     <button
       type="button"
