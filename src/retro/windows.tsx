@@ -93,7 +93,7 @@ export function AboutWindow() {
               {/* Ko-fi's own widget script uses document.write, which can't run in
                   this app, so this is the same button as a plain link. */}
               <a className="btn kofi" href={profile.kofiUrl} target="_blank" rel="noopener noreferrer">
-                <PixelCup /> support me on Ko-fi
+                <PixelCup /> buy me some API credits
               </a>
             </div>
           </div>

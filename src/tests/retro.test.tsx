@@ -184,9 +184,9 @@ describe('Calendar window', () => {
 });
 
 describe('About card', () => {
-  it('has a Ko-fi support link that opens in a new tab', () => {
+  it('has a Ko-fi "buy me some API credits" link that opens in a new tab', () => {
     renderOS('/');
-    const kofi = screen.getByRole('link', { name: /support me on Ko-fi/i });
+    const kofi = screen.getByRole('link', { name: /buy me some API credits/i });
     expect(kofi).toHaveAttribute('href', 'https://ko-fi.com/V6T42D7B3O');
     expect(kofi).toHaveAttribute('target', '_blank');
   });
