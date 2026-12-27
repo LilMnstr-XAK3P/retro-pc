@@ -8,7 +8,8 @@ export const BASKETBALL_URL = 'https://lilmnstr-xak3p.github.io/office-basketbal
  * Office Basketball: the Trash easter egg. Clicking the desktop Trash
  * "launches" it like an installed app: a short splash screen with a loading
  * bar, then the game itself running in the window. The frame is sandboxed
- * without popups or top navigation, so the game can't send visitors away.
+ * without top navigation, so the game can't take the page away; popups are allowed
+ * only so its Ko-fi button can open in a new tab.
  */
 export function BasketballWindow() {
   const [booting, setBooting] = useState(true);
@@ -49,7 +50,7 @@ export function BasketballWindow() {
           className="gameframe"
           src={BASKETBALL_URL}
           title="Office Basketball"
-          sandbox="allow-scripts allow-same-origin allow-pointer-lock"
+          sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-popups-to-escape-sandbox"
           allow="autoplay; fullscreen; gamepad"
           style={{ visibility: booting ? 'hidden' : 'visible' }}
         />

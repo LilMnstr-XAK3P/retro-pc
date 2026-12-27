@@ -353,7 +353,7 @@ export function SafariWindow() {
               className="sfframe"
               src={src}
               title={page?.title ?? 'Safari'}
-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
               onLoad={() => setLoading(false)}
             />
           ) : page?.repo ? (
