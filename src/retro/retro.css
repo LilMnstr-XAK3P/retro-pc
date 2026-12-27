@@ -716,3 +716,11 @@
 .gameplayer .gpbar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .gameplayer iframe { flex: 1 1 auto; width: 100%; border: 0; display: block; background: #000; }
 .gameplayer .gploading { position: absolute; inset: 44px 0 0; display: grid; place-items: center; color: #f6f4ec; font: 24px 'VT323', monospace; pointer-events: none; }
+
+/* Ko-fi button on the About card (Ko-fi's colors, no outside script) */
+.os .kofibtn { display: inline-flex; align-items: center; gap: 6px; background: #098579; color: #fff; text-decoration: none; font: 700 14px 'Quicksand', Helvetica, 'Century Gothic', sans-serif; padding: 7px 14px; border-radius: 7px; border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--sh); white-space: nowrap; }
+.os .kofibtn:hover { opacity: 0.88; color: #fff; }
+.os .kofibtn:focus-visible { outline: 2px dotted var(--line); outline-offset: 2px; }
+.os .kofibtn img { width: 22px; height: auto; animation: kofi-wiggle 3s infinite; }
+@keyframes kofi-wiggle { 0%, 75%, 100% { transform: none; } 80% { transform: rotate(-10deg) scale(1.1); } 85% { transform: rotate(10deg) scale(1.1); } 90% { transform: rotate(-10deg) scale(1.1); } 95% { transform: rotate(0) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .os .kofibtn img { animation: none; } }

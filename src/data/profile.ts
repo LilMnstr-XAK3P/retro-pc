@@ -55,6 +55,8 @@ export const profile = {
   personalBookingUrl: 'https://book.lilmnstr.com' as string,
   /** Same app without its own menu bar/dock, for showing inside Safari. */
   personalBookingEmbedUrl: 'https://book.lilmnstr.com/?embed=1' as string,
+  /** Ko-fi page for the "Support me on Ko-fi" button on the About card. */
+  kofiUrl: 'https://ko-fi.com/V6T42D7B3O' as string,
   /** Path (relative to the site base) of the professional headshot.
    *  Add the image at public/images/headshot.jpg, then set this to
    *  'images/headshot.jpg'. While empty, a styled placeholder is shown. */

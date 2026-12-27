@@ -182,3 +182,12 @@ describe('Calendar window', () => {
     expect(document.querySelector('.sfbar')).toBeNull();
   });
 });
+
+describe('About card', () => {
+  it('has a Ko-fi support link that opens in a new tab', () => {
+    renderOS('/');
+    const kofi = screen.getByRole('link', { name: /Support me on Ko-fi/ });
+    expect(kofi).toHaveAttribute('href', 'https://ko-fi.com/V6T42D7B3O');
+    expect(kofi).toHaveAttribute('target', '_blank');
+  });
+});

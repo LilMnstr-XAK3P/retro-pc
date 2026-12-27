@@ -69,6 +69,12 @@ export function AboutWindow() {
               <button type="button" className="btn blue" onClick={() => openWindow('contact')}>
                 ▸ contact
               </button>
+              {/* Ko-fi's own widget script uses document.write, which can't run in
+                  this app, so this is the same button as a plain link. */}
+              <a className="kofibtn" href={profile.kofiUrl} target="_blank" rel="noopener noreferrer">
+                <img src={asset('images/kofi-cup.png')} alt="" width={22} height={18} />
+                Support me on Ko-fi
+              </a>
             </div>
           </div>
         </div>
