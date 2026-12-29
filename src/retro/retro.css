@@ -310,7 +310,7 @@
 
 /* The Mac default button + its ring */
 .os .appring { padding: 3px; border: 2px solid var(--blue); border-radius: 15px; flex: 0 0 auto; }
-.os .appopen { font-family: 'VT323', monospace; font-size: 18px; color: var(--ink); background: var(--bar); border: 2px solid var(--line); border-radius: 11px; padding: 4px 26px; cursor: pointer; box-shadow: 2px 2px 0 var(--sh); }
+.os .appopen { display: inline-block; text-decoration: none; font-family: 'VT323', monospace; font-size: 18px; color: var(--ink); background: var(--bar); border: 2px solid var(--line); border-radius: 11px; padding: 4px 26px; cursor: pointer; box-shadow: 2px 2px 0 var(--sh); }
 .os .appopen:hover:not([disabled]) { background: var(--win); }
 .os .appopen[disabled] { opacity: 0.4; cursor: default; box-shadow: none; }
 
@@ -725,3 +725,10 @@
 .os .kofisteam { animation: kofi-steam 2.4s steps(2) infinite; }
 @keyframes kofi-steam { 50% { transform: translateY(-1px); opacity: 0.3; } }
 @media (prefers-reduced-motion: reduce) { .os .kofisteam { animation: none; } }
+
+@media (max-width: 640px) {
+  .os .winbody.appbody { flex-direction: column; }
+  .os .appside { width: 100%; max-height: 36%; border-right: 0; border-bottom: 2px solid var(--line); }
+  .os .appcard { padding: 14px; }
+  .os .appfoot { flex-wrap: wrap; }
+}

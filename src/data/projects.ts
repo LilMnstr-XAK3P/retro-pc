@@ -5,7 +5,7 @@ import type { Project } from './types';
  * featured projects appear.
  *
  * An entry with a `demoUrl` also appears in the retro desktop's Apps window,
- * where it runs as a live page inside Safari.
+ * with launch behavior configured in apps.ts.
  *
  * TODO (owner): review the short descriptions below — they are written
  * from repository names and should be refined with real project details,

@@ -1,50 +1,37 @@
 import { useRef, useState, useEffect } from 'react';
 import { Window } from './Window';
 import { useOs } from './osState';
-import { projects } from '../data/projects';
-import type { Project } from '../data/types';
-
-/**
- * The Apps window: a 1998-Mac "Software" catalog (master–detail) of web apps
- * that actually RUN in the browser.
- *   Left  — the catalog index.
- *   Right — the selected app as an Apple-Installer-style card: icon, faux
- *           metadata, blurb, technologies, and a bottom-right OPEN button
- *           (the Mac "default button", complete with its ring).
- *
- * OPEN loads the live app as a page inside Safari after a quick
- * install-thermometer wink. Source code lives elsewhere: Computer →
- * Applications lists every GitHub repo.
- *
- * Owner: an app appears here as soon as its entry in src/data/projects.ts has
- * a `demoUrl`.
- */
-
-const apps = projects.filter((p) => p.public && !!p.demoUrl);
+import { apps, type App } from '../data/apps';
 
 const BADGE_COLORS = ['var(--green)', 'var(--blue)', 'var(--teal)', 'var(--amber)'];
 const BADGE_INK = ['#07160d', '#061225', '#06211c', '#1b1a16'];
 
 /** Short 2–3 char badge from the app's title (digits kept, else initials). */
-function badgeOf(p: Project): string {
+function badgeOf(p: App): string {
   const digits = p.title.match(/\d{2,3}/);
   if (digits) return digits[0];
-  const words = p.title.replace(/[^A-Za-z ]/g, '').split(/\s+/).filter(Boolean);
-  const letters = words.slice(0, 2).map((w) => w[0]).join('');
+  const words = p.title
+    .replace(/[^A-Za-z ]/g, '')
+    .split(/\s+/)
+    .filter(Boolean);
+  const letters = words
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('');
   return (letters || p.title.slice(0, 2)).toUpperCase();
 }
 
 /** Deterministic, stable faux file size in KB. */
-function sizeOf(p: Project): number {
+function sizeOf(p: App): number {
   const n = p.description.length + p.title.length * 3;
   return 120 + (n % 60) * 16;
 }
 
-function versionOf(p: Project): string {
+function versionOf(p: App): string {
   return p.status === 'in-development' ? '0.9b' : '1.0';
 }
 
-function statusLabel(p: Project): string {
+function statusLabel(p: App): string {
   return p.status === 'in-development' ? 'Available · beta' : 'Available';
 }
 
@@ -72,12 +59,12 @@ export function AppsWindow() {
     setSelId(id);
   };
 
-  const open = (p: Project) => {
-    if (!p.demoUrl || installing) return;
+  const open = (p: App) => {
+    if (p.launch !== 'safari' || installing) return;
     setInstalling(true);
     const t = window.setTimeout(() => {
       setInstalling(false);
-      openSafari({ title: p.title, url: p.demoUrl, status: 'live' });
+      openSafari({ title: p.title, url: p.url, status: 'live' });
     }, 950);
     timers.current.push(t);
   };
@@ -89,7 +76,7 @@ export function AppsWindow() {
         <div className="appside">
           <div className="appcat">
             <span className="appcatbtn sel">
-              Web apps<span className="appcatn">{apps.length}</span>
+              Apps & resources<span className="appcatn">{apps.length}</span>
             </span>
           </div>
           <ul className="applist">
@@ -134,7 +121,8 @@ export function AppsWindow() {
                 <div className="apptitle">
                   <h2 className="px">{selected.title}</h2>
                   <p className="appmeta">
-                    Version {versionOf(selected)} · {sizeOf(selected)}K · Kind: Application
+                    Version {versionOf(selected)} · {sizeOf(selected)}K · Kind:{' '}
+                    {selected.launch === 'github' ? 'Repository' : 'Application'}
                   </p>
                   <p className="appmeta">Requires: Power Macintosh · System 7.5 or later</p>
                 </div>
@@ -167,12 +155,12 @@ export function AppsWindow() {
                     <span className="thermotxt">Opening {selected.title}…</span>
                   </div>
                 ) : (
-                  <span className={`appstatus${selected.demoUrl ? ' ok' : ''}`}>
-                    {statusLabel(selected)}
+                  <span className="appstatus ok">
+                    {selected.launch === 'safari' ? statusLabel(selected) : 'Opens in a new tab'}
                   </span>
                 )}
-                {selected.demoUrl ? (
-                  <span className="appring">
+                <span className="appring">
+                  {selected.launch === 'safari' ? (
                     <button
                       type="button"
                       className="appopen"
@@ -181,12 +169,17 @@ export function AppsWindow() {
                     >
                       Open
                     </button>
-                  </span>
-                ) : (
-                  <button type="button" className="appopen" disabled aria-disabled="true">
-                    Open
-                  </button>
-                )}
+                  ) : (
+                    <a
+                      className="appopen"
+                      href={selected.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {selected.launch === 'github' ? 'View on GitHub' : 'Open'} ↗
+                    </a>
+                  )}
+                </span>
               </div>
             </div>
           ) : (

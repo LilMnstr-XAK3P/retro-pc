@@ -191,3 +191,31 @@ describe('About card', () => {
     expect(kofi).toHaveAttribute('target', '_blank');
   });
 });
+
+it('offers direct new-tab links in Apps while keeping embedded apps in Safari', async () => {
+  const user = userEvent.setup();
+  renderOS('/apps');
+  const links = [
+    ['Terminal Talk', 'https://terminaltalk.org/'],
+    ['CourseCraft', 'https://coursecraft.build/'],
+    [
+      'Mission: AI Ready',
+      'https://lilmnstr-xak3p.github.io/ai-ready-ecourseware/courseware/index.html',
+    ],
+    ['LIED Cybertober 2026', 'https://lilmnstr-xak3p.github.io/cybertober-lied-your-way/'],
+    ['Cybertober 2026', 'https://lilmnstr-xak3p.github.io/cybertober-csn/'],
+    [
+      'Linux+ XK0-006 Practice Exam',
+      'https://lilmnstr-xak3p.github.io/Linux-Plus-Exam-SImulation/',
+    ],
+    ['SCORM-Blum-Linux-Plus', 'https://github.com/LilMnstr-XAK3P/SCORM-Blum-Linux-Plus'],
+  ];
+  for (const [name, url] of links) {
+    await user.click(screen.getByRole('button', { name }));
+    const link = screen.getByRole('link', { name: /^(Open|View on GitHub) ↗$/ });
+    expect(link).toHaveAttribute('href', url);
+    expect(link).toHaveAttribute('target', '_blank');
+  }
+  await user.click(screen.getByRole('button', { name: 'Degree Advisor' }));
+  expect(screen.getByRole('button', { name: 'Open' })).toBeEnabled();
+});
