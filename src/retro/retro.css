@@ -488,7 +488,6 @@
 /* Safari bookmarks bar — realistic external bookmark chips */
 .os .sffav .sfbk { display: inline-flex; align-items: center; gap: 4px; font-family: 'VT323', monospace; font-size: 14px; background: var(--bar); border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px; cursor: pointer; color: var(--ink); text-decoration: none; }
 .os .sffav .sfbk:hover { background: var(--win); }
-.os .sffav .sfbk.dim { opacity: 0.6; }
 
 /* ===== GitHub-style repo page (inside Safari) — always a light "web page" ===== */
 .os .ghpage { min-height: 100%; box-sizing: border-box; background: #fff; color: #1f2328; font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.5; padding: 16px 20px 28px; }

@@ -15,17 +15,15 @@ type Page = SafariTarget | null;
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /** The browser's bookmarks bar. `page` opens inside this Safari, `href` opens a
- *  new tab (sites that cannot be framed), `soon` shows the "coming soon" page.
- *  Owner: when coursecraft.courses launches, give it a `page` and drop `soon`. */
+ *  new tab of the visitor's real browser. */
 interface BkMark {
   label: string;
   icon: string;
   display: string;
-  /** Opens in a new tab (sites that can't be shown in a frame). */
+  /** Opens in a new tab of the real browser. */
   href?: string;
   /** Opens inside this Safari. */
   page?: SafariTarget;
-  soon?: boolean;
 }
 const ALL_BOOKMARKS: BkMark[] = [
   {
@@ -47,20 +45,19 @@ const ALL_BOOKMARKS: BkMark[] = [
     page: { title: 'Book a Meeting — LilMnstR', url: profile.personalBookingEmbedUrl, status: 'live' },
   },
   {
-    label: 'www.coursecraft.build',
+    label: 'Create course app',
     icon: '⚒️',
-    display: 'www.coursecraft.build',
-    page: { title: 'CourseCraft', url: 'https://www.coursecraft.build/', status: 'live' },
+    display: 'coursecraft.build',
+    href: 'https://coursecraft.build/',
   },
   {
-    label: 'CourseCraft for Claude',
-    icon: '✳️',
-    display: 'claude.ai — CourseCraft',
-    href: 'https://claude.ai/artifact/4AAhDT5B1cNvmtBsKWyRSq',
+    label: 'Terminal Talk course',
+    icon: '🐧',
+    display: 'shellandbash.com',
+    href: 'https://shellandbash.com/',
   },
-  { label: 'coursecraft.courses', icon: '🎓', display: 'coursecraft.courses', soon: true },
 ];
-const BOOKMARKS = ALL_BOOKMARKS.filter((b) => b.soon || b.href || b.page);
+const BOOKMARKS = ALL_BOOKMARKS.filter((b) => b.href || b.page);
 
 function pageSrc(page: Page): string | undefined {
   if (!page) return undefined;
@@ -298,7 +295,7 @@ export function SafariWindow() {
               >
                 <span aria-hidden="true">{b.icon}</span> {b.label}
               </button>
-            ) : b.href ? (
+            ) : (
               <a
                 key={b.label}
                 className="sfbk"
@@ -312,17 +309,6 @@ export function SafariWindow() {
               >
                 <span aria-hidden="true">{b.icon}</span> {b.label}
               </a>
-            ) : (
-              <button
-                key={b.label}
-                type="button"
-                className="sfbk dim"
-                onClick={() => openPage({ title: b.label, status: 'coming-soon' })}
-                onMouseEnter={() => setHover(`${b.display} — coming soon`)}
-                onMouseLeave={() => setHover('')}
-              >
-                <span aria-hidden="true">{b.icon}</span> {b.label}
-              </button>
             ),
           )}
         </div>

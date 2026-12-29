@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { DesktopOS } from '../retro/DesktopOS';
@@ -121,7 +121,7 @@ describe('Safari full screen', () => {
     const user = userEvent.setup();
     renderOS('/safari');
     expect(screen.getByRole('button', { name: 'Full screen' })).toBeDisabled();
-    await user.click(screen.getByRole('button', { name: /coursecraft\.build/ }));
+    await user.click(screen.getByRole('button', { name: 'Book a Meeting' }));
     const frame = document.querySelector('iframe.sfframe');
     expect(frame).not.toBeNull();
     await user.click(screen.getByRole('button', { name: 'Full screen' }));
@@ -129,6 +129,23 @@ describe('Safari full screen', () => {
     await user.click(screen.getByRole('button', { name: 'Exit full screen' }));
     expect(frame!.closest('.sfview')).not.toHaveClass('full');
     expect(document.querySelector('iframe.sfframe')).toBe(frame);
+  });
+});
+
+describe('Safari bookmarks bar', () => {
+  it('has one CourseCraft bookmark and one for Terminal Talk, both opening a real new tab', () => {
+    renderOS('/safari');
+    const bar = document.querySelector<HTMLElement>('.sffav')!;
+    const marks = [...bar.querySelectorAll('.sfbk')].map((b) => b.textContent ?? '');
+    expect(marks.filter((m) => /coursecraft|create course app/i.test(m))).toHaveLength(1);
+    for (const [name, url] of [
+      ['Create course app', 'https://coursecraft.build/'],
+      ['Terminal Talk course', 'https://shellandbash.com/'],
+    ]) {
+      const link = within(bar).getByRole('link', { name });
+      expect(link).toHaveAttribute('href', url);
+      expect(link).toHaveAttribute('target', '_blank');
+    }
   });
 });
 
