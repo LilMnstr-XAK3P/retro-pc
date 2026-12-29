@@ -1,9 +1,8 @@
 # Cloudflare Pages response headers.
 
 /*
-  # Other sites may not show this one inside their own frames (protects the design).
-  Content-Security-Policy: frame-ancestors 'self'
-  X-Frame-Options: SAMEORIGIN
+  # Only the portfolio and Terminal Talk's desktop may embed the site.
+  Content-Security-Policy: frame-ancestors 'self' https://shellandbash.com
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
